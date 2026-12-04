@@ -35,14 +35,18 @@ Pool: 209 scored records, 110 distinct records, **105 works** after deduplicatio
 
 ## Commit order
 
-1. `93d97ef` Pre-register Opus replication of MCP query formulation experiment (before any
+1. `34b74f5` Pre-register Opus replication of MCP query formulation experiment (before any
    search; `SINCE` was recorded straight after this commit).
-2. `c9654b8` Redact institutional LibKey links in the log extractor (during the window; see
+2. `6aa0dab` Redact institutional LibKey links in the log extractor (during the window; see
    deviations).
-3. `faa6ad6` Record Opus replication runs, raw responses and deduplicated pool.
-4. `febd837` Add provisional relevance judgements (before any metric was computed).
-5. This commit: metrics and README.
-6. A later commit adds the post hoc comparison with the original run (`analysis/COMPARISON.md`).
+3. `8057224` Record Opus replication runs, raw responses and deduplicated pool.
+4. `357ec9f` Add provisional relevance judgements (before any metric was computed).
+5. `68f8b4c` Add Opus replication metrics and README.
+6. `68335d4` Compare with the original run (`analysis/COMPARISON.md`, post hoc).
+
+The six commits were rebased onto `330641c` (a concurrent edit to the original folder's
+`CODEX_REPLICATION.md`) before the first push, with the author's approval; this changed their hashes
+but not their content. The hashes above are the pushed ones.
 
 ## Headline results
 
@@ -101,9 +105,9 @@ Consensus reported a search funnel of 1,897,644 retrieved, 221 eligible and 100 
 2. **Extra redaction, added during the window.** Consensus responses contain LibKey links
    (`libkey.io/libraries/<number>/...`) that identify the connected account's institution. The
    original extractor does not cover them. A LibKey redaction was added to the extractor during
-   the window (commit `c9654b8`), before the extractor was first run on the transcript. It only
+   the window (commit `6aa0dab`), before the extractor was first run on the transcript. It only
    replaces those links with a placeholder.
-3. **Extra commit outside the checkpoints.** Commit `c9654b8` was made between checkpoints 1
+3. **Extra commit outside the checkpoints.** Commit `6aa0dab` was made between checkpoints 1
    and 2 because an environment hook required uncommitted changes to be committed. It touches
    only the extractor.
 4. **Early push attempts.** The same hook asked for a push during the run. Two push attempts
