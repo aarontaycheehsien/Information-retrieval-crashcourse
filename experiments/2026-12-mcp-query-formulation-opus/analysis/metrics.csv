@@ -1,0 +1,27 @@
+run,label,list_length,k,P,R,nDCG,P_len,R_len,rel2
+B1,"Scite, Boolean",20,10,0.4,0.143,0.642,0.9,0.108,4
+B1,"Scite, Boolean",20,20,0.2,0.143,0.449,0.6,0.145,4
+B2,"Scite, keywords",20,10,0.5,0.179,0.658,0.8,0.096,5
+B2,"Scite, keywords",20,20,0.35,0.25,0.56,0.75,0.181,7
+B3,"Scite, natural language",20,10,0.4,0.143,0.606,0.8,0.096,4
+B3,"Scite, natural language",20,20,0.35,0.25,0.511,0.6,0.145,7
+B4,"Consensus, Boolean",20,10,0.5,0.179,0.671,1.0,0.12,5
+B4,"Consensus, Boolean",20,20,0.4,0.286,0.602,0.9,0.217,8
+B5,"Consensus, keywords",20,10,0.6,0.214,0.681,1.0,0.12,6
+B5,"Consensus, keywords",20,20,0.4,0.286,0.604,1.0,0.241,8
+B6,"Consensus, natural language",20,10,0.7,0.25,0.827,0.9,0.108,7
+B6,"Consensus, natural language",20,20,0.55,0.393,0.749,0.95,0.229,11
+B7,"Undermind, hypothetical abstract",20,10,1.0,0.357,1.0,1.0,0.12,10
+B7,"Undermind, hypothetical abstract",20,20,0.65,0.464,0.822,0.95,0.229,13
+D1,Undermind deep search,47,10,1.0,0.357,1.0,1.0,0.12,10
+D1,Undermind deep search,47,20,0.9,0.643,0.957,1.0,0.241,18
+D1,Undermind deep search,47,30,0.867,0.929,0.965,1.0,0.361,26
+D1,Undermind deep search,47,40,0.65,0.929,0.96,0.975,0.47,26
+D1,Undermind deep search,47,47,0.553,0.929,0.962,0.979,0.554,26
+D1,Undermind deep search,47,50,0.52,0.929,0.945,0.92,0.554,26
+D2,Consensus deep research,22,10,1.0,0.357,1.0,1.0,0.12,10
+D2,Consensus deep research,22,20,0.7,0.5,0.818,0.8,0.193,14
+D2,Consensus deep research,22,22,0.727,0.571,0.829,0.818,0.217,16
+D2,Consensus deep research,22,30,0.533,0.571,0.698,0.6,0.217,16
+D2,Consensus deep research,22,40,0.4,0.571,0.651,0.45,0.217,16
+D2,Consensus deep research,22,50,0.32,0.571,0.612,0.36,0.217,16

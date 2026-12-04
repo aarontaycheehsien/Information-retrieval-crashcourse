@@ -130,7 +130,7 @@ def main():
     rules = {r["work_id"]: r["rule"] for r in csv.DictReader(open(HERE / "judgements" / "judgements.csv", encoding="utf-8"))}
     alt = {w: (2 if rules[w] == "R1" else g) for w, g in grades.items()}
     md += ["## Sensitivity (exploratory, not in the protocol)", "",
-           "**S1. Rule R1 reversed:** the 10 multi-stage studies graded 1 under rule R1 are regraded 2 "
+           f"**S1. Rule R1 reversed:** the {sum(1 for r in rules.values() if r == 'R1')} multi-stage studies graded 1 under rule R1 are regraded 2 "
            f"(grade-2 works rise from {R2} to {sum(1 for g in alt.values() if g == 2)}).", "",
            "| Run | P@20 | R@20 | nDCG@20 | P@20 (R1 reversed) | R@20 (R1 reversed) | nDCG@20 (R1 reversed) |",
            "|---|---|---|---|---|---|---|"]
@@ -150,8 +150,8 @@ def main():
         seq.append(None if wid in seen else wid)
         seen.add(wid)
     m10, m20 = metrics(seq, grades, 10), metrics(seq, grades, 20)
-    md += ["", "**S2. D1 scored on the 20-paper ranked list in Undermind's written summary** instead of its "
-           "score-ordered list of 45 (protocol section 5 fixes the latter as primary): "
+    md += ["", f"**S2. D1 scored on the {len(d1['summary_ranked_list_not_scored'])}-paper ranked list in Undermind's written summary** instead of its "
+           f"score-ordered list of {len(d1['items'])} (protocol section 5 fixes the latter as primary): "
            f"P@10 {m10['P']:.2f}, P@20 {m20['P']:.2f}, R@20 {m20['R']:.2f}, nDCG@10 {m10['nDCG']:.3f}, "
            f"nDCG@20 {m20['nDCG']:.3f}.", ""]
     (OUT / "RESULTS.md").write_text("\n".join(md), encoding="utf-8")
