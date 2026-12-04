@@ -65,7 +65,7 @@ def main():
             rows.append({"run": run, "label": LABEL[run], "list_length": len(lists[run]), "k": k,
                          **{key: round(v, 3) if isinstance(v, float) else v for key, v in m.items()}})
     with open(OUT / "metrics.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -78,7 +78,7 @@ def main():
     unique = {r: sorted((scored[r] & rel) - set().union(*(scored[o] for o in runs if o != r))) for r in runs}
 
     md = ["# Results", "",
-          f"Pool: {len(works)} works after deduplication; {R2} judged directly relevant (grade 2), "
+          f"The pool has {len(works)} deduplicated works, with {R2} judged directly relevant (grade 2) and "
           f"{R1} at grade 1 or 2. Judgements are provisional LLM judgements (see judgements/README.md).", "",
           "Strict measures count grade 2 only. P = precision, R = recall against the pool's grade-2 works, "
           "nDCG uses gains 3/1/0. Positions past the end of a list count as non-relevant, which penalises short lists.", "",
@@ -128,9 +128,10 @@ def main():
            f"found by a deep run but by no basic run: {len(alldeep - allbasic)}.", ""]
     # Sensitivity analyses (exploratory, not in the protocol)
     rules = {r["work_id"]: r["rule"] for r in csv.DictReader(open(HERE / "judgements" / "judgements.csv", encoding="utf-8"))}
-    alt = {w: (2 if rules[w] == "R1" else g) for w, g in grades.items()}
+    multi_stage = {w for w, g in grades.items() if rules[w] == "R1" and g == 1}
+    alt = {w: (2 if w in multi_stage else g) for w, g in grades.items()}
     md += ["## Sensitivity (exploratory, not in the protocol)", "",
-           "**S1. Rule R1 reversed:** the 10 multi-stage studies graded 1 under rule R1 are regraded 2 "
+           f"**S1. Rule R1 reversed.** The {len(multi_stage)} multi-stage studies graded 1 under rule R1 are regraded 2 "
            f"(grade-2 works rise from {R2} to {sum(1 for g in alt.values() if g == 2)}).", "",
            "| Run | P@20 | R@20 | nDCG@20 | P@20 (R1 reversed) | R@20 (R1 reversed) | nDCG@20 (R1 reversed) |",
            "|---|---|---|---|---|---|---|"]
@@ -150,8 +151,8 @@ def main():
         seq.append(None if wid in seen else wid)
         seen.add(wid)
     m10, m20 = metrics(seq, grades, 10), metrics(seq, grades, 20)
-    md += ["", "**S2. D1 scored on the 20-paper ranked list in Undermind's written summary** instead of its "
-           "score-ordered list of 45 (protocol section 5 fixes the latter as primary): "
+    md += ["", f"**S2. D1 sensitivity using the {len(seq)}-paper ranking in Undermind's written summary.** "
+           f"The primary analysis uses the {len(d1['items'])}-paper native score-ordered list. "
            f"P@10 {m10['P']:.2f}, P@20 {m20['P']:.2f}, R@20 {m20['R']:.2f}, nDCG@10 {m10['nDCG']:.3f}, "
            f"nDCG@20 {m20['nDCG']:.3f}.", ""]
     (OUT / "RESULTS.md").write_text("\n".join(md), encoding="utf-8")
