@@ -1,0 +1,21 @@
+{
+  "seq": 4,
+  "tool": "Consensus.create_thread",
+  "called_at": "2026-12-04T14:49:38.046Z",
+  "returned_at": "2026-12-04T14:49:47.052Z",
+  "is_error": false,
+  "arguments": {
+    "input_message": "Can large language models generate Boolean search strategies for systematic reviews as effectively as expert human searchers? Identify empirical evaluations and methodological studies of LLM-generated Boolean database search strategies for systematic reviews, including comparisons with expert or published human strategies and measurements of recall, precision and search quality. Include relevant studies regardless of whether results favour LLMs or humans. Provide a ranked list of relevant papers, most relevant first, with titles and DOIs where available, and summarise the evidence. Aim for at least 20 relevant papers if available; do not pad with irrelevant papers.",
+    "mode": "deep"
+  },
+  "response_text": "{\"thread_id\":\"K8RNecynQPi-qz66KIOYpw\",\"interaction_id\":\"P0ByDfGOQwiQ0eR-RKFaOg\",\"title\":\"Can large language models generate Boolean search strategies for systematic…\",\"mode\":\"deep\",\"status\":\"running\",\"step_count\":0,\"url\":\"https://consensus.app/search/can-large-language-models-generate-boolean-search-/K8RNecynQPi-qz66KIOYpw/\",\"poll_after_seconds\":20,\"max_wait_seconds\":600}",
+  "truncated_in_agent_context": false,
+  "redactions": null,
+  "response_bytes": 376,
+  "connector_content": [
+    {
+      "type": "text",
+      "text": "{\"thread_id\": \"K8RNecynQPi-qz66KIOYpw\", \"interaction_id\": \"P0ByDfGOQwiQ0eR-RKFaOg\", \"created_at\": \"2026-12-04T14:49:46.901853Z\", \"title\": \"Can large language models generate Boolean search strategies for systematic…\", \"status\": \"running\", \"mode\": \"deep\", \"url\": \"https://consensus.app/search/can-large-language-models-generate-boolean-search-/K8RNecynQPi-qz66KIOYpw/\", \"message_for_user\": \"Consensus research thread started: [View this in Consensus](https://consensus.app/search/can-large-language-models-generate-boolean-search-/K8RNecynQPi-qz66KIOYpw/)\", \"display_first\": true, \"poll_after_seconds\": 20, \"max_wait_seconds\": 600, \"next_steps\": \"Wait 20 seconds (use a sleep/timeout) between each get_thread(thread_id='K8RNecynQPi-qz66KIOYpw') call. Poll until status becomes 'idle'. Stop after ~10 minutes. Polling faster does not speed up the agent. Do not call add_to_thread on this thread while its status is 'running'.\", \"render_instructions\": [\"1. FIRST, before any other output, reproduce message_for_user verbatim so the user gets the Consensus link immediately. The anchor text must be exactly 'View this in Consensus' — never hyperlink the thread title, a paper title, or any other phrase.\", \"2. Then tell the user the agent is running and that results take a few minutes.\", \"3. When the final get_thread response returns status='idle', follow the render_instructions in that response. Do not paste the analysis inline into chat.\"], \"schema_note\": \"Dispatch confirmation (status='running'). Fields: thread_id, interaction_id, created_at, title, status, mode, url, message_for_user, display_first, poll_after_seconds, max_wait_seconds, next_steps.\"}"
+    }
+  ]
+}

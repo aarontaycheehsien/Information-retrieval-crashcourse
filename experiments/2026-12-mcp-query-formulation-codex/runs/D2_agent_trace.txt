@@ -1,0 +1,45 @@
+- I'll search for comparative retrieval evaluations and methodological assessments of Boolean search generation.
+- Searched "large language models Boolean database search strategies systematic reviews expert human published strategies recall precision"
+- Searched "LLM-generated Boolean search strategies systematic reviews methodological evaluation search quality validity reproducibility"
+- I've found several direct evaluations with differing conclusions. I'll follow their citing literature and read the core comparisons closely.
+- Forward citation search on 2 papers (50 papers)
+- Read 4 papers (abstracts and PDFs)
+- Searched "ChatGPT Boolean search strategy systematic review medical librarian expert PRESS search quality sensitivity precision evaluation"
+- The librarian-focused search found additional direct comparisons. I'll examine their results and broaden coverage beyond biomedical reviews.
+- Read 4 papers (abstracts)
+- Searched "large language models ChatGPT Boolean search string generation systematic literature reviews software engineering empirical evaluation recall precision"
+- Found papers sharing references (50 papers)
+- Some studies measure relevant-study recall, while others measure overlap or checklist quality. I'll distinguish these and examine newer model-development results.
+- Read 2 papers (full text)
+- Read 4 papers (abstracts and PDFs)
+- Read 4 papers (abstracts)
+- The evidence includes both human advantages and competitive LLM results. I'll check additional candidates carefully so the ranked list stays relevant.
+- Read 4 papers (abstracts and PDFs)
+- Read 4 papers (abstracts and PDFs)
+- Read 4 papers (abstracts and PDFs)
+- Several promising results depend on restricted benchmarks or excluded failures. I'll verify those qualifications and trace early methodological studies.
+- Looked up DOI 10.1186/s12967-023-04371-5
+- Read 1 paper (full text)
+- Read 2 papers (abstracts and PDFs)
+- Searched "ChatGPT systematic review Boolean search strategy development translation controlled vocabulary hallucinations methodological evaluation"
+- I'll verify bibliographic details and distinguish genuine human comparisons from model-only improvements and feasibility demonstrations.
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- Read 2 papers (abstracts and PDFs)
+- I have enough directly relevant candidates for a substantial list. I'll check remaining integrated systems and verify which findings concern search generation itself.
+- Looked up a paper
+- Read 4 papers (abstracts and PDFs)
+- Read 2 papers (full text)
+- The positive studies use different human baselines, so their conclusions need careful qualification. I'll finish citation checks and recover available DOIs.
+- Backward citation search on "A Reproducibility and Generalizability Study of Large Language Models for Query Generation" (50 papers)
+- Read 2 papers (abstracts)
+- Read 2 papers (abstracts and PDFs)
+- I'll test the strongest claims of human-comparable performance against the papers, including positive findings, rather than relying on their summaries.
+- Read 5 papers (abstracts)
+- Read 4 papers (abstracts and PDFs)
+- The strongest positive findings are conditional, not evidence of general equivalence. I'll make one final citation check for overlooked direct comparisons.
+- Forward citation search on 4 papers (50 papers)
+- I've gathered over 20 relevant evaluations and methodological studies. I'll rank them by relevance and separate recall, precision, overlap, and search-quality findings.
+- Read 80 papers (abstracts)
+Papers: 1,786,249 retrieved, 277 eligible, 100 included in the analysis.

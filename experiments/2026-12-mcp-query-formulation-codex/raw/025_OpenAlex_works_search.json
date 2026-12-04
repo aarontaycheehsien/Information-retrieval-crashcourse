@@ -1,0 +1,16 @@
+{
+  "seq": 25,
+  "tool": "OpenAlex.works_search",
+  "called_at": "2026-12-04T14:55:42.738Z",
+  "returned_at": "2026-12-04T14:55:47.498Z",
+  "is_error": false,
+  "arguments": {
+    "search": "Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models",
+    "per_page": 5,
+    "select": "id,doi,title,publication_year"
+  },
+  "response_text": "{\"meta\": {\"count\": 9682, \"db_response_time_ms\": 158, \"page\": 1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works with (Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models) in the title, abstract, or full text\", \"x_new_oql\": \"get works with (Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models) in the title, abstract, or full text\", \"oqo\": {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\", \"value\": \"Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models\", \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models&per_page=5\", \"order\": \"best matches first\", \"order_default\": true}, \"cost_usd\": 0.001}, \"results\": [{\"id\": \"https://openalex.org/W7239637102\", \"doi\": null, \"title\": \"Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models\", \"publication_year\": 2024}, {\"id\": \"https://openalex.org/W4410157139\", \"doi\": \"https://doi.org/10.1093/jamia/ocaf063\", \"title\": \"The emergence of large language models as tools in literature reviews: a large language model-assisted systematic review\", \"publication_year\": 2025}, {\"id\": \"https://openalex.org/W4407965332\", \"doi\": \"https://doi.org/10.1186/s12939-025-02419-0\", \"title\": \"Evaluating and addressing demographic disparities in medical large language models: a systematic review\", \"publication_year\": 2025}, {\"id\": \"https://openalex.org/W4411569746\", \"doi\": \"https://doi.org/10.1017/rsm.2025.10014\", \"title\": \"Optimal large language models to screen citations for systematic reviews\", \"publication_year\": 2025}, {\"id\": \"https://openalex.org/W4402824743\", \"doi\": \"https://doi.org/10.1093/jamiaopen/ooae098\", \"title\": \"Literature search sandbox: a large language model that generates search queries for systematic reviews\", \"publication_year\": 2024}], \"group_by\": []}",
+  "truncated_in_agent_context": true,
+  "redactions": null,
+  "response_bytes": 2049
+}

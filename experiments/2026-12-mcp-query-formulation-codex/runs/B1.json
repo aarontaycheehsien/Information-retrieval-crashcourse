@@ -1,0 +1,172 @@
+{
+  "run_id": "B1",
+  "service": "Scite",
+  "tool": "search_literature",
+  "query_type": "Boolean",
+  "parsed_from": [
+    "raw/006_Scite_search_literature.json"
+  ],
+  "n_items": 20,
+  "items": [
+    {
+      "rank": 1,
+      "title": "Literature search sandbox: a large language model that generates search queries for systematic reviews",
+      "doi": "10.1093/jamiaopen/ooae098",
+      "year": 2024,
+      "vendor_id": "10.1093/jamiaopen/ooae098",
+      "abstract": "Abstract Objectives Development of search queries for systematic reviews (SRs) is time-consuming. In this work, we capitalize on recent advances in large language models (LLMs) and a relatively large dataset of natural language descriptions of revi..."
+    },
+    {
+      "rank": 2,
+      "title": "A Reproducibility and Generalizability Study of Large Language Models for Query Generation",
+      "doi": "10.1145/3673791.3698432",
+      "year": 2024,
+      "vendor_id": "10.1145/3673791.3698432",
+      "abstract": ""
+    },
+    {
+      "rank": 3,
+      "title": "Automated systematic reviews using machine learning and large language models in clinical practice guideline development: A perspective",
+      "doi": "10.1002/hkj2.70085",
+      "year": 2026,
+      "vendor_id": "10.1002/hkj2.70085",
+      "abstract": "Abstract Background Systematic reviews (SRs) are essential for the development of clinical practice guidelines but require time and human resources, raising concerns about sustainability and timeliness. Recent advances in machine learning (M..."
+    },
+    {
+      "rank": 4,
+      "title": "Large language model enhanced framework for systematic reviews and meta-analyses",
+      "doi": "10.1136/bmjdhai-2025-000017",
+      "year": 2025,
+      "vendor_id": "10.1136/bmjdhai-2025-000017",
+      "abstract": "Objective To evaluate and synthesise current applications of large language models (LLMs) in systematic reviews and meta-analyses (SRMAs), identify key limitations and propose an enhanced theoretical framework to improve the efficiency, scalability and reliability of evidence synth..."
+    },
+    {
+      "rank": 5,
+      "title": "Scientific Knowledge Discovery in the Age of Large Language Models",
+      "doi": "10.48550/arxiv.2607.26670",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2607.26670",
+      "abstract": "The rapid growth of scholarly literature has made identifying relevant publications increasingly difficult, and conventional search systems still depend heavily on manually formulated queries and effortful manual inspection. Generative large language models (LLMs) offer a more flexible alternative, ..."
+    },
+    {
+      "rank": 6,
+      "title": "MedRAGent: An Automatic Literature Retrieval and Screening System Utilizing Large Language Models with Retrieval-Augmented Generation",
+      "doi": "10.1101/2025.09.18.25335860",
+      "year": 2025,
+      "vendor_id": "10.1101/2025.09.18.25335860",
+      "abstract": "Background: Systematic reviews play a critical role in synthesizing evidence across numerous studies, providing a foundation for informed decision-making in medical practice. However, the process is resource-intensive, requiring proficiency in constructing Boolean queries and screening extensive lit..."
+    },
+    {
+      "rank": 7,
+      "title": "An Empirical Study Evaluating ChatGPT's Performance in Generating Search Strategies for Systematic Reviews",
+      "doi": "10.1002/pra2.1039",
+      "year": 2024,
+      "vendor_id": "10.1002/pra2.1039",
+      "abstract": "ABSTRACTThis study evaluated the performance of ChatGPT‐3.5 and ChatGPT‐4 in developing search strategies for systematic reviews. Using the Peer Review of Electronic Search Strategies (PRESS) framework, we employed a two‐round testing format for each version. In the first round, both versions displa..."
+    },
+    {
+      "rank": 8,
+      "title": "The emergence of large language models as tools in literature reviews: a large language model-assisted systematic review",
+      "doi": "10.1093/jamia/ocaf063",
+      "year": 2025,
+      "vendor_id": "10.1093/jamia/ocaf063",
+      "abstract": "Abstract Objectives This study aims to summarize the usage of large language models (LLMs) in the process of creating a scientific review by looking at the methodological papers that describe the use of LLMs in review automation and the review pape..."
+    },
+    {
+      "rank": 9,
+      "title": "A Systematic Review of Large Language Models in Medical Specialties: Applications, Challenges and Future Directions",
+      "doi": "10.3390/info16060489",
+      "year": 2025,
+      "vendor_id": "10.3390/info16060489",
+      "abstract": "This systematic review evaluates recent literature from January 2021 to March 2024 on large language model (LLM) applications across diverse medical specialties. Searching PubMed, Web of Science, and Scopus, we included 84 studies. LLMs were applied to tasks such as clinical natural language process..."
+    },
+    {
+      "rank": 10,
+      "title": "AI ‐Augmented Search for Systematic Reviews: A Comparative Analysis",
+      "doi": "10.1002/pra2.1290",
+      "year": 2025,
+      "vendor_id": "10.1002/pra2.1290",
+      "abstract": "ABSTRACTResearchers are increasingly seeking to automate systematic review workflows to reduce time and labor. However, AI‐generated search strategies often contain errors that can significantly undermine the reliability of the evidence. To evaluate the relevancy and reproducibility of automated sea..."
+    },
+    {
+      "rank": 11,
+      "title": "Large Language Models and Empathy: Systematic Review",
+      "doi": "10.2196/52597",
+      "year": 2024,
+      "vendor_id": "10.2196/52597",
+      "abstract": "Background Empathy, a fundamental aspect of human interaction, is characterized as the ability to experience another being’s emotions within oneself. In health care, empathy is a fundamental for health care professionals and patients’ interaction. It is a unique quality to humans that la..."
+    },
+    {
+      "rank": 12,
+      "title": "Large Language Models (LLMs) and Empathy – A Systematic Review",
+      "doi": "10.1101/2023.08.07.23293769",
+      "year": 2023,
+      "vendor_id": "10.1101/2023.08.07.23293769",
+      "abstract": "AbstractPurposeEmpathy, a cornerstone of human interaction, is a unique quality to humans that Large Language Models (LLMs) are believed to lack. Our study aims to review the literature on the capacity of LLMs in demonstrating empathyMethodsWe conducted a literature search on MEDLINE up to July 2023..."
+    },
+    {
+      "rank": 13,
+      "title": "Applications of Large Language Models in Medical Research: From Systematic Reviews to Clinical Studies",
+      "doi": "10.3390/bioengineering13030365",
+      "year": 2026,
+      "vendor_id": "10.3390/bioengineering13030365",
+      "abstract": "Background: Large Language Models (LLMs) are reshaping medical research workflows. Objective: This narrative review synthesizes evidence on LLM applications across systematic reviews, scientific writing, and clinical research. Methods: We reviewed literature from 2023–2025 examining LLM applications..."
+    },
+    {
+      "rank": 14,
+      "title": "A Systematic Review of Large Language Models in Medical Specialties: Applications, Challenges and Future Directions",
+      "doi": "10.21203/rs.3.rs-5128451/v2",
+      "year": 2025,
+      "vendor_id": "10.21203/rs.3.rs-5128451/v2",
+      "abstract": "Abstract Background: Large Language Models (LLMs) are one of the artificial intelligence (AI) technologies used to understand and generate text, summarize information, and comprehend contextual cues. LLMs have been increasingly used by researchers in various medical applications, but their e..."
+    },
+    {
+      "rank": 15,
+      "title": "Testing and Evaluation of Generative Large Language Models in Electronic Health Record Applications: A Systematic Review",
+      "doi": "10.1101/2024.08.11.24311828",
+      "year": 2024,
+      "vendor_id": "10.1101/2024.08.11.24311828",
+      "abstract": "AbstractBackgroundGenerative Large language models (LLMs) represent a significant advancement in natural language processing, achieving state-of-the-art performance across various tasks. However, their application in clinical settings using real electronic health records (EHRs) is still rare and pre..."
+    },
+    {
+      "rank": 16,
+      "title": "Evaluation of Large Language Models in Medical Examinations: A Scoping Review Protocol",
+      "doi": "10.1101/2025.06.11.25329442",
+      "year": 2025,
+      "vendor_id": "10.1101/2025.06.11.25329442",
+      "abstract": "AbstractIntroductionLarge language models (LLMs) demonstrate human-level performance in three key domains: linguistic understanding, knowledge-based reasoning, and complex problem-solving. These characteristics make LLMs valuable tools for medical education. Standardized medical examinations evaluat..."
+    },
+    {
+      "rank": 17,
+      "title": "Evaluating Large Language Models in Ophthalmology: Systematic Review",
+      "doi": "10.2196/76947",
+      "year": 2025,
+      "vendor_id": "10.2196/76947",
+      "abstract": "Background Large language models (LLMs) have the potential to revolutionize ophthalmic care, but their evaluation practice remains fragmented. A systematic assessment is crucial to identify gaps and guide future evaluation practices and clinical integration. ..."
+    },
+    {
+      "rank": 18,
+      "title": "Can large language models fully automate or partially assist paper selection in systematic reviews?",
+      "doi": "10.1136/bjo-2024-326254",
+      "year": 2025,
+      "vendor_id": "10.1136/bjo-2024-326254",
+      "abstract": "Background/aimsLarge language models (LLMs) have substantial potential to enhance the efficiency of academic research. The accuracy and performance of LLMs in a systematic review, a core part of evidence building, has yet to be studied in detail.MethodsWe introduced two LLM-based approaches of syste..."
+    },
+    {
+      "rank": 19,
+      "title": "Testing and evaluation of generative large language models in electronic health record applications: a systematic review",
+      "doi": "10.1093/jamia/ocaf233",
+      "year": 2026,
+      "vendor_id": "10.1093/jamia/ocaf233",
+      "abstract": "Abstract Background The use of generative large language models (LLMs) with electronic health record (EHR) data is rapidly expanding to support clinical and research tasks. This systematic review characterizes the clinical fields and use cas..."
+    },
+    {
+      "rank": 20,
+      "title": "An Agentic AI-Aided Review of Large Language Model Applications in Literature Reviews: A Seven-Layer Architecture",
+      "doi": "10.3390/informatics13100160",
+      "year": 2026,
+      "vendor_id": "10.3390/informatics13100160",
+      "abstract": "The growing volume of scientific output and the pace of AI advancement create a dual challenge: traditional systematic reviews take twelve to eighteen months to complete, risking obsolescence before publication, while the technology needed to accelerate them is itself advancing faster than it can be..."
+    }
+  ]
+}

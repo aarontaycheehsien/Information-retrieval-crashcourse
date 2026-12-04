@@ -1,0 +1,10 @@
+{
+  "10.1038/s41467-025-62058-5": {
+    "text": "Abstract Applying artificial intelligence (AI) for systematic literature review holds great potential for enhancing evidence-based medicine, yet has been limited by insufficient training and evaluation. Here, we present LEADS, an AI foundation model trained on 633,759 samples curated from ...\n\nThis approach significantly increased the coverage of synthetic queries, retrieving over 80% of ground-truth studies, making it possible for LEADS to surpass GPT-4o while learning from GPT-4o’s outputs.\nThe remaining queries are then designated as synthetic ground-truth queries, achieving an average recall of 0.82.\nOur test set encompasses over 10,000 systematic reviews across diverse therapeutic areas (Fig.2b).\nIn experiments, LEADS demonstrates consistent improvements over four cutting-edge large language models (LLMs) on six literature mining tasks, e.g., study search, screening, and data extraction.\nHere, we present LEADS, an AI foundation model trained on 633,759 samples curated from 21,335 systematic reviews, 453,625 clinical trial publications, and 27,015 clinical trial registries.",
+    "source": "Scite abstract lookup (026_Scite_search_literature.json) and Consensus quoted passages (022_Consensus_get_thread.json)"
+  },
+  "10.1038/s41746-025-01840-7": {
+    "text": "Abstract Clinical evidence synthesis largely relies on systematic reviews (SR) of clinical studies from medical literature. Here, we propose a generative artificial intelligence (AI) pipeline named to streamline study search, study screening, and data extraction tasks in SR. We chose publ...\n\nFor study search, it achieves high recall rates (Ours 0.711-0.834 v.s. Human baseline 0.138-0.232).\nWe created two baselines as the comparison: GPT-4 and Human.\nHere, we propose a generative artificial intelligence (AI) pipeline named TrialMind to streamline study search, study screening, and data extraction tasks in SR.",
+    "source": "Scite abstract lookup (026_Scite_search_literature.json) and Consensus quoted passages (022_Consensus_get_thread.json)"
+  }
+}

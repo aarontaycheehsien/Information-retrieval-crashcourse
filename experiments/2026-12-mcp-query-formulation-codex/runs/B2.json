@@ -1,0 +1,172 @@
+{
+  "run_id": "B2",
+  "service": "Scite",
+  "tool": "search_literature",
+  "query_type": "Keywords",
+  "parsed_from": [
+    "raw/007_Scite_search_literature.json"
+  ],
+  "n_items": 20,
+  "items": [
+    {
+      "rank": 1,
+      "title": "Literature search sandbox: a large language model that generates search queries for systematic reviews",
+      "doi": "10.1093/jamiaopen/ooae098",
+      "year": 2024,
+      "vendor_id": "10.1093/jamiaopen/ooae098",
+      "abstract": "Abstract Objectives Development of search queries for systematic reviews (SRs) is time-consuming. In this work, we capitalize on recent advances in large language models (LLMs) and a relatively large dataset of natural language descriptions of revi..."
+    },
+    {
+      "rank": 2,
+      "title": "Can ChatGPT Write a Good Boolean Query for Systematic Review Literature Search?",
+      "doi": "10.48550/arxiv.2302.03495",
+      "year": 2023,
+      "vendor_id": "10.48550/arxiv.2302.03495",
+      "abstract": "Systematic reviews are comprehensive reviews of the literature for a highly focused research question. These reviews are often treated as the highest form of evidence in evidence-based medicine, and are the key strategy to answer research questions in the medical field. To create a high-quality syst..."
+    },
+    {
+      "rank": 3,
+      "title": "Using large language models to directly screen electronic databases as an alternative to traditional search strategies such as the Cochrane highly sensitive search for filtering randomized controlled trials in systematic reviews",
+      "doi": "10.1017/rsm.2025.10034",
+      "year": 2025,
+      "vendor_id": "10.1017/rsm.2025.10034",
+      "abstract": "Abstract A critical step in systematic reviews involves the definition of a search strategy, with keywords and Boolean logic, to filter electronic databases. We hypothesize that it is possible to screen articles in electronic databases using large language models (LLMs) as an alternative to searc..."
+    },
+    {
+      "rank": 4,
+      "title": "LLM-as-a-Judge: automated evaluation of search query parsing using large language models",
+      "doi": "10.3389/fdata.2025.1611389",
+      "year": 2025,
+      "vendor_id": "10.3389/fdata.2025.1611389",
+      "abstract": "IntroductionThe adoption of Large Language Models (LLMs) in search systems necessitates new evaluation methodologies beyond traditional rule-based or manual approaches.MethodsWe propose a general framework for evaluating structured outputs using LLMs, focusing on search query parsing within an onlin..."
+    },
+    {
+      "rank": 5,
+      "title": "Boolean queries are all you need?",
+      "doi": "10.48550/arxiv.2607.11362",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2607.11362",
+      "abstract": "We equipped an LLM-based search agent with access to a Boolean retrieval engine to search the MS MARCO V2.1 deduped segment collection used by the TREC 2024 RAG track. Over a standard track subset of 86 topics -and operating under a budget of 100 model calls/topic -the agent achieved an NDCG@10 of 0..."
+    },
+    {
+      "rank": 6,
+      "title": "An Empirical Study Evaluating ChatGPT's Performance in Generating Search Strategies for Systematic Reviews",
+      "doi": "10.1002/pra2.1039",
+      "year": 2024,
+      "vendor_id": "10.1002/pra2.1039",
+      "abstract": "ABSTRACTThis study evaluated the performance of ChatGPT‐3.5 and ChatGPT‐4 in developing search strategies for systematic reviews. Using the Peer Review of Electronic Search Strategies (PRESS) framework, we employed a two‐round testing format for each version. In the first round, both versions displa..."
+    },
+    {
+      "rank": 7,
+      "title": "A Reproducibility and Generalizability Study of Large Language Models for Query Generation",
+      "doi": "10.1145/3673791.3698432",
+      "year": 2024,
+      "vendor_id": "10.1145/3673791.3698432",
+      "abstract": ""
+    },
+    {
+      "rank": 8,
+      "title": "MedRAGent: An Automatic Literature Retrieval and Screening System Utilizing Large Language Models with Retrieval-Augmented Generation",
+      "doi": "10.1101/2025.09.18.25335860",
+      "year": 2025,
+      "vendor_id": "10.1101/2025.09.18.25335860",
+      "abstract": "Background: Systematic reviews play a critical role in synthesizing evidence across numerous studies, providing a foundation for informed decision-making in medical practice. However, the process is resource-intensive, requiring proficiency in constructing Boolean queries and screening extensive lit..."
+    },
+    {
+      "rank": 9,
+      "title": "AI ‐Augmented Search for Systematic Reviews: A Comparative Analysis",
+      "doi": "10.1002/pra2.1290",
+      "year": 2025,
+      "vendor_id": "10.1002/pra2.1290",
+      "abstract": "ABSTRACTResearchers are increasingly seeking to automate systematic review workflows to reduce time and labor. However, AI‐generated search strategies often contain errors that can significantly undermine the reliability of the evidence. To evaluate the relevancy and reproducibility of automated sea..."
+    },
+    {
+      "rank": 10,
+      "title": "Can generative AI facilitate the research process? It’s complicated",
+      "doi": "10.5860/crln.84.9.342",
+      "year": 2023,
+      "vendor_id": "10.5860/crln.84.9.342",
+      "abstract": "Scholarly CommunicationG enerative artificial intelligence (AI) describes algorithms (such as ChatGPT) that can be used to create new content, including audio, code, images, text, simulations, and videos. Large Language Models are specialized AI models trained on enormous volumes of text data and cr..."
+    },
+    {
+      "rank": 11,
+      "title": "AutoBool: An Reinforcement-Learning trained LLM for Effective Automated Boolean Query Generation for Systematic Reviews",
+      "doi": "10.48550/arxiv.2602.00005",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2602.00005",
+      "abstract": "We present AutoBool, a reinforcement learning (RL) framework that trains large language models (LLMs) to generate effective Boolean queries for medical systematic reviews. Boolean queries are the primary mechanism for literature retrieval in this domain and must achieve high recall while maintaining..."
+    },
+    {
+      "rank": 12,
+      "title": "Exploring the use of generative artificial intelligence in systematic searching: A comparative case study of a human librarian, ChatGPT-4 and ChatGPT-4 Turbo",
+      "doi": "10.1177/03400352241263532",
+      "year": 2024,
+      "vendor_id": "10.1177/03400352241263532",
+      "abstract": "The advancement of ChatGPT-powered artificial intelligence (AI) opens up new possibilities for conducting systematic reviews. This study aims to examine how ChatGPT-powered AI can assist in the steps involved in systematic reviews, and its potential and challenges. The authors utilize a comparative ..."
+    },
+    {
+      "rank": 13,
+      "title": "Automated MeSH Term Suggestion for Effective Query Formulation in Systematic Reviews Literature Search",
+      "doi": "10.48550/arxiv.2209.08687",
+      "year": 2022,
+      "vendor_id": "10.48550/arxiv.2209.08687",
+      "abstract": "High-quality medical systematic reviews require comprehensive literature searches to ensure the recommendations and outcomes are sufficiently reliable. Indeed, searching for relevant medical literature is a key phase in constructing systematic reviews and often involves domain (medical researchers) ..."
+    },
+    {
+      "rank": 14,
+      "title": "Integrating LLMs into IoT-Driven Smart Healthcare Systems: A Systematic Literature Review and Future Agenda",
+      "doi": "10.3390/iot7030075",
+      "year": 2026,
+      "vendor_id": "10.3390/iot7030075",
+      "abstract": "The convergence of Large Language Models (LLMs) with the Internet of Things (IoT) is driving a transformative shift toward a continuous, context-aware smart healthcare ecosystem. Due to its novelty, existing research in this domain remains fragmented, leaving a critical gap in unified frameworks tha..."
+    },
+    {
+      "rank": 15,
+      "title": "A Large-Scale, Cross-Disciplinary Corpus of Systematic Reviews",
+      "doi": "10.48550/arxiv.2604.22864",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2604.22864",
+      "abstract": "Existing benchmarks for systematic reviewing remain limited either in scale or in disciplinary coverage, with some collections comprising only a modest number of topics and others focusing primarily on biomedical research. We present Webis-SR4ALL-26, a large-scale, cross-disciplinary corpus of 301,8..."
+    },
+    {
+      "rank": 16,
+      "title": "Future of Evidence Synthesis: Automated, Living, and Interactive Systematic Reviews and Meta-analyses",
+      "doi": "10.1016/j.mcpdig.2024.05.023",
+      "year": 2024,
+      "vendor_id": "10.1016/j.mcpdig.2024.05.023",
+      "abstract": ""
+    },
+    {
+      "rank": 17,
+      "title": "Context-Aware Search: LLM-Driven Model for Searching Emerging Topics",
+      "doi": "10.21203/rs.3.rs-6042607/v1",
+      "year": 2025,
+      "vendor_id": "10.21203/rs.3.rs-6042607/v1",
+      "abstract": "Abstract As new topics emerge, users often struggle to find relevant and reliable information due to evolving terminology, ambiguous queries, and a lack of indexed resources. Traditional search engines may fail to capture the context and intent behind such searches, leading to suboptimal res..."
+    },
+    {
+      "rank": 18,
+      "title": "Artificial Intelligence, Large Language Models, and Machine Learning in Islamic Finance: A Bibliometric and Content Analysis Review (2018-2025)",
+      "doi": "10.21203/rs.3.rs-10530226/v1",
+      "year": 2026,
+      "vendor_id": "10.21203/rs.3.rs-10530226/v1",
+      "abstract": "Abstract Purpose: Artificial intelligence (AI), machine learning (ML), and large language models (LLMs) are reshaping global financial services, yet no systematic review has examined their application within Islamic finance—a multi-trillion-dollar..."
+    },
+    {
+      "rank": 19,
+      "title": "ReviewPilot: A Multi-Agent System for Screening and Data Extraction in Systematic Reviews",
+      "doi": "10.48550/arxiv.2610.21042",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2610.21042",
+      "abstract": "Systematic literature reviews follow the PRISMA process of screening scholarly works and extracting evidence from included studies. Deep research tools based on large language models (LLMs) can search and summarize the literature but do not record which studies are excluded or where extracted values..."
+    },
+    {
+      "rank": 20,
+      "title": "Automated systematic reviews using machine learning and large language models in clinical practice guideline development: A perspective",
+      "doi": "10.1002/hkj2.70085",
+      "year": 2026,
+      "vendor_id": "10.1002/hkj2.70085",
+      "abstract": "Abstract Background Systematic reviews (SRs) are essential for the development of clinical practice guidelines but require time and human resources, raising concerns about sustainability and timeliness. Recent advances in machine learning (M..."
+    }
+  ]
+}

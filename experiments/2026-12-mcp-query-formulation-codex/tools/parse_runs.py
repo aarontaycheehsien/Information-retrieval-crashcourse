@@ -13,15 +13,15 @@ RUNS = HERE / "runs"
 
 # Basic runs: run id -> (service, tool, query type, raw file)
 BASIC = {
-    "B1": ("Scite", "search_literature", "Boolean", "005_Scite_search_literature.json"),
-    "B2": ("Scite", "search_literature", "Keywords", "006_Scite_search_literature.json"),
-    "B3": ("Scite", "search_literature", "Natural-language question", "007_Scite_search_literature.json"),
-    "B4": ("Consensus", "search", "Boolean", "008_Consensus_search.json"),
-    "B5": ("Consensus", "search", "Keywords", "009_Consensus_search.json"),
-    "B6": ("Consensus", "search", "Natural-language question", "010_Consensus_search.json"),
-    "B7": ("Undermind", "search_papers", "Hypothetical abstract", "011_Undermind_search_papers.json"),
+    "B1": ("Scite", "search_literature", "Boolean", "006_Scite_search_literature.json"),
+    "B2": ("Scite", "search_literature", "Keywords", "007_Scite_search_literature.json"),
+    "B3": ("Scite", "search_literature", "Natural-language question", "008_Scite_search_literature.json"),
+    "B4": ("Consensus", "search", "Boolean", "009_Consensus_search.json"),
+    "B5": ("Consensus", "search", "Keywords", "010_Consensus_search.json"),
+    "B6": ("Consensus", "search", "Natural-language question", "011_Consensus_search.json"),
+    "B7": ("Undermind", "search_papers", "Hypothetical abstract", "012_Undermind_search_papers.json"),
 }
-UNDERMIND_DOIS = ["012_Undermind_get_paper_info.json"]
+UNDERMIND_DOIS = ["013_Undermind_get_paper_info.json"]
 
 
 def norm_doi(doi):
@@ -49,27 +49,19 @@ def parse_scite(text):
             for i, h in enumerate(data["hits"], 1)]
 
 
-CONS_HEAD = re.compile(r"^\[(\d+)\] \[(.+?)\]\((.+?)\) \((.*)\)$", re.M)
-
-
 def parse_consensus_search(text):
-    heads = list(CONS_HEAD.finditer(text))
-    items = []
-    for j, m in enumerate(heads):
-        end = heads[j + 1].start() if j + 1 < len(heads) else len(text)
-        block = text[m.end():end]
-        lines = [ln for ln in block.splitlines()
-                 if not re.match(r"\s*(id:|Study:|Institutions:|Access through|Full-text excerpts|>)", ln)]
-        meta = m.group(4)
-        doi = re.search(r"DOI: (\S+?)\)?$", meta)
-        year = re.search(r"\b(19|20)\d{2}\b", meta)
-        vid = re.search(r"id: (\S+)", block)
-        items.append({"rank": int(m.group(1)), "title": clean(m.group(2)),
-                      "doi": norm_doi(doi.group(1)) if doi else None,
-                      "year": int(year.group(0)) if year else None,
-                      "vendor_id": vid.group(1) if vid else m.group(3),
-                      "abstract": clean(" ".join(lines))[:4000]})
-    return items
+    data = json.loads(text)
+    return [
+        {
+            "rank": rank,
+            "title": clean(paper["title"]),
+            "doi": norm_doi(paper.get("doi")),
+            "year": paper.get("year"),
+            "vendor_id": paper.get("paper_id"),
+            "abstract": clean(paper.get("abstract")),
+        }
+        for rank, paper in enumerate(data["papers"], 1)
+    ]
 
 
 UM_ENTRY = re.compile(r"^\[(\w+)\] (.+?) \((\d{4})\)\n", re.M | re.S)
@@ -96,8 +88,8 @@ def parse_undermind_search(text, dois):
     return items
 
 
-D1_LIST = "018_Undermind_inspect_deep_searches.json"
-D1_INFO = "019_Undermind_get_paper_info.json"
+D1_LIST = "016_Undermind_inspect_deep_searches.json"
+D1_INFO = "017_Undermind_get_paper_info.json"
 
 
 def undermind_info(name):
@@ -125,11 +117,12 @@ def parse_d1():
         rec = info[key]
         items.append({"rank": rank, "title": rec["title"], "doi": rec["doi"], "year": rec["year"],
                       "vendor_id": key, "vendor_score": float(score), "abstract": rec["abstract"]})
-    summary_list = re.findall(r"^\s+\d+\. \[(\w+)\] \*", text, re.M)
+    summary = text.split("Relevant Papers (showing", 1)[0]
+    summary_list = re.findall(r"^\s*\d+\. [^\n]*?\[(\w+)\]", summary, re.M)
     return items, summary_list
 
 
-D2_THREAD = "030_Consensus_get_thread.json"
+D2_THREAD = "022_Consensus_get_thread.json"
 
 
 def parse_d2():

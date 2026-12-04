@@ -1,0 +1,16 @@
+{
+  "seq": 24,
+  "tool": "OpenAlex.works_search",
+  "called_at": "2026-12-04T14:55:33.749Z",
+  "returned_at": "2026-12-04T14:55:41.600Z",
+  "is_error": false,
+  "arguments": {
+    "search": "Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT, Copilot, and Gemini",
+    "per_page": 5,
+    "select": "id,doi,title,publication_year"
+  },
+  "response_text": "{\"meta\": {\"count\": 198, \"db_response_time_ms\": 134, \"page\": 1, \"per_page\": 5, \"groups_count\": null, \"x_query\": {\"oql\": \"get works with (Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT Copilot \\\"and\\\" Gemini) in the title, abstract, or full text\", \"x_new_oql\": \"get works with (Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT Copilot \\\"and\\\" Gemini) in the title, abstract, or full text\", \"oqo\": {\"get_rows\": \"works\", \"filter_rows\": [{\"column_id\": \"fulltext.search\", \"value\": \"Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT Copilot and Gemini\", \"operator\": \"has\"}]}, \"url\": \"/works?filter=fulltext.search:Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT Copilot and Gemini&per_page=5\", \"order\": \"best matches first\", \"order_default\": true}, \"cost_usd\": 0.001}, \"results\": [{\"id\": \"https://openalex.org/W4417183323\", \"doi\": \"https://doi.org/10.1007/s11432-025-5000-y\", \"title\": \"AI4Research: a survey of artificial intelligence for scientific research\", \"publication_year\": 2026}, {\"id\": \"https://openalex.org/W4405939619\", \"doi\": \"https://doi.org/10.18203/2320-6012.ijrms20244167\", \"title\": \"Artificial intelligence in scientific writing: opportunities and ethical considerations\", \"publication_year\": 2024}, {\"id\": \"https://openalex.org/W7222874281\", \"doi\": \"https://doi.org/10.21580/daluang.v6i1.2026.32053\", \"title\": \"Use of generative artificial intelligence in medical libraries: A scoping review\", \"publication_year\": 2026}, {\"id\": \"https://openalex.org/W7117489256\", \"doi\": \"https://doi.org/10.20944/preprints202512.2507.v1\", \"title\": \"Generative Artificial Intelligence and Responsible Authorship: Scientific, Ethical, and Legal Considerations\", \"publication_year\": 2025}, {\"id\": \"https://openalex.org/W4404258056\", \"doi\": \"https://doi.org/10.21203/rs.3.rs-4892155/v2\", \"title\": \"Generative artificial intelligence in education: an umbrella review of applications and challenges\", \"publication_year\": 2024}], \"group_by\": []}",
+  "truncated_in_agent_context": true,
+  "redactions": null,
+  "response_bytes": 2199
+}

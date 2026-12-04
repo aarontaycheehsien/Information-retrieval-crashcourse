@@ -1,0 +1,18 @@
+{
+  "seq": 27,
+  "tool": "Scite.search_literature",
+  "called_at": "2026-12-04T14:55:54.311Z",
+  "returned_at": "2026-12-04T14:55:55.941Z",
+  "is_error": false,
+  "arguments": {
+    "titles": [
+      "Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models"
+    ],
+    "limit": 20,
+    "offset": 0
+  },
+  "response_text": "{\n  \"partial\": false,\n  \"count\": 0,\n  \"query\": \"\",\n  \"limit\": 20,\n  \"offset\": 0,\n  \"hint\": \"To get full details for a paper, call this tool again with its DOI in the `dois` parameter. Use `term` to search within the paper.\"\n}",
+  "truncated_in_agent_context": false,
+  "redactions": null,
+  "response_bytes": 225
+}

@@ -1,0 +1,172 @@
+{
+  "run_id": "B3",
+  "service": "Scite",
+  "tool": "search_literature",
+  "query_type": "Natural-language question",
+  "parsed_from": [
+    "raw/008_Scite_search_literature.json"
+  ],
+  "n_items": 20,
+  "items": [
+    {
+      "rank": 1,
+      "title": "Literature search sandbox: a large language model that generates search queries for systematic reviews",
+      "doi": "10.1093/jamiaopen/ooae098",
+      "year": 2024,
+      "vendor_id": "10.1093/jamiaopen/ooae098",
+      "abstract": "Abstract Objectives Development of search queries for systematic reviews (SRs) is time-consuming. In this work, we capitalize on recent advances in large language models (LLMs) and a relatively large dataset of natural language descriptions of revi..."
+    },
+    {
+      "rank": 2,
+      "title": "AI ‐Augmented Search for Systematic Reviews: A Comparative Analysis",
+      "doi": "10.1002/pra2.1290",
+      "year": 2025,
+      "vendor_id": "10.1002/pra2.1290",
+      "abstract": "ABSTRACTResearchers are increasingly seeking to automate systematic review workflows to reduce time and labor. However, AI‐generated search strategies often contain errors that can significantly undermine the reliability of the evidence. To evaluate the relevancy and reproducibility of automated sea..."
+    },
+    {
+      "rank": 3,
+      "title": "Classical databases and knowledge organization: A case for boolean retrieval and human decision‐making during searches",
+      "doi": "10.1002/asi.23250",
+      "year": 2014,
+      "vendor_id": "10.1002/asi.23250",
+      "abstract": "This paper considers classical bibliographic databases based on the Boolean retrieval model (such as MEDLINE and PsycInfo). This model is challenged by modern search engines and information retrieval (IR) researchers, who often consider Boolean retrieval a less efficient approach. The paper examines..."
+    },
+    {
+      "rank": 4,
+      "title": "Search strategy formulation for systematic reviews: Issues, challenges and opportunities",
+      "doi": "10.1016/j.iswa.2022.200091",
+      "year": 2022,
+      "vendor_id": "10.1016/j.iswa.2022.200091",
+      "abstract": ""
+    },
+    {
+      "rank": 5,
+      "title": "Automated MeSH Term Suggestion for Effective Query Formulation in Systematic Reviews Literature Search",
+      "doi": "10.48550/arxiv.2209.08687",
+      "year": 2022,
+      "vendor_id": "10.48550/arxiv.2209.08687",
+      "abstract": "High-quality medical systematic reviews require comprehensive literature searches to ensure the recommendations and outcomes are sufficiently reliable. Indeed, searching for relevant medical literature is a key phase in constructing systematic reviews and often involves domain (medical researchers) ..."
+    },
+    {
+      "rank": 6,
+      "title": "AutoBool: An Reinforcement-Learning trained LLM for Effective Automated Boolean Query Generation for Systematic Reviews",
+      "doi": "10.48550/arxiv.2602.00005",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2602.00005",
+      "abstract": "We present AutoBool, a reinforcement learning (RL) framework that trains large language models (LLMs) to generate effective Boolean queries for medical systematic reviews. Boolean queries are the primary mechanism for literature retrieval in this domain and must achieve high recall while maintaining..."
+    },
+    {
+      "rank": 7,
+      "title": "Errors to avoid when searching for studies for systematic reviews: A guide for nurse researchers",
+      "doi": "10.1111/opn.12533",
+      "year": 2023,
+      "vendor_id": "10.1111/opn.12533",
+      "abstract": "Systematic reviews aim to provide reliable answers to research questions by identifying and synthesising the available evidence using rigorous methods. This makes systematic reviews a cornerstone of evidence‐based practice in healthcare settings. However, despite the avowed aim and importance of sys..."
+    },
+    {
+      "rank": 8,
+      "title": "Weightage Identified Network of Keywords Technique: A Structured Approach in Identifying Keywords for Systematic Reviews",
+      "doi": "10.4258/hir.2025.31.1.48",
+      "year": 2025,
+      "vendor_id": "10.4258/hir.2025.31.1.48",
+      "abstract": "Objectives: The objective of this study was to develop the weightage identified network of keywords (WINK) technique for selecting and utilizing keywords to perform systematic reviews more efficiently. This technique aims to improve the thoroughness and precision of evidence synthesis by employing a..."
+    },
+    {
+      "rank": 9,
+      "title": "Can generative AI facilitate the research process? It’s complicated",
+      "doi": "10.5860/crln.84.9.342",
+      "year": 2023,
+      "vendor_id": "10.5860/crln.84.9.342",
+      "abstract": "Scholarly CommunicationG enerative artificial intelligence (AI) describes algorithms (such as ChatGPT) that can be used to create new content, including audio, code, images, text, simulations, and videos. Large Language Models are specialized AI models trained on enormous volumes of text data and cr..."
+    },
+    {
+      "rank": 10,
+      "title": "A Reproducibility and Generalizability Study of Large Language Models for Query Generation",
+      "doi": "10.1145/3673791.3698432",
+      "year": 2024,
+      "vendor_id": "10.1145/3673791.3698432",
+      "abstract": ""
+    },
+    {
+      "rank": 11,
+      "title": "Prompt Engineering for Large Language Models: A Systematic Review and Future Directions",
+      "doi": "10.21203/rs.3.rs-6551106/v1",
+      "year": 2025,
+      "vendor_id": "10.21203/rs.3.rs-6551106/v1",
+      "abstract": "Abstract The rapid evolution of large language models (LLMs) has significantly transformed various domains within artificial intelligence (AI) and natural language processing (NLP). Despite their widespread adoption, the discipline of prompt engineering, which is fundamental to maximizing th..."
+    },
+    {
+      "rank": 12,
+      "title": "Assessing the Efficacy of ChatGPT Versus Human Researchers in Identifying Relevant Studies on mHealth Interventions for Improving Medication Adherence in Patients With Ischemic Stroke When Conducting Systematic Reviews: Comparative Analysis",
+      "doi": "10.2196/51526",
+      "year": 2024,
+      "vendor_id": "10.2196/51526",
+      "abstract": "Background ChatGPT by OpenAI emerged as a potential tool for researchers, aiding in various aspects of research. One such application was the identification of relevant studies in systematic reviews. However, a comprehensive comparison of the efficacy of relevant study identification bet..."
+    },
+    {
+      "rank": 13,
+      "title": "Large Language Models for Web Accessibility: A Systematic Literature Review",
+      "doi": "10.1145/3800424.3800452",
+      "year": 2026,
+      "vendor_id": "10.1145/3800424.3800452",
+      "abstract": "Web accessibility aims to ensure that web content and services are usable by people with diverse abilities. In recent years, Large Language Models (LLMs) have been increasingly explored to support accessibility-related tasks on the web, such as content generation, issue detection, and remediation. H..."
+    },
+    {
+      "rank": 14,
+      "title": "Evaluating the utility of large language models in generating search strings for systematic reviews in anesthesiology: a comparative analysis of top-ranked journals",
+      "doi": "10.1136/rapm-2024-106231",
+      "year": 2025,
+      "vendor_id": "10.1136/rapm-2024-106231",
+      "abstract": "BackgroundThis study evaluated the effectiveness of large language models (LLMs), specifically ChatGPT 4o and a custom-designed model, Meta-Analysis Librarian, in generating accurate search strings for systematic reviews (SRs) in the field of anesthesiology.MethodsWe selected 85 SRs from the top 10 ..."
+    },
+    {
+      "rank": 15,
+      "title": "Who can you trust? A review of free online sources of “trustworthy” information about treatment effects for patients and the public",
+      "doi": "10.1186/s12911-019-0772-5",
+      "year": 2019,
+      "vendor_id": "10.1186/s12911-019-0772-5",
+      "abstract": "Background Information about effects of treatments based on unsystematic reviews of research evidence may be misleading. However, finding trustworthy information about the effects of treatments based on systematic reviews, which is accessible to patients and the public can be difficult...."
+    },
+    {
+      "rank": 16,
+      "title": "VALUE OF DATABASES OTHER THAN MEDLINE FOR RAPID HEALTH TECHNOLOGY ASSESSMENTS",
+      "doi": "10.1017/s0266462314000166",
+      "year": 2014,
+      "vendor_id": "10.1017/s0266462314000166",
+      "abstract": "Our findings highlight the importance of assessing the topic-specific relative value of including EMBASE, or more specialized databases, in HTA search protocols. Although MEDLINE continues to be a key resource for HTAs, the time and resource limitations inherent in the production of rapid HTAs requi..."
+    },
+    {
+      "rank": 17,
+      "title": "Can ChatGPT Write a Good Boolean Query for Systematic Review Literature Search?",
+      "doi": "10.48550/arxiv.2302.03495",
+      "year": 2023,
+      "vendor_id": "10.48550/arxiv.2302.03495",
+      "abstract": "Systematic reviews are comprehensive reviews of the literature for a highly focused research question. These reviews are often treated as the highest form of evidence in evidence-based medicine, and are the key strategy to answer research questions in the medical field. To create a high-quality syst..."
+    },
+    {
+      "rank": 18,
+      "title": "Find What You Need, Understand What You Find",
+      "doi": "10.1080/10447310701702352",
+      "year": 2007,
+      "vendor_id": "10.1080/10447310701702352",
+      "abstract": "This article presents a framework for research and development in user interfaces that support information seeking. The information-seeking process is described, and each of the subprocesses are discussed with an eye toward making user interfaces that closely couple support mechanisms. Recent result..."
+    },
+    {
+      "rank": 19,
+      "title": "Sensitivity and Precision of Search Strategies Built Using a Text‐Mining Word Frequency Tool (PubReMiner) Compared to Current Best Practice for Building Search Strategies: A Study Within a Review (SWAR)",
+      "doi": "10.1002/cesm.70074",
+      "year": 2026,
+      "vendor_id": "10.1002/cesm.70074",
+      "abstract": "ABSTRACT Objective PubReMiner is a text‐mining tool that analyses a seed set of citations to assess word frequency in titles, abstracts, and Medical Subject Headings (MeSH). This study aimed to determine the sensitivity and precision of sear..."
+    },
+    {
+      "rank": 20,
+      "title": "Dep-Search: Learning Dependency-Aware Reasoning Traces with Persistent Memory",
+      "doi": "10.48550/arxiv.2601.18771",
+      "year": 2026,
+      "vendor_id": "10.48550/arxiv.2601.18771",
+      "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities in complex reasoning tasks, particularly when augmented with search mechanisms that enable systematic exploration of external knowledge bases. The field has evolved from traditional retrieval-augmented generation (RAG) frameworks..."
+    }
+  ]
+}

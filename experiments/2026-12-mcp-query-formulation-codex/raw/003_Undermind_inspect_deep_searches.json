@@ -1,0 +1,21 @@
+{
+  "seq": 3,
+  "tool": "Undermind.inspect_deep_searches",
+  "called_at": "2026-12-04T14:49:34.147Z",
+  "returned_at": "2026-12-04T14:49:36.932Z",
+  "is_error": false,
+  "arguments": {
+    "workspace_id": "3cbc6b1a-bbbb-4946-993b-808b88234205",
+    "names": []
+  },
+  "response_text": "{\"result\":\"No deep searches found.\\n\\nWhen presenting papers in your reply, fetch their DOIs with get_paper_info (show_doi=true) and present cite keys as [[cite_key]](https://doi.org/<DOI>). Use the Link returned by get_paper_info for papers without a DOI.\"}",
+  "truncated_in_agent_context": false,
+  "redactions": null,
+  "response_bytes": 258,
+  "connector_content": [
+    {
+      "type": "text",
+      "text": "No deep searches found.\n\nWhen presenting papers in your reply, fetch their DOIs with get_paper_info (show_doi=true) and present cite keys as [[cite_key]](https://doi.org/<DOI>). Use the Link returned by get_paper_info for papers without a DOI."
+    }
+  ]
+}
