@@ -75,8 +75,12 @@ Pool: 210 returned records, 105 distinct records, **99 works** after merging ver
 - **Exploratory analyses** not in the protocol: union of query types within a service, and the
   sensitivity analyses S1 and S2.
 - **Redaction:** email addresses in raw responses (the connected Undermind account, and author
-  emails in some Consensus excerpts) are replaced with `[email redacted]`. Institutional proxy
-  links in Scite and Consensus responses are left as returned.
+  emails in some Consensus excerpts) are replaced with `[email redacted]`. Links returned with the
+  connected account's institutional settings are altered so the public log does not identify the
+  institution: proxy prefixes (ending `/login?url=`) are removed, leaving the target link, and library link
+  resolver (OpenURL) links are replaced with `[institutional link resolver URL removed]`. Each raw
+  file's `redactions` field counts what was changed. Ranked lists, the pool and every metric are
+  unaffected (rebuilt and checked).
 - **Vendor instructions:** Consensus's responses instructed the calling agent to reproduce its
   link first with fixed anchor text, copy its report verbatim and limit chat output to two or
   three sentences. Undermind asked for its interactive cards and DOI-linked cite keys. These were

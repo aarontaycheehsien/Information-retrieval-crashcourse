@@ -16,6 +16,12 @@ from pathlib import Path
 
 PREFIXES = ("mcp__Scite__", "mcp__Consensus__", "mcp__Undermind__", "mcp__OpenAlex__")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# Institutional proxy prefixes (e.g. http://libproxy.example.edu/login?url=) are stripped,
+# leaving the target link, so the public log does not identify the connected account's institution.
+PROXY = re.compile(r"https?://libproxy\.[A-Za-z0-9.-]+/login\?url=")
+# Institutional link-resolver (OpenURL) links are replaced with a placeholder for the same reason.
+RESOLVER = re.compile(r"https?://[A-Za-z0-9.-]+/openurl/[^\s\"')\]>]+")
+RESOLVER_NOTE = "[institutional link resolver URL removed]"
 PERSISTED = re.compile(r"(?:Full output saved to:|Output has been saved to) (\S+?\.(?:json|txt))")
 
 
@@ -73,6 +79,8 @@ def main():
         res_ts, res = results.get(block["id"], (None, {}))
         text, source = unpersist(result_text(res.get("content")))
         text, n_redacted = EMAIL.subn("[email redacted]", text)
+        text, n_proxy = PROXY.subn("", text)
+        text, n_resolver = RESOLVER.subn(RESOLVER_NOTE, text)
         tool = block["name"].split("__", 2)[-1]
         server = block["name"].split("__")[1]
         name = f"{i:03d}_{server}_{tool}.json"
@@ -86,7 +94,10 @@ def main():
             "arguments": block.get("input"),
             "response_text": text,
             "response_restored_from": source,
-            "redactions": f"{n_redacted} email address(es) replaced with [email redacted]" if n_redacted else None,
+            "redactions": "; ".join(x for x in (
+                f"{n_redacted} email address(es) replaced with [email redacted]" if n_redacted else "",
+                f"{n_proxy} institutional proxy prefix(es) removed from links" if n_proxy else "",
+                f"{n_resolver} link resolver URL(s) replaced with {RESOLVER_NOTE}" if n_resolver else "") if x) or None,
         }
         (out / "raw" / name).write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
         summary = json.dumps(block.get("input"), ensure_ascii=False)

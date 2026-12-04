@@ -212,7 +212,7 @@ _These search results were found and analyzed using Consensus, an AI-powered sea
  
 > [2.15] The models cannot replace thoughtful search query design but may be useful in providing suggestions for key words and the framework for the query. (Abstract)
  
-`3.` De Cassai A, Dost B, Karapınar YE, et al. Evaluating the utility of large language models in generating search strings for systematic reviews in anesthesiology: a comparative analysis of top-ranked journals. *Regional Anesthesia & Pain Medicine.* 2025;51:554-557. doi:10.1136/rapm-2024-106231 · [Access through your institution](https://search.library.smu.edu.sg/openurl/65SMU_INST/65SMU_INST:SMU_NDE?genre=article&aulast=De+Cassai&issn=1098-7339&title=Regional+Anesthesia+and+Pain+Medicine&atitle=Evaluating+the+utility+of+large+language+models+in+generating+search+strings+for+systematic+reviews+in+anesthesiology%3A+a+comparative+analysis+of+top-ranked+journals&volume=51&issue=5&spage=554&epage=557&date=2026-05-01&rft_id=info%3Adoi%2F10.1136%2Frapm-2024-106231&rft_id=info%3Apmid%2F39828514&sid=LibKey&utm_source=consensus)
+`3.` De Cassai A, Dost B, Karapınar YE, et al. Evaluating the utility of large language models in generating search strings for systematic reviews in anesthesiology: a comparative analysis of top-ranked journals. *Regional Anesthesia & Pain Medicine.* 2025;51:554-557. doi:10.1136/rapm-2024-106231 · [Access through your institution]([institutional link resolver URL removed])
  
 > [3.1] The original search string used by the PubMed retrieved studies achieved a significantly higher retrieval rate of 65% (43%–81%), which was statistically different from both LLM groups (p=0.001 for both comparisons). (Results)
  
@@ -228,7 +228,7 @@ _These search results were found and analyzed using Consensus, an AI-powered sea
  
 > [3.7] Second, our study focused on a narrow range of SRs within anesthesiology, which may reduce the generalizability of our findings to other medical fields. (Results)
  
-`4.` Park HW, Shin DM, Kim NW. Quality Evaluation of Generative AI–Based Search Strategies in Systematic Reviews and Comparison of Search Performance with Human Expert (Medical Librarian). *한국의학도서관협회지.* 2025;52:28-47. doi:10.69528/jkmla.2025.52.1.28 · [Access through your institution](https://search.library.smu.edu.sg/openurl/65SMU_INST/65SMU_INST:SMU_NDE?genre=article&aulast=Park&issn=2383-8809&title=Journal+of+the+Korean+Medical+Library+Association&atitle=Quality+Evaluation+of+Generative+AI%E2%80%93Based+Search+Strategies+in+Systematic+Reviews+and+Comparison+of+Search+Performance+with+Human+Expert+%28Medical+Librarian%29&volume=52&issue=1&spage=28&epage=47&date=2025-12-01&rft_id=info%3Adoi%2F10.69528%2Fjkmla.2025.52.1.28&rft_id=info%3Apmid%2F&sid=LibKey&utm_source=consensus)
+`4.` Park HW, Shin DM, Kim NW. Quality Evaluation of Generative AI–Based Search Strategies in Systematic Reviews and Comparison of Search Performance with Human Expert (Medical Librarian). *한국의학도서관협회지.* 2025;52:28-47. doi:10.69528/jkmla.2025.52.1.28 · [Access through your institution]([institutional link resolver URL removed])
  
 > [4.1] Recently, generative artificial intelligence (AI) tools such as ChatGPT and Gemini have been explored as aids for search strategy development; however, concerns remain regarding logical errors, limited understanding of controlled vocabularies, and reproducibility. (Abstract)
  
@@ -244,7 +244,7 @@ _These search results were found and analyzed using Consensus, an AI-powered sea
  
 > [4.7] Future research should encompass diverse clinical questions beyond a single topic and continuously evaluate the performance of rapidly evolving AI models. (Abstract)
  
-`5.` Parisi V, Sutton A. The role of ChatGPT in developing systematic literature searches: an evidence summary. *Journal of EAHIL.* 2024;20:30-34. doi:10.32384/jeahil20623 · [Access through your institution](https://search.library.smu.edu.sg/openurl/65SMU_INST/65SMU_INST:SMU_NDE?genre=article&aulast=Parisi&issn=1841-0715&title=Journal+of+the+European+Association+for+Health+Information+and+Libraries&atitle=The+role+of+ChatGPT+in+developing+systematic+literature+searches%3A+an+evidence+summary&volume=20&issue=2&spage=30&epage=34&date=2024-06-27&rft_id=info%3Adoi%2F10.32384%2Fjeahil20623&rft_id=info%3Apmid%2F&sid=LibKey&utm_source=consensus)
+`5.` Parisi V, Sutton A. The role of ChatGPT in developing systematic literature searches: an evidence summary. *Journal of EAHIL.* 2024;20:30-34. doi:10.32384/jeahil20623 · [Access through your institution]([institutional link resolver URL removed])
  
 > [5.1] At present, limitations outweigh the strengths of ChatGPT for systematic literature searching, caution should be exercised, and human oversight is essential. (Abstract)
  
@@ -290,7 +290,7 @@ _These search results were found and analyzed using Consensus, an AI-powered sea
  
 > [8.5] Recent advances in large language models (LLMs) have demonstrated potential, yet most existing approaches rely on zero-shot prompting of commercial models, overlooking the cost-efficiency and domain adaptability of fine-tuned open-source alternatives. (Abstract)
  
-`9.` Xie C, Huang X, Zhengquan D, Huang K, Wang B, Liang H. Evaluating Large Language Models for Query Refinement in Systematic Review Retrieval of Traditional Chinese Medicine. *Current Bioinformatics.* 2026;21. doi:10.2174/0115748936492177260915061800 · [Access through your institution](https://search.library.smu.edu.sg/openurl/65SMU_INST/65SMU_INST:SMU_NDE?genre=article&aulast=Xie&issn=1574-8936&title=Current+Bioinformatics&atitle=Evaluating+Large+Language+Models+for+Query+Refinement+in+Systematic+Review+Retrieval+of+Traditional+Chinese+Medicine&volume=21&issue=&spage=&epage=&date=2026-09-30&rft_id=info%3Adoi%2F10.2174%2F0115748936492177260915061800&rft_id=info%3Apmid%2F&sid=LibKey&utm_source=consensus)
+`9.` Xie C, Huang X, Zhengquan D, Huang K, Wang B, Liang H. Evaluating Large Language Models for Query Refinement in Systematic Review Retrieval of Traditional Chinese Medicine. *Current Bioinformatics.* 2026;21. doi:10.2174/0115748936492177260915061800 · [Access through your institution]([institutional link resolver URL removed])
  
 > [9.1] results: Results: Compared with manual queries, LLM assisted retrieval achieved higher precision and F1 scores but generally showed slightly lower recall. (Abstract)
  
@@ -416,7 +416,7 @@ _These search results were found and analyzed using Consensus, an AI-powered sea
  
 > [20.2] MedRAGent achieved an overall precision of 0.0271, recall of 0.8308, and an F1-score of 0.0525 in Boolean query construction (Table 1). (Results)
  
-`21.` Demir GB, Sükut Y, Duran GS, Topsakal KG, Görgülü S. Enhancing systematic reviews in orthodontics: a comparative examination of GPT-3.5 and GPT-4 for generating PICO-based queries with tailored prompts and configurations. *European Journal of Orthodontics.* 2024;46:cjae011. doi:10.1093/ejo/cjae011 · [Access through your institution](https://search.library.smu.edu.sg/openurl/65SMU_INST/65SMU_INST:SMU_NDE?genre=article&aulast=Demir&issn=0141-5387&title=The+European+Journal+of+Orthodontics&atitle=Enhancing+systematic+reviews+in+orthodontics%3A+a+comparative+examination+of+GPT-3.5+and+GPT-4+for+generating+PICO-based+queries+with+tailored+prompts+and+configurations&volume=46&issue=2&spage=cjae011&epage=&date=2024-04-01&rft_id=info%3Adoi%2F10.1093%2Fejo%2Fcjae011&rft_id=info%3Apmid%2F38452222&sid=LibKey&utm_source=consensus)
+`21.` Demir GB, Sükut Y, Duran GS, Topsakal KG, Görgülü S. Enhancing systematic reviews in orthodontics: a comparative examination of GPT-3.5 and GPT-4 for generating PICO-based queries with tailored prompts and configurations. *European Journal of Orthodontics.* 2024;46:cjae011. doi:10.1093/ejo/cjae011 · [Access through your institution]([institutional link resolver URL removed])
  
 > [21.1] Materials/methods: Five databases were perused to curate a sample of 77 systematic reviews and meta-analyses published between 2016 and 2021. (Abstract)
  
