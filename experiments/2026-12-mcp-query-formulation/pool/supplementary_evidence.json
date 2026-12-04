@@ -1,0 +1,14 @@
+{
+  "10.1038/s41467-025-62058-5": {
+    "text": "Abstract Applying artificial intelligence (AI) for systematic literature review holds great potential for enhancing evidence-based medicine, yet has been limited by insufficient training and evaluation. Here, we present LEADS, an AI foundation model trained on 633,759 samples curated from 21,335 systematic reviews, 453,625 clinical trial publications, and 27,015 clinical trial registries. In experiments, LEADS demonstrates consistent improvements over four cutting-edge large language models (LLMs) on six literature mining tasks, e.g., study search, screening, and data extraction. We conduct a user study with 16 clinicians and researchers from 14 institutions to assess the utility of LEADS integrated into the expert workflow. In study selection, experts using LEADS achieve 0.81 recall vs. 0.78 without, saving 20.8% time. For data extraction, accuracy reached 0.85 vs. 0.80, with 26.9% time savings. These findings encourage future work on leveraging high-quality domain data to build specialized LLMs that outperform generic models and enhance expert productivity in literature mining.",
+    "source": "raw/031_Scite_search_literature.json (Scite abstract)"
+  },
+  "title:leveragingcochranesystematicliteraturereviewsforprospectiveevaluationoflargelanguagemodels": {
+    "text": "[Quoted passages cited by Consensus, no abstract available] In essence, we provide a way to evaluate systematic review automation methods that strictly guarantees no train-test leakage. | This paper highlights limitations in current LLM evaluation methodologies by advocating for a real-world, evolving and dynamic dataset. | However, evaluating methods that use LLMs poses one glaring risk: it is often unknown whether the LLM was trained on systematic reviews, the data used to evaluate many areas of systematic review automation. | We aim to mitigate data contamination and prompt sensitivity through prospective evaluation.",
+    "source": "raw/033_Consensus_get_thread.json citations[n=13].snippets"
+  },
+  "10.1186/s12967-023-04371-5": {
+    "text": "[Quoted passages cited by Consensus, no abstract available] After structuring the central question, we asked ChatGPT to create the search strategy for the MEDLINE database (Additional file 1: Fig S1) and, after this guidance, we requested the development of search strategies that reflected the central question adapted for two other databases widely used in systematic reviews, LILACS and Embase, with the specific inclusion of descriptor bases (MeSH, DeCS, and Emtree) (Additional file1: Fig S2). | We present the manual search performed by a methodologist and validated by the librarian (Additional file1: Fig S3).",
+    "source": "raw/033_Consensus_get_thread.json citations[n=17].snippets"
+  }
+}

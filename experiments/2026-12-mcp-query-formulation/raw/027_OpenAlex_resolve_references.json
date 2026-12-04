@@ -1,0 +1,18 @@
+{
+  "seq": 27,
+  "tool_use_id": "toolu_01RXdyUwjrFphmJwa2SnUsKW",
+  "tool": "mcp__OpenAlex__resolve_references",
+  "called_at": "2026-12-04T12:08:52.927Z",
+  "returned_at": "2026-12-04T12:08:54.770Z",
+  "is_error": false,
+  "arguments": {
+    "references": [
+      "10.7326/annals-25-00012",
+      "Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT, Copilot, and Gemini",
+      "Can LLMs Refine Their Own Keyword Search Strategies for Biomedical RAG?"
+    ]
+  },
+  "response_text": "{\"summary\":{\"exact\":2,\"likely\":0,\"uncertain\":0,\"none\":1,\"retracted\":0},\"results\":[{\"input\":\"10.7326/annals-25-00012\",\"match\":\"exact\",\"matched_on\":\"doi\",\"work\":{\"id\":\"W4407873703\",\"doi\":\"10.7326/annals-25-00012\",\"title\":\"Large Language Models for Screening Search Results in Systematic Reviews: Are We There Yet?\",\"year\":2025,\"type\":\"editorial\",\"is_traditional\":true,\"venue\":\"Annals of Internal Medicine\",\"venue_id\":\"S119722071\",\"cited_by_count\":1,\"is_oa\":false,\"openalex_url\":\"https://openalex.org/W4407873703\",\"authors\":[\"S. Swaroop Vedula (Johns Hopkins University)\",\"Daniel Khashabi (Johns Hopkins University)\"],\"primary_topic\":\"Meta-analysis and systematic reviews\"}},{\"input\":\"Artificial intelligence in bibliographic searches in scientific databases: comparing search expressions in ChatGPT, Copilot, and Gemini\",\"match\":\"none\",\"match_p\":0,\"matcher\":\"jev\",\"matched_on\":\"title\",\"title_overlap\":0.5,\"author_consistent\":false,\"note\":\"Closest title in OpenAlex is not a convincing match: the work may be missing from OpenAlex (a famous book is sometimes held only as reviews of it), or the reference garbled or fabricated.\"},{\"input\":\"Can LLMs Refine Their Own Keyword Search Strategies for Biomedical RAG?\",\"match\":\"exact\",\"match_p\":1,\"matcher\":\"jev\",\"matched_on\":\"title\",\"title_overlap\":1,\"author_consistent\":false,\"work\":{\"id\":\"W7239712782\",\"title\":\"Can LLMs Refine Their Own Keyword Search Strategies for Biomedical RAG?\",\"year\":2026,\"type\":\"conference-paper\",\"is_traditional\":true,\"venue\":\"CEUR Workshop Proceedings\",\"venue_id\":\"S4210204615\",\"cited_by_count\":1,\"fwci\":0.93,\"is_oa\":true,\"oa_url\":\"https://ceur-ws.org/Vol-4283/paper7.pdf\",\"relevance_score\":216.949,\"openalex_url\":\"https://openalex.org/W7239712782\",\"authors\":[\"Samy Ateia (University of Regensburg)\",\"Udo Kruschwitz (University of Regensburg)\"],\"primary_topic\":\"Information Retrieval and Search Behavior\"}}]}",
+  "response_restored_from": null,
+  "redactions": null
+}

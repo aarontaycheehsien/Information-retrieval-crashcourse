@@ -1,0 +1,39 @@
+- I'll search for direct performance comparisons and complementary studies assessing how LLM-generated search strategies are built and evaluated.
+- Searched "large language models ChatGPT Boolean database search strategies systematic reviews expert human published strategies recall precision comparison"
+- Searched "large language models Boolean search strategy generation systematic reviews methodological evaluation search quality validation reproducibility"
+- I found several direct evaluations. I'll follow their citing literature and look for additional librarian-led assessments of search quality.
+- Forward citation search on 3 papers (50 papers)
+- Searched "ChatGPT large language models Boolean search strategies systematic reviews librarian PRESS peer review search quality sensitivity precision"
+- I'll read the main comparisons closely to distinguish measured recall and precision from broader claims about usefulness.
+- Read 3 papers (abstracts and PDFs)
+- Read 4 papers (abstracts)
+- Read 4 papers (abstracts)
+- The direct studies show mixed results and important benchmark caveats. I'll broaden coverage and check which wider workflow studies genuinely test Boolean searches.
+- Found papers sharing references (50 papers)
+- Searched "large language models ChatGPT Boolean search string generation systematic literature reviews software engineering evaluation recall precision"
+- Read 10 papers (abstracts)
+- I'll check search-focused reviews for missed studies and inspect newer systems, keeping query-generation results separate from screening results.
+- Read 4 papers (abstracts and PDFs)
+- Read 2 papers (full text)
+- Backward citation search on 2 papers (50 papers)
+- I found two additional direct studies. I'll read them alongside the original benchmark papers to verify comparisons and recover available DOI details.
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- Searched "ChatGPT large language models systematic review Boolean search strategy translation PubMed Embase evaluation librarian"
+- The candidate set now exceeds 20 relevant papers. I'll verify favorable findings and comparator limitations, and recover DOI information where the text provides it.
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- Read 2 papers (abstracts and PDFs)
+- I'll inspect the training-based benchmark behind newer approaches and fill remaining gaps in direct-study results and bibliographic details.
+- Read 1 paper (abstracts and PDFs)
+- Read 2 papers (abstracts)
+- Read 2 papers (full text)
+- I'll complete the remaining workflow evaluation and check publication details for the strongest studies before assembling the ranked list.
+- Read 2 papers (full text)
+- Read 2 papers (abstracts and PDFs)
+- Read 2 papers (full text)
+- I'll check a few ambiguous headline results, particularly whether high recall depends on exclusions or special inputs, and clarify the published-strategy comparison.
+- Read 1 paper (abstracts and PDFs)
+- I'll assemble the ranked evidence, distinguishing direct comparisons from methodological studies and flagging recall trade-offs, benchmark caveats, and unverified DOIs.
+- Read 14 papers (abstracts)
+Papers: 1,882,327 retrieved, 226 eligible, 25 included in the analysis.
