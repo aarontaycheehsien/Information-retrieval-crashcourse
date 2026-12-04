@@ -1,10 +1,10 @@
-# Appendix A: A more careful rerun. Query formulation, hypothetical abstracts and two deep research agents
+# Appendix A: Does query formulation matter? Boolean, keywords, questions, hypothetical abstracts and two deep research agents
 
-The first version of this appendix grew piecemeal. I added query types and deep research runs one at a time, the relevance pool kept changing underneath the metrics, preprints and published versions were counted as separate records, and I did not keep a full record of what each server returned. So I reran the whole thing as a single experiment, designed in advance and logged end to end.
+Would I have got better results if I had not used strict Boolean in Scite? Would Boolean have helped or hurt in Consensus? And how do the two deep research agents compare once you look past the first 20 results? To find out, I ran a separate experiment on the same research question, designed in advance and logged end to end.
 
-This time the searches were run by Claude Code connected to the same three MCP servers, rather than by ChatGPT. Everything (the protocol, every tool call and its verbatim response, the pool, the relevance judgements and the scripts that compute the metrics) is on GitHub: [experiment folder](https://github.com/aarontaycheehsien/Information-retrieval-crashcourse/tree/ccr-049bc709-cmntmo/experiments/2026-12-mcp-query-formulation).
+The searches were run by Claude Code connected to the three MCP servers. Everything (the protocol, every tool call and its verbatim response, the pool, the relevance judgements and the scripts that compute the metrics) is on GitHub: [experiment folder](https://github.com/aarontaycheehsien/Information-retrieval-crashcourse/tree/ccr-049bc709-cmntmo/experiments/2026-12-mcp-query-formulation).
 
-## What I changed
+## Design
 
 **One topic, nine runs, one pool.** The research question is the same as in the main text:
 
@@ -26,7 +26,7 @@ I tested the hypothetical abstract only on Undermind, because that is the query 
 
 **Pre-registration.** The queries, tool parameters, pooling rule, relevance grades and metrics were written down and committed to Git before the first search was run. The judgements were committed before any metric was computed. The Git history shows that order.
 
-**A slightly better Boolean query.** I built the Boolean query from a concept table. It adds singular forms, GPT-4 and "search query" terms to the query in the main text, so B1 is not identical to the Scite search reported there:
+**Queries.** I built the Boolean query from a concept table of the three concepts in the question, with singular and plural forms:
 
 ```
 ("large language model" OR "large language models" OR LLM OR LLMs OR ChatGPT OR "GPT-4")
@@ -39,9 +39,9 @@ The keyword query is the same terms with the operators, brackets and quotation m
 
 **A pool of works, not records.** The pool is the top 20 of every basic run plus the full ranked list of each deep research run. That gave 210 records. After merging duplicates by DOI, by identical title, and four manual merges of preprints with their published versions, there were 99 distinct works. When a run returned two versions of the same work, the second scored nothing.
 
-**Same relevance grades as before.** Grade 2 means directly about LLM generation, evaluation or improvement of systematic review search strategies. Grade 1 means related (LLM-assisted searching, or LLMs for other systematic review stages). Grade 0 means not substantively relevant. Of the 99 works, 28 were graded 2, 52 graded 1 and 19 graded 0.
+**Relevance grades.** These are the same grades as in the main text. Grade 2 means directly about LLM generation, evaluation or improvement of systematic review search strategies. Grade 1 means related (LLM-assisted searching, or LLMs for other systematic review stages). Grade 0 means not substantively relevant. Of the 99 works, 28 were graded 2, 52 graded 1 and 19 graded 0.
 
-**Same metrics, and deeper for deep research.** Precision and recall count grade 2 only. nDCG uses exponential gains of 3, 1 and 0 (Järvelin & Kekäläinen, 2002), with the ideal ranking taken from the whole pool. Basic runs are scored at 10 and 20. Deep research runs are also scored at 30, 40, 50 and their full length. Positions beyond the end of a list count as non-relevant, which penalises short lists.
+**Metrics.** Precision and recall count grade 2 only. nDCG uses exponential gains of 3, 1 and 0 (Järvelin & Kekäläinen, 2002), with the ideal ranking taken from the whole pool. Basic runs are scored at 10 and 20. Deep research runs are also scored at 30, 40, 50 and their full length. Positions beyond the end of a list count as non-relevant, which penalises short lists.
 
 ## Results
 
@@ -57,13 +57,15 @@ The keyword query is the same terms with the operators, brackets and quotation m
 | Undermind Deep Search | 1.00 | 0.80 | 0.57 | 1.000 | 0.899 |
 | Consensus Deep Research | 0.90 | 0.80 | 0.57 | 0.951 | 0.893 |
 
-### 1. Boolean was again Scite's weakest query type
+### 1. Boolean was Scite's weakest query type
 
-With Boolean, Scite placed 4 directly relevant works in its top 20. With keywords or the plain question it placed 7. This confirms the earlier finding, now with a better Boolean query and a deduplicated pool.
+With Boolean, Scite placed 4 directly relevant works in its top 20. With keywords or the plain question it placed 7. For example, Wang et al. (2023), one of the foundational studies on this question, was missing from Scite's Boolean top 20 but ranked second with keywords.
 
-### 2. I need to correct one earlier claim: Consensus was not robust to query formulation
+Ironically, an LLM that knows how to construct sophisticated Boolean queries may not be the most effective user of a search system that supports them. One plausible explanation is that the Boolean query imposes strict eligibility constraints, whereas relaxed keyword matching lets more candidate papers compete in Scite's relevance ranking.
 
-In the first version I wrote that Consensus appeared considerably more robust to query formulation than Scite. This rerun does not support that. Boolean and keywords gave Consensus almost the same results (P@20 0.40 for both, and a top-20 overlap of 0.62 Jaccard), so Boolean did not hurt it relative to keywords. But the natural-language question was clearly better than both (P@20 0.55, nDCG@20 0.749 against about 0.60). The spread across query types in Consensus was no smaller than in Scite.
+### 2. Consensus was not robust to query formulation either
+
+Boolean and keywords gave Consensus almost the same results (P@20 0.40 for both, and a top-20 overlap of 0.62 Jaccard), so Boolean did not hurt it relative to keywords. But the natural-language question was clearly better than both (P@20 0.55, nDCG@20 0.749 against about 0.60). The spread across query types in Consensus was no smaller than in Scite.
 
 The practical message is the same for both services: give them a question or plain keywords, not a Boolean string.
 
@@ -73,7 +75,7 @@ Undermind's semantic search with a hypothetical abstract had all 10 of its first
 
 ### 4. Combining query types within one service helped, but only a little
 
-This analysis was not in the protocol, so treat it as exploratory. Scite's best single query type found 7 directly relevant works in its top 20, and the three query types together found 9. For Consensus the figures were 11 and 12. Only one directly relevant work was found by a single basic run and by nothing else: Ruksakulpiwat et al. (2024), from the Scite natural-language question. So query diversification does add something, but less than the first version of this appendix suggested.
+This analysis was not in the protocol, so treat it as exploratory. Scite's best single query type found 7 directly relevant works in its top 20, and the three query types together found 9. For Consensus the figures were 11 and 12. Only one directly relevant work was found by a single basic run and by nothing else: Ruksakulpiwat et al. (2024), from the Scite natural-language question. So varying the type of query (Boolean, keywords, question) adds something, but on this question the gain was small.
 
 ### 5. Deep research found what basic search missed
 
@@ -91,8 +93,6 @@ The seven basic runs together found 18 of the 28 directly relevant works. The tw
 | Consensus Deep Research | 25 | 50 | 0.38 | 0.68 | 0.699 |
 
 By rank 30 Undermind had found 25 of the 28 directly relevant works, and 26 by the end of its list. Consensus's ranked table stops at 25, with 19. Consensus's agent reported retrieving 1,882,327 candidates, judging 226 eligible and including 25, over 38 steps, so it saw far more than it ranked. As in the main text, this measures the ranked output each agent exposes through MCP, not everything it examined.
-
-Note too that these deep research runs returned 45 and 25 papers, against 41 and 24 in the runs reported in the main text. Deep research agents are not deterministic, so a rerun gives a somewhat different list.
 
 ### 7. The two agents still did not converge
 
@@ -123,3 +123,4 @@ So at rank 20 the two agents are too close to call. The clearer difference is de
 - Ruksakulpiwat, S., Phianhasin, L., Benjasirisan, C., Ding, K., Ajibade, A., et al. (2024). Assessing the efficacy of ChatGPT versus human researchers in identifying relevant studies on mHealth interventions for improving medication adherence in patients with ischemic stroke when conducting systematic reviews: Comparative analysis. *JMIR mHealth and uHealth*. https://doi.org/10.2196/51526
 - Tam, W. S. W., Tung, N., Lee, S. H., Štiglic, G., Huynh, T., et al. (2026). Development and evaluation of a generative AI chatbot for database searching in systematic review. *Journal of Nursing Scholarship*. https://doi.org/10.1111/jnu.70076
 - Thomas, P., Spielman, S., Craswell, N., & Mitra, B. (2024). Large language models can accurately predict searcher preferences. In *Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval*. https://doi.org/10.1145/3626772.3657707
+- Wang, S., Scells, H., Koopman, B., & Zuccon, G. (2023). Can ChatGPT write a good Boolean query for systematic review literature search? In *Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval*. https://doi.org/10.1145/3539618.3591703
