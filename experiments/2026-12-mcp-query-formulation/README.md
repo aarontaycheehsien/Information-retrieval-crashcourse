@@ -99,3 +99,9 @@ Pool: 210 returned records, 105 distinct records, **99 works** after merging ver
 - `tools/`: the scripts. To recompute after changing grades:
   `python tools/compute_metrics.py`. To rebuild from raw responses:
   `python tools/parse_runs.py && python tools/build_pool.py && python tools/compute_metrics.py`.
+  To rebuild `raw/` and `LOG.md` from the session transcript (available only in the original
+  session's container):
+  `python tools/extract_mcp_log.py <transcript> . --since 2026-12-04T12:05:25Z --until 2026-12-04T12:15:00Z`.
+- Replication instructions: [OPUS_REPLICATION.md](OPUS_REPLICATION.md) for a fresh Claude
+  session, including safeguards for rerunning the deep searches, and
+  [CODEX_REPLICATION.md](CODEX_REPLICATION.md) for Codex.

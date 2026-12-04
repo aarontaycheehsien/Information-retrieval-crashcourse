@@ -2,7 +2,10 @@
 session transcript, for the experiment's audit trail.
 
 Usage:
-    python extract_mcp_log.py TRANSCRIPT.jsonl OUT_DIR --since 2026-12-04T12:05:25Z
+    python extract_mcp_log.py TRANSCRIPT.jsonl OUT_DIR --since 2026-12-04T12:05:25Z --until 2026-12-04T12:15:00Z
+
+--since and --until (UTC, ISO 8601) bound the experiment, so later calls in the same
+session (for example, citation checks while writing) are not added to the log.
 
 Writes OUT_DIR/raw/NNN_<tool>.json (call arguments plus verbatim response text)
 and OUT_DIR/LOG.md (one row per call). Responses that the host saved to disk
@@ -55,6 +58,7 @@ def main():
     ap.add_argument("transcript")
     ap.add_argument("out_dir")
     ap.add_argument("--since", default="")
+    ap.add_argument("--until", default="")
     args = ap.parse_args()
 
     calls, results = [], {}
@@ -67,7 +71,8 @@ def main():
             if not isinstance(block, dict):
                 continue
             if block.get("type") == "tool_use" and block.get("name", "").startswith(PREFIXES):
-                if rec.get("timestamp", "") >= args.since:
+                ts = rec.get("timestamp", "")
+                if ts >= args.since and (not args.until or ts < args.until):
                     calls.append((rec.get("timestamp"), block))
             elif block.get("type") == "tool_result":
                 results[block.get("tool_use_id")] = (rec.get("timestamp"), block)
