@@ -25,6 +25,11 @@ SEED = 20261204
 
 # Pairs of DOIs that are versions of one study but whose titles differ.
 MANUAL_MERGES = [
+    ("10.48550/arxiv.2602.00005", "10.18653/v1/2026.eacl-long.68",
+     "AutoBool: arXiv preprint and EACL 2026 paper, same authors (Wang, Scells, Koopman, Zuccon) and same abstract"),
+    ("10.2196/52597", "10.1101/2023.08.07.23293769",
+     "LLMs and Empathy: medRxiv preprint and JMIR 2024 systematic review, same authors (Sorin, Brin, Barash); "
+     "the published version updates the search window"),
 ]
 
 

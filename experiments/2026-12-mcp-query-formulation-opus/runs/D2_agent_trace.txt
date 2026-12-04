@@ -1,0 +1,38 @@
+- I'll search for direct human–LLM comparisons and methodological evaluations, covering retrieval performance and search-strategy quality.
+- Searched "large language models ChatGPT Boolean search strategies systematic reviews expert human searchers recall precision evaluation"
+- Searched "large language models Boolean database search strategy generation systematic reviews prompting methodological evaluation search quality"
+- I found several direct evaluations. I'll trace related studies and examine the strongest human comparisons beyond their brief summaries.
+- Forward citation search on 3 papers (50 papers)
+- Read 4 papers (abstracts and PDFs)
+- The comparisons show important recall limitations. I'll broaden coverage beyond biomedical examples and examine newer methods that may improve performance.
+- Searched "large language models Boolean search string generation systematic literature reviews software engineering empirical evaluation human"
+- Searched "ChatGPT systematic review Boolean search strategies librarian PRESS MeSH Embase evaluation sensitivity precision"
+- Read 3 papers (abstracts and PDFs)
+- I found additional librarian and software-engineering evaluations. I'll check their actual scope and recover detailed results from the core benchmark papers.
+- Read 8 papers (abstracts)
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- The evidence separates higher precision from dependable recall. I'll check review bibliographies for missed evaluations and verify broader systems before including them.
+- Backward citation search on 3 papers (50 papers)
+- Read 8 papers (abstracts)
+- Read 2 papers (abstracts)
+- Some widely cited studies test citation generation or screening, not Boolean searches. I'll exclude those and verify promising query-generation and translation methods.
+- Read 2 papers (full text)
+- Read 3 papers (abstracts and PDFs)
+- Read 2 papers (full text)
+- Searched "large language models ChatGPT Boolean search strategy translation systematic reviews databases evaluation librarian"
+- A high-recall result depended partly on excluding failed searches. I'll preserve that distinction and check remaining candidates for genuinely relevant evaluations.
+- Found papers sharing references (50 papers)
+- Read 6 papers (abstracts)
+- Read 2 papers (full text)
+- The related-paper search found another direct librarian comparison. I'll examine it and the new methods papers before finalizing the relevance ranking.
+- Read 2 papers (full text)
+- Read 2 papers (abstracts)
+- Read 2 papers (full text)
+- There are now enough relevant candidates without adding screening-only papers. I'll verify the remaining comparisons and distinguish paper DOIs from dataset identifiers.
+- Read 3 papers (abstracts and PDFs)
+- Read 2 papers (full text)
+- Read 2 papers (full text)
+- Tool limit reached in Deep mode. The next step is to analyze the most relevant papers. Here's what I found based on my research so far.
+- Read 90 papers (abstracts and PDFs)
+Papers: 1,897,644 retrieved, 221 eligible, 100 included in the analysis.
