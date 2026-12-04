@@ -116,6 +116,38 @@ The basic-run metrics are identical because the result lists and, for the shared
 grades are identical; recall matches because both pools happen to contain 28 grade-2 works.
 All the change is in the two deep runs, and it runs in opposite directions.
 
+### Deep research at every cut-off (original / replication)
+
+Strict measures count grade 2 only; lenient P counts grade 1 or 2. "Full" is each run's own
+list length. Taken from the two `analysis/metrics.csv` files.
+
+| Run | k | P@k | R@k | nDCG@k | Lenient P@k | Grade-2 in top k |
+|---|---|---|---|---|---|---|
+| D1 Undermind deep search | 10 | 1.00 / 1.00 | 0.36 / 0.36 | 1.000 / 1.000 | 1.00 / 1.00 | 10 / 10 |
+| | 20 | **0.80 / 0.90** | **0.57 / 0.64** | **0.899 / 0.957** | 0.95 / 1.00 | 16 / 18 |
+| | 30 | 0.83 / 0.87 | 0.89 / 0.93 | 0.935 / 0.965 | 0.97 / 1.00 | 25 / 26 |
+| | 40 | 0.65 / 0.65 | 0.93 / 0.93 | 0.947 / 0.960 | 0.95 / 0.98 | 26 / 26 |
+| | full (45 / 47) | 0.58 / 0.55 | 0.93 / 0.93 | 0.949 / 0.962 | 0.96 / 0.98 | 26 / 26 |
+| | 50 | 0.52 / 0.52 | 0.93 / 0.93 | 0.921 / 0.945 | 0.86 / 0.92 | 26 / 26 |
+| D2 Consensus deep research | 10 | 0.90 / 1.00 | 0.32 / 0.36 | 0.951 / 1.000 | 1.00 / 1.00 | 9 / 10 |
+| | 20 | **0.80 / 0.70** | **0.57 / 0.50** | **0.893 / 0.818** | 1.00 / 0.80 | 16 / 14 |
+| | full (25 / 22) | 0.76 / 0.73 | 0.68 / 0.57 | 0.871 / 0.829 | 1.00 / 0.82 | 19 / 16 |
+| | 30 | 0.63 / 0.53 | 0.68 / 0.57 | 0.797 / 0.698 | 0.83 / 0.60 | 19 / 16 |
+| | 40 | 0.48 / 0.40 | 0.68 / 0.57 | 0.743 / 0.651 | 0.63 / 0.45 | 19 / 16 |
+| | 50 | 0.38 / 0.32 | 0.68 / 0.57 | 0.699 / 0.612 | 0.50 / 0.36 | 19 / 16 |
+
+- **D1 improved at depth 20 and below.** It placed two more grade-2 works in its top 20
+  (P@20 up by 0.10). At full length it found the same 26 grade-2 works, with a list two items
+  longer.
+- **D2 declined beyond rank 10.** Its list was shorter (22 against 25) and held three fewer
+  grade-2 works (16 against 19). Lenient P@20 fell from 1.00 to 0.80 because ranks 16 to 20
+  were general search-methodology papers not about LLMs.
+- **The head-to-head changed.** The deep runs were tied at P@20 0.80 in the original; in the
+  replication D1 leads by 0.20.
+- **Recall is only approximately comparable.** Both pools contain 28 grade-2 works, but the
+  pools differ (89 works shared, 10 only in the original, 16 only in the replication), so the
+  two recall figures are measured against slightly different relevant sets.
+
 ## 6. Did the original conclusions hold?
 
 | Original conclusion | Held? | Evidence in the replication |
