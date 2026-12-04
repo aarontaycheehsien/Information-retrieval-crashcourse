@@ -1,0 +1,38 @@
+{
+  "seq": 12,
+  "tool_use_id": "toolu_01GczaqFzcpdppwms17H5Rp6",
+  "tool": "mcp__Undermind__get_paper_info",
+  "called_at": "2026-12-04T12:06:33.019Z",
+  "returned_at": "2026-12-04T12:06:36.471Z",
+  "is_error": false,
+  "arguments": {
+    "workspace_id": "b6cc75d0-ed7d-4dfd-a72c-5f0ab52cb5bc",
+    "cite_keys": [
+      "Ada24",
+      "Wan25",
+      "Sta24",
+      "Wan23",
+      "Bou25",
+      "Mar25",
+      "Bud26",
+      "Par25",
+      "Wan25b",
+      "Yu24",
+      "Wan26",
+      "Nas25",
+      "Xie26",
+      "Lai26",
+      "Wan23b",
+      "Che26",
+      "Wan24",
+      "Ved25",
+      "Ike26",
+      "Wal25"
+    ],
+    "detail_level": "compact",
+    "show_doi": true
+  },
+  "response_text": "{\"result\":\"[Ada24] Literature search sandbox: a large language model that generates search queries for systematic reviews (2024) - DOI: 10.1093/jamiaopen/ooae098 - PDF ✓\\n\\n[Wan25] Reassessing Large Language Model Boolean Query Generation for Systematic Reviews (2025) - DOI: 10.1145/3726302.3730329 - PDF ✓\\n\\n[Sta24] A Reproducibility and Generalizability Study of Large Language Models for Query Generation (2024) - DOI: 10.1145/3673791.3698432 - PDF ✓\\n\\n[Wan23] Can ChatGPT Write a Good Boolean Query for Systematic Review Literature Search? (2023) - DOI: 10.1145/3539618.3591703 - PDF ✓\\n\\n[Bou25] Ability of ChatGPT to Generate Systematic Review Search Strategies Compared to a Published Search Strategy (2025) - DOI: 10.1080/02763869.2025.2537075 - PDF X\\n\\n[Mar25] Comparing LLMs and Proposing an ML-Based Approach for Search String Generation in Systematic Literature Reviews (2025) - DOI: 10.5753/sbes.2025.11612 - PDF ✓\\n\\n[Bud26] Empowering open medium-sized generative language models for effective structured search in biomedical systematic reviews (2026) - DOI: 10.1016/j.ijmedinf.2026.106463 - PDF X\\n\\n[Par25] Quality Evaluation of Generative AI–Based Search Strategies in\\n Systematic Reviews and Comparison of Search Performance with Human Expert\\n (Medical Librarian) (2025) - DOI: 10.69528/jkmla.2025.52.1.28 - PDF ✓\\n\\n[Wan25b] AutoBool: An Reinforcement-Learning trained LLM for Effective Automated Boolean Query Generation for Systematic Reviews (2025) - DOI: 10.48550/arXiv.2602.00005 - PDF ✓\\n\\n[Yu24] An Empirical Study Evaluating ChatGPT's Performance in Generating Search Strategies for Systematic Reviews (2024) - DOI: 10.1002/pra2.1039 - PDF X\\n\\n[Wan26] AutoBool: Reinforcement-Learned LLM for Effective Automatic Systematic Reviews Boolean Query Generation (2026) - DOI: 10.18653/v1/2026.eacl-long.68 - PDF ✓\\n\\n[Nas25] Chained Prompting for Better Systematic Review Search Strategies (2025) - DOI: 10.1109/FLLM67465.2025.11391048 - PDF ✓\\n\\n[Xie26] Evaluating Large Language Models for Query Refinement in Systematic Review Retrieval of Traditional Chinese Medicine (2026) - DOI: 10.2174/0115748936492177260915061800 - PDF X\\n\\n[Lai26] Large language models show promising performance for some systematic review tasks but call for cautious implementation : a systematic review. (2026) - DOI: 10.1016/j.jclinepi.2026.112221 - PDF X\\n\\n[Wan23b] Generating Natural Language Queries for More Effective Systematic Review Screening Prioritisation (2023) - DOI: 10.1145/3624918.3625322 - PDF ✓\\n\\n[Che26] Large language models for literature screening in conceptually complex and interdisciplinary reviews (2026) - DOI: 10.1108/ajim-06-2025-0363 - PDF X\\n\\n[Wan24] Zero-shot Generative Large Language Models for Systematic Review Screening Automation (2024) - DOI: 10.1007/978-3-031-56027-9_25 - PDF ✓\\n\\n[Ved25] Large Language Models for Screening Search Results in Systematic Reviews: Are We There Yet? (2025) - DOI: 10.7326/ANNALS-25-00012 - PDF X\\n\\n[Ike26] Exploratory Evaluation of Large Language Models for Reducing Language Bias in Systematic Review Screening (2026) - DOI: 10.3233/SHTI260813 - PDF X\\n\\n[Wal25] Human vs. machine in medical search strategy development: a comparative evaluation of ChatGPT-4.1 (2025) - DOI: 10.32384/jeahil21697 - PDF ✓\\n\\nPDF symbols - ✓ PDF available; X No PDF available; … PDF download attempt in progress\\n\\nUse detail_level='full' for paper abstracts and expanded details.\\n\\nWhen using cite keys in your reply to the user, format as [[cite_key]](url), where url is https://doi.org/<DOI> for the DOI shown above (or the exact Link shown for papers without one), separating multiple with commas. In workspace files, keep bare [cite_key] markers with no URLs.\"}",
+  "response_restored_from": null,
+  "redactions": null
+}

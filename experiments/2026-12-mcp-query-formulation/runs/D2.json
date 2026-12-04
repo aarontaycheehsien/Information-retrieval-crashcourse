@@ -1,0 +1,224 @@
+{
+  "run_id": "D2",
+  "service": "Consensus",
+  "tool": "create_thread (deep)",
+  "query_type": "Research brief",
+  "parsed_from": [
+    "raw/030_Consensus_get_thread.json"
+  ],
+  "ranking_used": "the explicit 'Ranked Papers' table in the Consensus report (protocol section 5)",
+  "consensus_reported": {
+    "stats": {
+      "retrieved": 1882327,
+      "eligible": 226,
+      "included": 25
+    },
+    "step_count": 38,
+    "n_cited": 25,
+    "status": "idle",
+    "mode": "deep"
+  },
+  "n_items": 25,
+  "items": [
+    {
+      "rank": 1,
+      "title": "Can ChatGPT Write a Good Boolean Query for Systematic Review Literature Search?",
+      "doi": "10.1145/3539618.3591703",
+      "year": 2023,
+      "vendor_id": "w:2f76b3b1-2f6b-4663-a46b-6a26bb3cb48f",
+      "abstract": ""
+    },
+    {
+      "rank": 2,
+      "title": "Literature search sandbox: a large language model that generates search queries for systematic reviews",
+      "doi": "10.1093/jamiaopen/ooae098",
+      "year": 2024,
+      "vendor_id": "w:14f7fd04-5602-49f8-911b-9545c7231598",
+      "abstract": ""
+    },
+    {
+      "rank": 3,
+      "title": "Reassessing Large Language Model Boolean Query Generation for Systematic Reviews",
+      "doi": "10.1145/3726302.3730329",
+      "year": 2025,
+      "vendor_id": "w:34bd976d-f3ae-473f-92e1-a63cb4f15231",
+      "abstract": ""
+    },
+    {
+      "rank": 4,
+      "title": "A Reproducibility and Generalizability Study of Large Language Models for Query Generation",
+      "doi": "10.1145/3673791.3698432",
+      "year": 2024,
+      "vendor_id": "w:ed137fa1-310b-43a5-9c54-b82d39599189",
+      "abstract": ""
+    },
+    {
+      "rank": 5,
+      "title": "Evaluating the utility of large language models in generating search strings for systematic reviews in anesthesiology",
+      "doi": "10.1136/rapm-2024-106231",
+      "year": 2025,
+      "vendor_id": "w:e5cd0670-6f47-40a3-84f1-01c1950d136c",
+      "abstract": ""
+    },
+    {
+      "rank": 6,
+      "title": "Quality Evaluation of Generative AI–Based Search Strategies in Systematic Reviews and Comparison of Search Performance with Human Expert (Medical Librarian)",
+      "doi": "10.69528/jkmla.2025.52.1.28",
+      "year": 2025,
+      "vendor_id": "w:c2116cc5-5e80-4799-b3a7-2ef6b9eff729",
+      "abstract": ""
+    },
+    {
+      "rank": 7,
+      "title": "Evaluation of a Popular Large Language Model in Orthopedic Literature Review: Comparison to Previously Published Reviews",
+      "doi": "10.22038/abjs.2025.84896.3874",
+      "year": 2025,
+      "vendor_id": "w:81edd902-3144-412f-8613-2eaa50f58154",
+      "abstract": ""
+    },
+    {
+      "rank": 8,
+      "title": "Development of search strategies for systematic reviews in health using ChatGPT: a critical analysis",
+      "doi": "10.1186/s12967-023-04371-5",
+      "year": 2024,
+      "vendor_id": "w:6007b483-4351-4309-9ab1-c5aa3b4ffa10",
+      "abstract": ""
+    },
+    {
+      "rank": 9,
+      "title": "AutoBool: Reinforcement-Learned LLM for Effective Automatic Systematic Reviews Boolean Query Generation",
+      "doi": "10.18653/v1/2026.eacl-long.68",
+      "year": 2026,
+      "vendor_id": "w:871cff4a-7dd1-4e9b-a842-6b6832fb884c",
+      "abstract": ""
+    },
+    {
+      "rank": 10,
+      "title": "Chained Prompting for Better Systematic Review Search Strategies",
+      "doi": "10.1109/fllm67465.2025.11391048",
+      "year": 2025,
+      "vendor_id": "w:2a607f54-74f4-4d0a-813a-87b0d63d8b61",
+      "abstract": ""
+    },
+    {
+      "rank": 11,
+      "title": "Accelerating clinical evidence synthesis with large language models",
+      "doi": "10.1038/s41746-025-01840-7",
+      "year": 2025,
+      "vendor_id": "w:7ff94013-5606-4e8e-900a-0078c8c79135",
+      "abstract": ""
+    },
+    {
+      "rank": 12,
+      "title": "A foundation model for human-AI collaboration in medical literature mining",
+      "doi": "10.1038/s41467-025-62058-5",
+      "year": 2025,
+      "vendor_id": "w:86373679-a5ff-4d8c-a8f4-70c591ac5fb5",
+      "abstract": ""
+    },
+    {
+      "rank": 13,
+      "title": "Fully Automated Scholarly Search for Biomedical Systematic Literature Reviews",
+      "doi": "10.1109/access.2024.3405529",
+      "year": 2024,
+      "vendor_id": "w:dd4cac0a-e722-4ad0-b81d-3611ef78628b",
+      "abstract": ""
+    },
+    {
+      "rank": 14,
+      "title": "Empowering open medium-sized generative language models for effective structured search in biomedical systematic reviews",
+      "doi": "10.1016/j.ijmedinf.2026.106463",
+      "year": 2026,
+      "vendor_id": "w:419a6a79-b83d-493a-bd44-ffd07009a981",
+      "abstract": ""
+    },
+    {
+      "rank": 15,
+      "title": "MedRAGent: An Automatic Literature Retrieval and Screening System Utilizing Large Language Models with Retrieval-Augmented Generation",
+      "doi": "10.1101/2025.09.18.25335860",
+      "year": 2025,
+      "vendor_id": "w:03b1676f-46a5-42f0-94ed-9971095aeb1f",
+      "abstract": ""
+    },
+    {
+      "rank": 16,
+      "title": "Evaluating Large Language Models for Query Refinement in Systematic Review Retrieval of Traditional Chinese Medicine",
+      "doi": "10.2174/0115748936492177260915061800",
+      "year": 2026,
+      "vendor_id": "w:6b3c6878-cf92-41cd-b2ae-94d26045eaad",
+      "abstract": ""
+    },
+    {
+      "rank": 17,
+      "title": "Enhancing systematic reviews in orthodontics: a comparative examination of GPT-3.5 and GPT-4 for generating PICO-based queries with tailored prompts and configurations",
+      "doi": "10.1093/ejo/cjae011",
+      "year": 2024,
+      "vendor_id": "w:26508d9b-cedb-4cda-8eba-88a48cf9db05",
+      "abstract": ""
+    },
+    {
+      "rank": 18,
+      "title": "Ability of ChatGPT to Generate Systematic Review Search Strategies Compared to a Published Search Strategy",
+      "doi": "10.1080/02763869.2025.2537075",
+      "year": 2025,
+      "vendor_id": "w:be94d95a-9b5f-419f-ab5f-3efcbf21b700",
+      "abstract": ""
+    },
+    {
+      "rank": 19,
+      "title": "Enhancing search strategies for systematic reviews on drug Harms: An evaluation of the utility of ChatGPT in error detection and keyword generation",
+      "doi": "10.1016/j.compbiomed.2025.110464",
+      "year": 2025,
+      "vendor_id": "w:1c4ea8ff-63d8-45c1-b5f9-93a6d4f1087a",
+      "abstract": ""
+    },
+    {
+      "rank": 20,
+      "title": "The Utility of Artificial Intelligence for Systematic Reviews and Boolean Query Formulation and Translation",
+      "doi": "10.1097/gox.0000000000005339",
+      "year": 2023,
+      "vendor_id": "w:bcfe0737-9920-4d62-8a64-e9a12db6d131",
+      "abstract": ""
+    },
+    {
+      "rank": 21,
+      "title": "Large language models streamline automated systematic review: A preliminary study",
+      "doi": "10.48550/arxiv.2502.15702",
+      "year": 2025,
+      "vendor_id": "w:80cc58d3-6fd9-4c09-9c6d-b51b8e9850f1",
+      "abstract": ""
+    },
+    {
+      "rank": 22,
+      "title": "AI-assisted search strategy construction with step-by-step instructions to execute and manage searches across major databases",
+      "doi": "10.1080/02763869.2025.2595567",
+      "year": 2025,
+      "vendor_id": "w:3fc860fa-2c7a-4d3e-a9fe-cfa68d43fdcc",
+      "abstract": ""
+    },
+    {
+      "rank": 23,
+      "title": "The role of ChatGPT in developing systematic literature searches: an evidence summary",
+      "doi": "10.32384/jeahil20623",
+      "year": 2024,
+      "vendor_id": "w:03a294c3-5f24-47a7-8e6a-04586e34f7ca",
+      "abstract": ""
+    },
+    {
+      "rank": 24,
+      "title": "Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models",
+      "doi": null,
+      "year": 2024,
+      "vendor_id": "w:30bd5ba1-c518-4358-a561-67b3f887b39c",
+      "abstract": ""
+    },
+    {
+      "rank": 25,
+      "title": "Comparing LLMs and Proposing an ML-Based Approach for Search String Generation in Systematic Literature Reviews",
+      "doi": "10.5753/sbes.2025.11612",
+      "year": 2025,
+      "vendor_id": "w:9c50a1fc-a968-40a3-b530-f8f569d02ebf",
+      "abstract": ""
+    }
+  ]
+}

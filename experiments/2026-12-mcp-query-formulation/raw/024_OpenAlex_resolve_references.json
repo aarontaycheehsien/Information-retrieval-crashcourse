@@ -1,0 +1,40 @@
+{
+  "seq": 24,
+  "tool_use_id": "toolu_01DDy9YP6TcuJbAXb5fEh3BE",
+  "tool": "mcp__OpenAlex__resolve_references",
+  "called_at": "2026-12-04T12:08:46.473Z",
+  "returned_at": "2026-12-04T12:08:54.660Z",
+  "is_error": true,
+  "arguments": {
+    "references": [
+      "10.1080/02763869.2025.2595567",
+      "10.1080/10447310701702352",
+      "10.1093/ejo/cjae011",
+      "10.1093/jamia/ocaf030",
+      "10.1093/jamia/ocaf063",
+      "10.1093/jamia/ocaf233",
+      "10.1093/jamiaopen/ooae098",
+      "10.1097/gox.0000000000005339",
+      "10.1101/2023.08.07.23293769",
+      "10.1101/2024.08.11.24311828",
+      "10.1101/2025.06.11.25329442",
+      "10.1101/2025.09.18.25335860",
+      "10.1108/ajim-06-2025-0363",
+      "10.1109/access.2024.3405529",
+      "10.1109/fllm67465.2025.11391048",
+      "10.1109/iccsm66818.2025.00027",
+      "10.1111/jnu.70076",
+      "10.1111/opn.12533",
+      "10.1136/bjo-2024-326254",
+      "10.1136/bmjdhai-2025-000017",
+      "10.1136/rapm-2024-106231",
+      "10.1145/3308558.3313544",
+      "10.1145/3366423.3380185",
+      "10.1145/3539618.3591703",
+      "10.1145/3624918.3625322"
+    ]
+  },
+  "response_text": "{\"error\":\"Rate limit exceeded: this key can send 30 requests per second. Your daily budget is not affected ($0.977 left today). Retry after 1s. Limits: https://help.openalex.org/api/authentication/#rate-limits\"}",
+  "response_restored_from": null,
+  "redactions": null
+}

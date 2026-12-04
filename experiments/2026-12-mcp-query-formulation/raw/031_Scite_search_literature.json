@@ -1,0 +1,28 @@
+{
+  "seq": 31,
+  "tool_use_id": "toolu_01Y9Ti7mZht25kytxNn9epj2",
+  "tool": "mcp__Scite__search_literature",
+  "called_at": "2026-12-04T12:10:32.460Z",
+  "returned_at": "2026-12-04T12:10:33.991Z",
+  "is_error": false,
+  "arguments": {
+    "dois": [
+      "10.1016/j.mcpdig.2024.05.023",
+      "10.1016/j.iswa.2022.200091",
+      "10.7326/annals-25-00012",
+      "10.1186/s12967-023-04371-5",
+      "10.1007/s10791-020-09381-1",
+      "10.1038/s41467-025-62058-5"
+    ],
+    "fields": [
+      "doi",
+      "title",
+      "year",
+      "abstract"
+    ],
+    "limit": 10
+  },
+  "response_text": "{\n  \"partial\": false,\n  \"count\": 6,\n  \"query\": \"\",\n  \"limit\": 10,\n  \"offset\": 0,\n  \"fulltextCoverage\": {\n    \"restricted\": 4,\n    \"not_searched\": 2\n  },\n  \"hits\": [\n    {\n      \"doi\": \"10.1016/j.iswa.2022.200091\",\n      \"title\": \"Search strategy formulation for systematic reviews: Issues, challenges and opportunities\",\n      \"year\": 2022,\n      \"contentDenied\": true,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.1016/j.iswa.2022.200091\"\n    },\n    {\n      \"doi\": \"10.1016/j.mcpdig.2024.05.023\",\n      \"title\": \"Future of Evidence Synthesis: Automated, Living, and Interactive Systematic Reviews and Meta-analyses\",\n      \"year\": 2024,\n      \"contentDenied\": true,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.1016/j.mcpdig.2024.05.023\"\n    },\n    {\n      \"doi\": \"10.1038/s41467-025-62058-5\",\n      \"title\": \"A foundation model for human-AI collaboration in medical literature mining\",\n      \"abstract\": \"Abstract\\n          Applying artificial intelligence (AI) for systematic literature review holds great potential for enhancing evidence-based medicine, yet has been limited by insufficient training and evaluation. Here, we present LEADS, an AI foundation model trained on 633,759 samples curated from 21,335 systematic reviews, 453,625 clinical trial publications, and 27,015 clinical trial registries. In experiments, LEADS demonstrates consistent improvements over four cutting-edge large language models (LLMs) on six literature mining tasks, e.g., study search, screening, and data extraction. We conduct a user study with 16 clinicians and researchers from 14 institutions to assess the utility of LEADS integrated into the expert workflow. In study selection, experts using LEADS achieve 0.81 recall vs. 0.78 without, saving 20.8% time. For data extraction, accuracy reached 0.85 vs. 0.80, with 26.9% time savings. These findings encourage future work on leveraging high-quality domain data to build specialized LLMs that outperform generic models and enhance expert productivity in literature mining.\",\n      \"year\": 2025,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.1038/s41467-025-62058-5\"\n    },\n    {\n      \"doi\": \"10.1186/s12967-023-04371-5\",\n      \"title\": \"Development of search strategies for systematic reviews in health using ChatGPT: a critical analysis\",\n      \"abstract\": \"\",\n      \"year\": 2024,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.1186/s12967-023-04371-5\"\n    },\n    {\n      \"doi\": \"10.1007/s10791-020-09381-1\",\n      \"title\": \"A comparison of automatic Boolean query formulation for systematic reviews\",\n      \"year\": 2020,\n      \"contentDenied\": true,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.1007/s10791-020-09381-1\"\n    },\n    {\n      \"doi\": \"10.7326/annals-25-00012\",\n      \"title\": \"Large Language Models for Screening Search Results in Systematic Reviews: Are We There Yet?\",\n      \"year\": 2025,\n      \"contentDenied\": true,\n      \"url\": \"http://libproxy.smu.edu.sg/login?url=https://doi.org/10.7326/annals-25-00012\"\n    }\n  ],\n  \"accessSummary\": \"4 of 6 hits had Smart Citation snippets and full-text excerpts withheld by license or entitlement; their stance counts (tally) and citation types are still available, and abstracts where the paper has one. Say so in your answer: an organization scite license or a connected Article Galaxy account unlocks the withheld text.\"\n}",
+  "response_restored_from": null,
+  "redactions": null
+}
