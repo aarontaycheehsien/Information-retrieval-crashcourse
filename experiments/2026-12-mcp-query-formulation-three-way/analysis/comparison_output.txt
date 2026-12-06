@@ -1,0 +1,127 @@
+## 0. Check: recomputed metrics differ from the committed metrics.csv files in 0 cells
+
+## 1. Pool overlap
+
+Original: 99 works; grades 2/1/0 = 28/52/19; D1 length 45, D2 length 25
+Codex: 96 works; grades 2/1/0 = 27/47/22; D1 length 41, D2 length 22
+Opus: 105 works; grades 2/1/0 = 28/55/22; D1 length 47, D2 length 22
+
+Union: 118 works
+  in Original + Codex + Opus: 89
+  in Opus: 14
+  in Original: 8
+  in Codex: 3
+  in Codex + Opus: 2
+  in Original + Codex: 2
+  Original and Codex: 91 shared, Jaccard 0.875
+  Original and Opus: 89 shared, Jaccard 0.774
+  Codex and Opus: 91 shared, Jaccard 0.827
+
+Works missing from at least one pool, by the runs (any replicate) that found them:
+  D1: 22
+  D2: 5
+  D1 D2: 2
+
+## 2. Judge agreement
+
+Original vs Codex: n=91, exact 85 (93.4%), kappa 0.896, linear weighted 0.914, two-grade gaps 0
+Original vs Opus: n=89, exact 88 (98.9%), kappa 0.982, linear weighted 0.985, two-grade gaps 0
+Codex vs Opus: n=91, exact 86 (94.5%), kappa 0.913, linear weighted 0.928, two-grade gaps 0
+All three judges: n=89, unanimous 83 (93.3%), Fleiss kappa 0.929
+
+Works whose grades differ between judges (Original/Codex/Opus, '-' = not in that pool):
+  C022 1/0/1  Can generative AI facilitate the research process? It’s complicated
+  C028 1/0/1  Future of Evidence Synthesis: Automated, Living, and Interactive Systematic Reviews and Me
+  C033 1/0/1  Search strategy formulation for systematic reviews: Issues, challenges and opportunities
+  C037 2/1/2  Assessing the Efficacy of ChatGPT Versus Human Researchers in Identifying Relevant Studies
+  C077 1/2/2  A Collection of Systematic Reviews in Computer Science
+  C084 2/1/2  AI-assisted search strategy construction with step-by-step instructions to execute and man
+
+Common relevance set over the union: grades 2/1/0 = 30/66/22
+
+## 3. Ranking stability
+
+| Run | Top-20 works (O/C/Op) | Jaccard O-C | O-Op | C-Op | In all three top 20s | Positions identical in all three |
+|---|---|---|---|---|---|---|
+| B1 | 17/17/17 | 1.00 | 1.00 | 1.00 | 17 | 16/20 |
+| B2 | 20/20/20 | 1.00 | 1.00 | 1.00 | 20 | 20/20 |
+| B3 | 20/20/20 | 1.00 | 1.00 | 1.00 | 20 | 20/20 |
+| B4 | 19/19/19 | 1.00 | 1.00 | 1.00 | 19 | 20/20 |
+| B5 | 20/20/20 | 1.00 | 1.00 | 1.00 | 20 | 20/20 |
+| B6 | 19/19/19 | 1.00 | 1.00 | 1.00 | 19 | 20/20 |
+| B7 | 19/19/19 | 1.00 | 1.00 | 1.00 | 19 | 20/20 |
+| D1 | 19/20/20 | 0.86 | 0.77 | 0.82 | 17 | 0/20 |
+| D2 | 20/20/19 | 0.60 | 0.44 | 0.34 | 9 | 2/20 |
+D1 full lists: lengths 45/41/47; Jaccard O-C 0.62, O-Op 0.56, C-Op 0.67; in all three 32 of 63 (0.51)
+D2 full lists: lengths 25/22/22; Jaccard O-C 0.57, O-Op 0.39, C-Op 0.34; in all three 10 of 37 (0.27)
+
+## 4. Metrics at rank 20, each against its own pool and judge (from metrics.csv)
+
+| Run | P@20 O/C/Op | R@20 O/C/Op | nDCG@20 O/C/Op |
+|---|---|---|---|
+| B1 | 0.20 / 0.20 / 0.20 | 0.14 / 0.15 / 0.14 | 0.448 / 0.449 / 0.449 |
+| B2 | 0.35 / 0.35 / 0.35 | 0.25 / 0.26 / 0.25 | 0.560 / 0.535 / 0.560 |
+| B3 | 0.35 / 0.30 / 0.35 | 0.25 / 0.22 / 0.25 | 0.511 / 0.451 / 0.511 |
+| B4 | 0.40 / 0.40 / 0.40 | 0.29 / 0.30 / 0.29 | 0.602 / 0.602 / 0.602 |
+| B5 | 0.40 / 0.40 / 0.40 | 0.29 / 0.30 / 0.29 | 0.604 / 0.604 / 0.604 |
+| B6 | 0.55 / 0.55 / 0.55 | 0.39 / 0.41 / 0.39 | 0.749 / 0.749 / 0.749 |
+| B7 | 0.65 / 0.65 / 0.65 | 0.46 / 0.48 / 0.46 | 0.822 / 0.822 / 0.822 |
+| D1 | 0.80 / 0.95 / 0.90 | 0.57 / 0.70 / 0.64 | 0.899 / 0.978 / 0.957 |
+| D2 | 0.80 / 0.90 / 0.70 | 0.57 / 0.67 / 0.50 | 0.893 / 0.946 / 0.818 |
+
+## 5. All 27 lists scored against the common relevance set (exploratory)
+
+| Run | k | P@k O/C/Op | mean | range | R@k O/C/Op | nDCG@k O/C/Op | grade-2 in top k O/C/Op |
+|---|---|---|---|---|---|---|---|
+| B1 | 10 | 0.40 / 0.40 / 0.40 | 0.40 | 0.00 | 0.13 / 0.13 / 0.13 | 0.642 / 0.642 / 0.642 | 4 / 4 / 4 |
+| B1 | 20 | 0.20 / 0.20 / 0.20 | 0.20 | 0.00 | 0.13 / 0.13 / 0.13 | 0.448 / 0.449 / 0.449 | 4 / 4 / 4 |
+| B2 | 10 | 0.50 / 0.50 / 0.50 | 0.50 | 0.00 | 0.17 / 0.17 / 0.17 | 0.658 / 0.658 / 0.658 | 5 / 5 / 5 |
+| B2 | 20 | 0.35 / 0.35 / 0.35 | 0.35 | 0.00 | 0.23 / 0.23 / 0.23 | 0.560 / 0.560 / 0.560 | 7 / 7 / 7 |
+| B3 | 10 | 0.40 / 0.40 / 0.40 | 0.40 | 0.00 | 0.13 / 0.13 / 0.13 | 0.606 / 0.606 / 0.606 | 4 / 4 / 4 |
+| B3 | 20 | 0.35 / 0.35 / 0.35 | 0.35 | 0.00 | 0.23 / 0.23 / 0.23 | 0.511 / 0.511 / 0.511 | 7 / 7 / 7 |
+| B4 | 10 | 0.50 / 0.50 / 0.50 | 0.50 | 0.00 | 0.17 / 0.17 / 0.17 | 0.671 / 0.671 / 0.671 | 5 / 5 / 5 |
+| B4 | 20 | 0.40 / 0.40 / 0.40 | 0.40 | 0.00 | 0.27 / 0.27 / 0.27 | 0.602 / 0.602 / 0.602 | 8 / 8 / 8 |
+| B5 | 10 | 0.60 / 0.60 / 0.60 | 0.60 | 0.00 | 0.20 / 0.20 / 0.20 | 0.681 / 0.681 / 0.681 | 6 / 6 / 6 |
+| B5 | 20 | 0.40 / 0.40 / 0.40 | 0.40 | 0.00 | 0.27 / 0.27 / 0.27 | 0.604 / 0.604 / 0.604 | 8 / 8 / 8 |
+| B6 | 10 | 0.70 / 0.70 / 0.70 | 0.70 | 0.00 | 0.23 / 0.23 / 0.23 | 0.827 / 0.827 / 0.827 | 7 / 7 / 7 |
+| B6 | 20 | 0.55 / 0.55 / 0.55 | 0.55 | 0.00 | 0.37 / 0.37 / 0.37 | 0.749 / 0.749 / 0.749 | 11 / 11 / 11 |
+| B7 | 10 | 1.00 / 1.00 / 1.00 | 1.00 | 0.00 | 0.33 / 0.33 / 0.33 | 1.000 / 1.000 / 1.000 | 10 / 10 / 10 |
+| B7 | 20 | 0.65 / 0.65 / 0.65 | 0.65 | 0.00 | 0.43 / 0.43 / 0.43 | 0.822 / 0.822 / 0.822 | 13 / 13 / 13 |
+| D1 | 10 | 1.00 / 1.00 / 1.00 | 1.00 | 0.00 | 0.33 / 0.33 / 0.33 | 1.000 / 1.000 / 1.000 | 10 / 10 / 10 |
+| D1 | 20 | 0.85 / 0.95 / 0.90 | 0.90 | 0.10 | 0.57 / 0.63 / 0.60 | 0.921 / 0.978 / 0.957 | 17 / 19 / 18 |
+| D1 | 30 | 0.87 / 0.87 / 0.87 | 0.87 | 0.00 | 0.87 / 0.87 / 0.87 | 0.925 / 0.937 / 0.936 | 26 / 26 / 26 |
+| D1 | 40 | 0.68 / 0.65 / 0.65 | 0.66 | 0.03 | 0.90 / 0.87 / 0.87 | 0.937 / 0.942 / 0.934 | 27 / 26 / 26 |
+| D1 | 50 | 0.54 / 0.52 / 0.52 | 0.53 | 0.02 | 0.90 / 0.87 / 0.87 | 0.912 / 0.893 / 0.921 | 27 / 26 / 26 |
+| D1 | full | 0.60 / 0.63 / 0.55 | | | 0.90 / 0.87 / 0.87 | 0.939 / 0.942 / 0.936 | 27 / 26 / 26 |
+| D2 | 10 | 0.90 / 0.90 / 1.00 | 0.93 | 0.10 | 0.30 / 0.30 / 0.33 | 0.951 / 0.958 / 1.000 | 9 / 9 / 10 |
+| D2 | 20 | 0.80 / 0.90 / 0.70 | 0.80 | 0.20 | 0.53 / 0.60 / 0.47 | 0.893 / 0.946 / 0.818 | 16 / 18 / 14 |
+| D2 | 30 | 0.63 / 0.67 / 0.53 | 0.61 | 0.13 | 0.63 / 0.67 / 0.53 | 0.773 / 0.776 / 0.677 | 19 / 20 / 16 |
+| D2 | 40 | 0.47 / 0.50 / 0.40 | 0.46 | 0.10 | 0.63 / 0.67 / 0.53 | 0.722 / 0.725 / 0.633 | 19 / 20 / 16 |
+| D2 | 50 | 0.38 / 0.40 / 0.32 | 0.37 | 0.08 | 0.63 / 0.67 / 0.53 | 0.681 / 0.683 / 0.596 | 19 / 20 / 16 |
+| D2 | full | 0.76 / 0.91 / 0.73 | | | 0.63 / 0.67 / 0.53 | 0.871 / 0.949 / 0.829 | 19 / 20 / 16 |
+
+D1 minus D2 at k = 20 under the common relevance set:
+  Original: P +0.05, nDCG +0.029
+  Codex: P +0.05, nDCG +0.031
+  Opus: P +0.20, nDCG +0.139
+D1 minus D2 at k = 20, own pool and judge:
+  Original: P +0.00, nDCG +0.006
+  Codex: P +0.05, nDCG +0.032
+  Opus: P +0.20, nDCG +0.139
+
+## 6. Basic versus deep research (common relevance set)
+
+Original: basic union 18, deep union 28, deep only 11, basic only 1
+Codex: basic union 18, deep union 27, deep only 11, basic only 2
+Opus: basic union 18, deep union 26, deep only 10, basic only 2
+Grade-2 works found by D1 in any replicate: 29; by D2 in any replicate: 26; by either: 29 of 30
+D1: grade-2 works in every replicate's list 25, in at least one 29
+D2: grade-2 works in every replicate's list 10, in at least one 26
+Grade-2 works no deep run found in any replicate: 1
+  C037 Assessing the Efficacy of ChatGPT Versus Human Researchers in Identifying Relevant Studies
+
+## 7. Order of the basic query types (strict P@20 and nDCG@20, own judge)
+
+Original: B1 0.20/0.448; B2 0.35/0.560; B3 0.35/0.511; B4 0.40/0.602; B5 0.40/0.604; B6 0.55/0.749; B7 0.65/0.822
+Codex: B1 0.20/0.449; B2 0.35/0.535; B3 0.30/0.451; B4 0.40/0.602; B5 0.40/0.604; B6 0.55/0.749; B7 0.65/0.822
+Opus: B1 0.20/0.449; B2 0.35/0.560; B3 0.35/0.511; B4 0.40/0.602; B5 0.40/0.604; B6 0.55/0.749; B7 0.65/0.822
