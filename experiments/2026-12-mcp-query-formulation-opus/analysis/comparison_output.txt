@@ -1,0 +1,60 @@
+Replication pool 105, original pool 99, shared 89, replication only 16, original only 10; one-to-many matches: {}
+Replication-only works:
+  W078 g1 PICOT questions and search strategies formulation: A novel approach using artificial intel ['D1']
+  W087 g1 Human-AI collaboration to identify literature for evidence synthesis ['D1']
+  W089 g1 Role of Generative Artificial Intelligence in Assisting Systematic Review Process in Healt ['D1']
+  W090 g1 Applying ChatGPT and AI‐Powered Tools to Accelerate Evidence Reviews ['D1']
+  W091 g1 AI and Systematic Reviews: Can AI Tools Replace Librarians in the Systematic Search Proces ['D1']
+  W094 g1 The Use of Generative AI for Scientific Literature Searches for Systematic Reviews: ChatGP ['D1']
+  W095 g1 System for systematic literature review using multiple AI agents: Concept and an empirical ['D1']
+  W096 g1 Leveraging ChatGPT-4 for Evidence Synthesis: A Case Study on the Use of a Large Language M ['D1']
+  W097 g1 Query Automation for Systematic Reviews ['D1']
+  W099 g1 Technology Assisted Review Systems: Current and Future Directions ['D1']
+  W100 g1 Artificial Intelligence Tools for Automating Evidence Synthesis: Scoping Review ['D1']
+  W101 g1 Use of generative artificial intelligence in medical libraries: A scoping review ['D1']
+  W102 g0 PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement ['D2']
+  W103 g0 Errors in search strategies used in systematic reviews and their effects on information re ['D2']
+  W104 g1 MeSH Suggester: A Library and System for MeSH Term Suggestion for Systematic Review Boolea ['D2']
+  W105 g0 A practical guide to evaluating sensitivity of literature search strings for systematic re ['D2']
+Original-only works:
+  W078 g1 Chatbots for Conducting Systematic Reviews in Pediatric Dentistry. ['D1']
+  W085 g2 NeuroLit Navigator: A Neurosymbolic Approach to Scholarly Article Searches for Systematic  ['D1']
+  W086 g1 Toward the Conduction of Automated Systematic Literature Reviews: The Role of Large Langua ['D1']
+  W089 g1 Accelerating clinical evidence synthesis with large language models ['D1', 'D2']
+  W092 g1 Leveraging prompt-driven generative AI for systematic reviews in digital psychiatry: A sta ['D1']
+  W093 g1 Can LLMs Refine Their Own Keyword Search Strategies for Biomedical RAG? ['D1']
+  W095 g1 Optimizing document retrieval using massive text embeddings and LLM prompt engineering ['D1']
+  W096 g1 Automatic Boolean Query Refinement for Systematic Review Literature Search ['D1']
+  W097 g1 SLRMentor: An LLM-Based Tool Supporting Learning of SLR in Software Engineering ['D1']
+  W098 g1 A foundation model for human-AI collaboration in medical literature mining ['D2']
+
+Cross-tab (rows original grade, columns replication grade):
+  2:  27    0    0   total 27
+  1:   1   42    0   total 43
+  0:   0    0   19   total 19
+  col totals: 28  42  19
+Agreement 0.989 (88/89); kappa 0.982; linear weighted kappa 0.985
+All disagreements:
+  rep W077 / orig W077: orig 1 (SR automation resources) rep 2 () A Collection of Systematic Reviews in Computer Science
+
+Ranking stability (Jaccard of work sets):
+  B1: top-20 1.00 (17 shared)
+  B2: top-20 1.00 (20 shared); identical top-20 order
+  B3: top-20 1.00 (20 shared); identical top-20 order
+  B4: top-20 1.00 (19 shared); identical top-20 order
+  B5: top-20 1.00 (20 shared); identical top-20 order
+  B6: top-20 1.00 (19 shared); identical top-20 order
+  B7: top-20 1.00 (19 shared); identical top-20 order
+  D1: top-20 0.77 (17 shared); full lists 0.56 (32 shared; lengths 47 vs 45)
+  D2: top-20 0.44 (12 shared); full lists 0.39 (13 shared; lengths 22 vs 25)
+
+Metrics side by side (original / replication):
+  B1: P@20 0.2 / 0.2; R@20 0.143 / 0.143; nDCG@20 0.448 / 0.449
+  B2: P@20 0.35 / 0.35; R@20 0.25 / 0.25; nDCG@20 0.56 / 0.56
+  B3: P@20 0.35 / 0.35; R@20 0.25 / 0.25; nDCG@20 0.511 / 0.511
+  B4: P@20 0.4 / 0.4; R@20 0.286 / 0.286; nDCG@20 0.602 / 0.602
+  B5: P@20 0.4 / 0.4; R@20 0.286 / 0.286; nDCG@20 0.604 / 0.604
+  B6: P@20 0.55 / 0.55; R@20 0.393 / 0.393; nDCG@20 0.749 / 0.749
+  B7: P@20 0.65 / 0.65; R@20 0.464 / 0.464; nDCG@20 0.822 / 0.822
+  D1: P@20 0.8 / 0.9; R@20 0.571 / 0.643; nDCG@20 0.899 / 0.957
+  D2: P@20 0.8 / 0.7; R@20 0.571 / 0.5; nDCG@20 0.893 / 0.818

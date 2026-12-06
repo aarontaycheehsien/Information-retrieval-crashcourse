@@ -1,0 +1,40 @@
+{
+  "seq": 26,
+  "tool_use_id": "toolu_01WFDBBAURE7FURHLMSKW2o9",
+  "tool": "mcp__OpenAlex__resolve_references",
+  "called_at": "2026-12-04T12:08:52.075Z",
+  "returned_at": "2026-12-04T12:08:54.618Z",
+  "is_error": true,
+  "arguments": {
+    "references": [
+      "10.3389/fdata.2025.1611389",
+      "10.3389/fdgth.2026.1799623",
+      "10.3390/bioengineering13030365",
+      "10.3390/info16050378",
+      "10.3390/info16060489",
+      "10.3390/informatics13100160",
+      "10.3390/iot7030075",
+      "10.4258/hir.2025.31.1.48",
+      "10.48550/arxiv.2209.08687",
+      "10.48550/arxiv.2302.03495",
+      "10.48550/arxiv.2312.09948",
+      "10.48550/arxiv.2502.15702",
+      "10.48550/arxiv.2503.00278",
+      "10.48550/arxiv.2601.18771",
+      "10.48550/arxiv.2602.00005",
+      "10.48550/arxiv.2604.16330",
+      "10.48550/arxiv.2604.22864",
+      "10.48550/arxiv.2606.07831",
+      "10.48550/arxiv.2607.11362",
+      "10.48550/arxiv.2607.26670",
+      "10.48550/arxiv.2610.21042",
+      "10.5753/sbes.2025.11612",
+      "10.5860/crln.84.9.342",
+      "10.69528/jkmla.2025.52.1.28",
+      "10.7326/annals-24-02189"
+    ]
+  },
+  "response_text": "{\"error\":\"Rate limit exceeded: this key can send 30 requests per second. Your daily budget is not affected ($0.977 left today). Retry after 1s. Limits: https://help.openalex.org/api/authentication/#rate-limits\"}",
+  "response_restored_from": null,
+  "redactions": null
+}

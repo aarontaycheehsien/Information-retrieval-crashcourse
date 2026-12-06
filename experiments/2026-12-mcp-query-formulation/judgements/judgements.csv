@@ -1,0 +1,100 @@
+work_id,grade,rule,note,evidence,title
+W001,2,core,,abstract,Literature search sandbox: a large language model that generates search queries for systematic reviews
+W002,2,core,,abstract,A Reproducibility and Generalizability Study of Large Language Models for Query Generation
+W003,1,broad review of LLMs/AI in evidence synthesis,,abstract,Automated systematic reviews using machine learning and large language models in clinical practice guideline development: A perspective
+W004,1,broad review of LLMs/AI in evidence synthesis,,abstract,Large language model enhanced framework for systematic reviews and meta-analyses
+W005,1,broad review of LLMs/AI in evidence synthesis,,abstract,Scientific Knowledge Discovery in the Age of Large Language Models
+W006,1,R1,search strategy generation is one of several SR stages evaluated,abstract,MedRAGent: An Automatic Literature Retrieval and Screening System Utilizing Large Language Models with Retrieval-Augmented Generation
+W007,2,core,,abstract,An Empirical Study Evaluating ChatGPT's Performance in Generating Search Strategies for Systematic Reviews
+W008,1,broad review of LLMs/AI in evidence synthesis,,abstract,The emergence of large language models as tools in literature reviews: a large language model-assisted systematic review
+W009,0,off-topic,,abstract,"A Systematic Review of Large Language Models in Medical Specialties: Applications, Challenges and Future Directions"
+W010,2,core,,abstract,AI ‐Augmented Search for Systematic Reviews: A Comparative Analysis
+W011,0,off-topic,,abstract,Large Language Models and Empathy: Systematic Review
+W012,1,broad review of LLMs/AI in evidence synthesis,,abstract,Applications of Large Language Models in Medical Research: From Systematic Reviews to Clinical Studies
+W013,0,off-topic,,abstract,Testing and evaluation of generative large language models in electronic health record applications: a systematic review
+W014,0,off-topic,,abstract,Evaluating Large Language Models in Ophthalmology: Systematic Review
+W015,0,off-topic,,abstract,Evaluation of Large Language Models in Medical Examinations: A Scoping Review Protocol
+W016,1,LLMs for other SR stages,,abstract,Can large language models fully automate or partially assist paper selection in systematic reviews?
+W017,1,broad review of LLMs/AI in evidence synthesis,,abstract,An Agentic AI-Aided Review of Large Language Model Applications in Literature Reviews: A Seven-Layer Architecture
+W018,2,core,,abstract,Can ChatGPT Write a Good Boolean Query for Systematic Review Literature Search?
+W019,1,LLMs for other SR stages,,abstract,Using large language models to directly screen electronic databases as an alternative to traditional search strategies such as the Cochrane highly sensitive search for filtering randomized controlled trials in systematic reviews
+W020,0,R3,"not about literature searching (web, RAG, general IR)",abstract,LLM-as-a-Judge: automated evaluation of search query parsing using large language models
+W021,0,R3,"not about literature searching (web, RAG, general IR)",abstract,Boolean queries are all you need?
+W022,1,LLM-assisted literature searching,,abstract,Can generative AI facilitate the research process? It’s complicated
+W023,2,core,,abstract,AutoBool: Reinforcement-Learned LLM for Effective Automatic Systematic Reviews Boolean Query Generation
+W024,2,core,,abstract,"Exploring the use of generative artificial intelligence in systematic searching: A comparative case study of a human librarian, ChatGPT-4 and ChatGPT-4 Turbo"
+W025,1,R2,pre-trained (non-generative) language models or BERT-style methods for SR query formulation,abstract,Automated MeSH Term Suggestion for Effective Query Formulation in Systematic Reviews Literature Search
+W026,0,off-topic,,abstract,Integrating LLMs into IoT-Driven Smart Healthcare Systems: A Systematic Literature Review and Future Agenda
+W027,1,SR automation resources,datasets/benchmarks for SR retrieval and LLM evaluation,abstract,"A Large-Scale, Cross-Disciplinary Corpus of Systematic Reviews"
+W028,1,broad review of LLMs/AI in evidence synthesis,,title only: no abstract returned by any service or by the supplementary lookups,"Future of Evidence Synthesis: Automated, Living, and Interactive Systematic Reviews and Meta-analyses"
+W029,0,R3,"not about literature searching (web, RAG, general IR)",abstract,Context-Aware Search: LLM-Driven Model for Searching Emerging Topics
+W030,0,off-topic,,abstract,"Artificial Intelligence, Large Language Models, and Machine Learning in Islamic Finance: A Bibliometric and Content Analysis Review (2018-2025)"
+W031,1,LLMs for other SR stages,,abstract,ReviewPilot: A Multi-Agent System for Screening and Data Extraction in Systematic Reviews
+W032,0,off-topic,,abstract,Classical databases and knowledge organization: A case for boolean retrieval and human decision‐making during searches
+W033,1,non-LLM query formulation for SR,,title only: no abstract returned by any service or by the supplementary lookups,"Search strategy formulation for systematic reviews: Issues, challenges and opportunities"
+W034,0,off-topic,,abstract,Errors to avoid when searching for studies for systematic reviews: A guide for nurse researchers
+W035,1,non-LLM query formulation for SR,,abstract,Weightage Identified Network of Keywords Technique: A Structured Approach in Identifying Keywords for Systematic Reviews
+W036,0,off-topic,,abstract,Prompt Engineering for Large Language Models: A Systematic Review and Future Directions
+W037,2,core,,abstract,Assessing the Efficacy of ChatGPT Versus Human Researchers in Identifying Relevant Studies on mHealth Interventions for Improving Medication Adherence in Patients With Ischemic Stroke When Conducting Systematic Reviews: Comparative Analysis
+W038,0,off-topic,,abstract,Large Language Models for Web Accessibility: A Systematic Literature Review
+W039,2,core,,abstract,Evaluating the utility of large language models in generating search strings for systematic reviews in anesthesiology: a comparative analysis of top-ranked journals
+W040,0,off-topic,,abstract,Who can you trust? A review of free online sources of “trustworthy” information about treatment effects for patients and the public
+W041,0,off-topic,,abstract,VALUE OF DATABASES OTHER THAN MEDLINE FOR RAPID HEALTH TECHNOLOGY ASSESSMENTS
+W042,0,off-topic,,abstract,"Find What You Need, Understand What You Find"
+W043,1,non-LLM query formulation for SR,,abstract,Sensitivity and Precision of Search Strategies Built Using a Text‐Mining Word Frequency Tool (PubReMiner) Compared to Current Best Practice for Building Search Strategies: A Study Within a Review (SWAR)
+W044,0,R3,"not about literature searching (web, RAG, general IR)",abstract,Dep-Search: Learning Dependency-Aware Reasoning Traces with Persistent Memory
+W045,1,broad review of LLMs/AI in evidence synthesis,,abstract,"Large language models for conducting systematic reviews: on the rise, but not yet ready for use—a scoping review"
+W046,2,core,,abstract,Reassessing Large Language Model Boolean Query Generation for Systematic Reviews
+W047,1,LLMs for other SR stages,,abstract,"Large Language Models in Systematic Review Screening: Opportunities, Challenges, and Methodological Considerations"
+W048,1,LLMs for other SR stages,,abstract,Transforming literature screening: The emerging role of large language models in systematic reviews
+W049,1,LLMs for other SR stages,,abstract,Critical Assessment of Large Language Models’ (ChatGPT) Performance in Data Extraction for Systematic Reviews: Exploratory Study
+W050,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Large language models streamline automated systematic review: A preliminary study
+W051,1,LLM-assisted literature searching,,abstract,Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis
+W052,1,LLMs for other SR stages,,abstract,Can large language models replace humans in systematic reviews? Evaluating GPT ‐4's efficacy in screening and extracting data from peer‐reviewed and grey literature in multiple languages
+W053,2,core,,abstract,Ability of ChatGPT to Generate Systematic Review Search Strategies Compared to a Published Search Strategy
+W054,0,R3,"not about literature searching (web, RAG, general IR)",abstract,Large Language Models for Information Retrieval: A Survey
+W055,2,core,,abstract,Chained Prompting for Better Systematic Review Search Strategies
+W056,1,broad review of LLMs/AI in evidence synthesis,,abstract,Large language models show promising performance for some systematic review tasks but call for cautious implementation: a systematic review
+W057,1,R1,search strategy generation is one of several SR stages evaluated,abstract,"Enhancing systematic literature reviews with generative artificial intelligence: development, applications, and performance evaluation"
+W058,2,core,,abstract,Enhancing systematic reviews in orthodontics: a comparative examination of GPT-3.5 and GPT-4 for generating PICO-based queries with tailored prompts and configurations
+W059,1,LLMs for other SR stages,,abstract,Development of Prompt Templates for Large Language Model–Driven Screening in Systematic Reviews
+W060,1,LLMs for other SR stages,,abstract,Performance of large language models and prompt engineering strategies for data extraction in systematic reviews
+W061,2,core,,abstract,Quality Evaluation of Generative AI–Based Search Strategies in Systematic Reviews and Comparison of Search Performance with Human Expert (Medical Librarian)
+W062,1,broad review of LLMs/AI in evidence synthesis,,abstract,The Use of Generative Artificial Intelligence in Systematic Literature Reviews: A Rapid Review of the Literature
+W063,2,core,,abstract,Empowering open medium-sized generative language models for effective structured search in biomedical systematic reviews
+W064,2,core,,abstract,Comparing LLMs and Proposing an ML-Based Approach for Search String Generation in Systematic Literature Reviews
+W065,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Human researchers are superior to large language models in writing a medical systematic review in a comparative multitask assessment
+W066,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Evaluation of a Popular Large Language Model in Orthopedic Literature Review: Comparison to Previously Published Reviews.
+W067,2,core,,abstract,Evaluating Large Language Models for Query Refinement in Systematic Review Retrieval of Traditional Chinese Medicine
+W068,1,LLMs for other SR stages,,abstract,Generating Natural Language Queries for More Effective Systematic Review Screening Prioritisation
+W069,1,LLMs for other SR stages,,abstract,Large language models for literature screening in conceptually complex and interdisciplinary reviews
+W070,1,LLMs for other SR stages,,abstract,Zero-shot Generative Large Language Models for Systematic Review Screening Automation
+W071,1,LLMs for other SR stages,,title only: no abstract returned by any service or by the supplementary lookups,Large Language Models for Screening Search Results in Systematic Reviews: Are We There Yet?
+W072,1,LLMs for other SR stages,,abstract,Exploratory Evaluation of Large Language Models for Reducing Language Bias in Systematic Review Screening
+W073,2,core,,abstract,Human vs. machine in medical search strategy development: a comparative evaluation of ChatGPT-4.1
+W074,2,core,,abstract,Development and Evaluation of a Generative AI Chatbot for Database Searching in Systematic Review
+W075,2,core,,abstract,Fully Automated Scholarly Search for Biomedical Systematic Literature Reviews
+W076,2,core,,abstract,Assessing the Quality of Biomedical Boolean Search Strings Generated by Prompted and Unprompted Models Using ChatGPT: A Pilot Study
+W077,1,SR automation resources,datasets/benchmarks for SR retrieval and LLM evaluation,abstract,A Collection of Systematic Reviews in Computer Science
+W078,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Chatbots for Conducting Systematic Reviews in Pediatric Dentistry.
+W079,2,core,,supplementary: raw/033_Consensus_get_thread.json citations[n=17].snippets,Development of search strategies for systematic reviews in health using ChatGPT: a critical analysis
+W080,2,R5,short communication whose main subject is ChatGPT for Boolean query formulation and translation,abstract,The Utility of Artificial Intelligence for Systematic Reviews and Boolean Query Formulation and Translation
+W081,2,core,,abstract,Enhancing search strategies for systematic reviews on drug Harms: An evaluation of the utility of ChatGPT in error detection and keyword generation
+W082,2,R5,evidence summary whose main subject is ChatGPT for systematic literature searching,abstract,The role of ChatGPT in developing systematic literature searches: an evidence summary
+W083,2,core,,abstract,GEAR-Up: Generative AI and External Knowledge-based Retrieval Upgrading Scholarly Article Searches for Systematic Reviews
+W084,2,core,,abstract,AI-assisted search strategy construction with step-by-step instructions to execute and manage searches across major databases
+W085,2,core,,abstract,NeuroLit Navigator: A Neurosymbolic Approach to Scholarly Article Searches for Systematic Reviews
+W086,1,broad review of LLMs/AI in evidence synthesis,,abstract,Toward the Conduction of Automated Systematic Literature Reviews: The Role of Large Language Models
+W087,1,broad review of LLMs/AI in evidence synthesis,,abstract,Generative artificial intelligence use in evidence synthesis: A systematic review
+W088,1,R2,pre-trained (non-generative) language models or BERT-style methods for SR query formulation,abstract,Towards semantic-driven boolean query formalization for biomedical systematic literature reviews
+W089,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Accelerating clinical evidence synthesis with large language models
+W090,1,R4,LLM-generated search queries not aimed at systematic review strategies,abstract,Inteligência artificial no levantamento bibliográfico em bases de dados científicos
+W091,1,non-LLM query formulation for SR,,abstract,Automatic Boolean Query Formulation for Systematic Review Literature Search
+W092,1,R1,search strategy generation is one of several SR stages evaluated,abstract,Leveraging prompt-driven generative AI for systematic reviews in digital psychiatry: A stage-matched comparative proof-of-concept for healthcare researchers and clinicians
+W093,1,R4,LLM-generated search queries not aimed at systematic review strategies,title only: no abstract returned by any service or by the supplementary lookups,Can LLMs Refine Their Own Keyword Search Strategies for Biomedical RAG?
+W094,1,non-LLM query formulation for SR,,title only: no abstract returned by any service or by the supplementary lookups,A comparison of automatic Boolean query formulation for systematic reviews
+W095,1,R4,LLM-generated search queries not aimed at systematic review strategies,abstract,Optimizing document retrieval using massive text embeddings and LLM prompt engineering
+W096,1,non-LLM query formulation for SR,,abstract,Automatic Boolean Query Refinement for Systematic Review Literature Search
+W097,1,R1,search strategy generation is one of several SR stages evaluated,abstract,SLRMentor: An LLM-Based Tool Supporting Learning of SLR in Software Engineering
+W098,1,R1,search strategy generation is one of several SR stages evaluated,supplementary: raw/031_Scite_search_literature.json (Scite abstract),A foundation model for human-AI collaboration in medical literature mining
+W099,1,SR automation resources,datasets/benchmarks for SR retrieval and LLM evaluation,supplementary: raw/033_Consensus_get_thread.json citations[n=13].snippets,Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models

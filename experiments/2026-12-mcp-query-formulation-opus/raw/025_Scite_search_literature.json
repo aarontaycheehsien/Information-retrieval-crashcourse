@@ -1,0 +1,23 @@
+{
+  "seq": 25,
+  "tool_use_id": "toolu_0137ZxcqHnPnmZzsBHJ3F81V",
+  "tool": "mcp__304fa44b-d94f-4c9d-8a46-2d3012671997__search_literature",
+  "called_at": "2026-12-04T14:44:33.424Z",
+  "returned_at": "2026-12-04T14:44:33.837Z",
+  "is_error": false,
+  "arguments": {
+    "titles": [
+      "Leveraging Cochrane Systematic Literature Reviews for Prospective Evaluation of Large Language Models"
+    ],
+    "limit": 5,
+    "fields": [
+      "doi",
+      "title",
+      "year",
+      "abstract"
+    ]
+  },
+  "response_text": "{\n  \"partial\": false,\n  \"count\": 0,\n  \"query\": \"\",\n  \"limit\": 5,\n  \"offset\": 0\n}",
+  "response_restored_from": null,
+  "redactions": null
+}
