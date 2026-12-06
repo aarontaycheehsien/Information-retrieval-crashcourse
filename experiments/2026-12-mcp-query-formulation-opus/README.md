@@ -97,6 +97,12 @@ do not support claims of statistical significance or generality.
 Consensus reported a search funnel of 1,897,644 retrieved, 221 eligible and 100 included, in
 37 agent steps, and cited 21 papers in the report.
 
+Every D2 response also carried `search_mode: "PRO_RESEARCH"`, which raised the question of a
+silent fallback to pro mode. A post hoc diagnostic on 2026-12-06 (one pro-mode thread with the
+same brief, logged separately in `diagnostics/consensus-mode-check/`) returned
+`search_mode: "PRO_ANALYSIS"`, 4 agent steps and 58,064 records retrieved. So `PRO_RESEARCH`
+marks deep mode, and both D2 runs (original and replication) did run in deep mode.
+
 ## Deviations
 
 1. **Extractor naming.** In this session the connectors are exposed under server IDs, not
