@@ -2,11 +2,17 @@
 
 A practical introduction to information retrieval architecture, written primarily for information literacy and evidence synthesis librarians, with a smaller secondary audience of systems/discovery librarians. It covers Boolean search, BM25, dense retrieval, hybrid search, reranking, query understanding, agentic search, retrieval failure and evaluation.
 
-[**Read the textbook**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/) — version 1.2.1, three parts, fifteen chapters and seven appendices.
+[**Start with The Essentials**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/essentials.html) — a 25-minute guide for academic librarians, version 1.2. Follow one question about open access through twelve illustrated examples. Try changing the search rules and the number of papers an AI assistant receives. No prior knowledge of information retrieval or database subscription is needed.
+
+[**Search terms at a glance**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/search-terms.html) is a printable, one-page reference for the guide.
+
+[**Read the full textbook**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/) — version 1.2.1, three parts, fifteen chapters and seven appendices.
 
 The repository also includes two interactive companions: the [BM25 Evidence Lab](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/bm25-evidence-lab.html) and the [Vector Similarity Lab](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/vector-similarity-lab.html).
 
-`search-textbook.html` is the sole maintained edition and source of truth. The retired single-flow edition can be recovered from Git history, and its former public URL redirects to the textbook. See [`tools/README.md`](tools/README.md) for the maintenance passes, and [`CHANGELOG.md`](CHANGELOG.md) for what changed between versions.
+`search-textbook.html` remains the authoritative textbook. The independently written `essentials.html` links to specific sections for further reading. When a textbook concept or heading changes, review the corresponding guide section and its links. Record the guide’s own version and the textbook version reviewed in the guide footer. The retired single-flow edition remains in Git history and its former URL redirects to the full textbook. See [`tools/README.md`](tools/README.md) for textbook maintenance and [`CHANGELOG.md`](CHANGELOG.md) for textbook revisions.
+
+The reading paths and navigation work with static HTML. For offline use, keep the seven linked pages, `collection.css` and the `images/` directory together. Open `search-textbook.html` to choose a path.
 
 ## Licence and reuse
 
@@ -26,4 +32,4 @@ Chapters and appendices are written to be assignable on their own, and each has 
 
 ## Generative AI use
 
-Generative AI assisted with research, drafting, revision, code and original explanatory illustrations. The author reviewed the outputs, checked cited claims against the linked sources and takes responsibility for the final content. Read the [full generative-AI use disclosure](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/search-textbook.html#generative-ai-use-disclosure).
+Generative AI assisted with research, drafting, revision, code and original explanatory illustrations. For the full textbook, the author reviewed the outputs, checked cited claims against the linked sources and takes responsibility for the final content. Read the [textbook’s generative AI use disclosure](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/search-textbook.html#generative-ai-use-disclosure). The guide has its own disclosure in the footer.

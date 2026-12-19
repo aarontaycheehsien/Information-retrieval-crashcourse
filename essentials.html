@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Search Decides What You See — The Essentials for Academic Librarians</title>
+  <meta name="description" content="A 25-minute introduction to information retrieval for academic librarians. Try a real title search, see how ranking works and diagnose a missing paper in an AI answer.">
+  <link rel="canonical" href="essentials.html">
+  <style>
+    :root {
+      --paper: #faf8f1;
+      --ink: #192925;
+      --muted: #51615c;
+      --teal: #185754;
+      --wash: #e4eeea;
+      --clay: #973e27;
+      --line: #cecfc4;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, system-ui, sans-serif;
+      --mono: ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper); overflow-wrap: anywhere;
+      font: 1.18rem/1.68 var(--serif);
+    }
+    a { color: var(--teal); text-underline-offset: .16em; text-decoration-thickness: 1px; }
+    a:hover, button:hover, summary:hover { color: var(--clay); }
+    :focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
+    [id] { scroll-margin-top: 1.5rem; }
+    .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .6rem; }
+    .skip:focus { top: .4rem; }
+    .wrap { width: min(66rem, 90%); margin-inline: auto; }
+    .mast, .actions, .brand, .actions > * {
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .mast {
+      justify-content: space-between; border-bottom: 1px solid var(--line);
+      padding-block: 1.05rem; font: 650 .9rem/1.4 var(--sans);
+    }
+    .brand { letter-spacing: -.02em; }
+    .brand svg { color: var(--clay); flex-shrink: 0; }
+    .actions { gap: 1.6rem; flex-shrink: 0; }
+    .actions button {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--muted);
+      cursor: pointer;
+    }
+    .actions button[hidden] { display: none; }
+    .actions button:hover { color: var(--clay); }
+    .cover {
+      display: grid; grid-template-columns: 1fr 32%; gap: 3%; align-items: center;
+      padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--ink);
+    }
+    .cover svg { width: 100%; height: auto; }
+    .label {
+      margin: 0; font: 750 .74rem/1.5 var(--sans); letter-spacing: .14em;
+      text-transform: uppercase; color: var(--clay);
+    }
+    .label span { letter-spacing: .02em; text-transform: none; color: var(--muted); }
+    .label span::before { content: " · "; margin-inline: .5rem; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    h1 {
+      font-size: clamp(2.5rem, 5.55vw, 4.15rem); line-height: 1.01;
+      font-weight: 600; letter-spacing: -.043em; margin: 1.05rem 0;
+    }
+    h1 em { display: block; color: var(--teal); font-weight: 500; }
+    .intro { max-width: 32em; font-size: 1.24rem; line-height: 1.48; margin: 0; }
+    .reading {
+      display: grid; grid-template-columns: 14rem minmax(0, 42rem);
+      gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: 3rem;
+    }
+    nav { position: sticky; top: 2rem; font: 550 .9rem/1.45 var(--sans); }
+    nav ol { padding: 0; margin: 1rem 0; list-style: none; }
+    nav li { border-top: 1px solid var(--line); }
+    nav li:last-child { border-bottom: 1px solid var(--line); }
+    nav a {
+      display: flex; gap: .7rem; align-items: baseline; padding: .8rem .2rem;
+      color: var(--muted); text-decoration: none;
+    }
+    nav a span { flex: none; font: .78rem/1.4 var(--mono); color: var(--clay); }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    nav a[aria-current] { font-weight: 750; color: var(--teal); box-shadow: inset 0 -2px var(--teal); }
+    h2 { margin: .55rem 0 1.4rem; font-size: clamp(2rem, 4vw, 2.65rem); line-height: 1.1; letter-spacing: -.035em; }
+    h3 { font-size: 1.46rem; letter-spacing: -.02em; line-height: 1.25; margin-top: 1.9rem; }
+    p, ul, ol { margin: 1em 0; }
+    ul, ol { padding-left: 1.25em; }
+    li + li { margin-top: .45em; }
+    nav li + li { margin: 0; }
+    main > section + section { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+    .question { color: var(--teal); font-size: 1.55rem; font-style: italic; line-height: 1.35; }
+    code { font: .86em/1.55 var(--mono); }
+    .query { display: block; margin: .85rem 0; padding: .65rem 1rem; background: #eeeae0; color: var(--ink); }
+    .query b, .records b { color: var(--clay); }
+    .records { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+    .records li { padding: .85rem 0; margin: 0; border-bottom: 1px solid var(--line); }
+    .records small { display: block; font: 600 .83rem/1.5 var(--sans); color: var(--muted); }
+    .records a { font-style: italic; }
+    .deeper, .source, figcaption, footer { font: .88rem/1.6 var(--sans); color: var(--muted); }
+    .deeper { margin: 2rem 0 0; border-left: 3px solid var(--teal); padding-left: .8rem; }
+    .deeper strong { color: var(--ink); margin-right: .5rem; }
+    .exercise, figure { margin: 1.8rem 0; padding: clamp(1rem, 3vw, 1.5rem); }
+    .exercise { background: var(--wash); border-top: 2px solid var(--teal); }
+    .exercise .label, .exercise summary { color: var(--teal); }
+    .exercise p:last-child { margin-bottom: 0; }
+    details { border-top: 1px solid #afc5bc; }
+    summary { cursor: pointer; padding: 1rem 0 .1rem; font: 700 .96rem/1.4 var(--sans); }
+    .exercise summary:hover { color: var(--clay); }
+    .exercise .query { background: var(--paper); }
+    /* Keep the worked examples legible online, in print and without scripts. */
+    figure {
+      border: 1px solid var(--line); border-top: 2px solid var(--clay);
+      background: #fffef9; font: .94rem/1.45 var(--sans);
+    }
+    figcaption {
+      color: var(--ink); font: 700 1.28rem/1.2 var(--serif);
+      margin-bottom: 1.15rem; text-wrap: balance;
+    }
+    figcaption span, .mini {
+      display: block; font: 750 .72rem/1.4 var(--sans); text-transform: uppercase;
+      letter-spacing: .11em; color: var(--clay); margin: 0 0 .35rem;
+    }
+    .mini { color: var(--muted); }
+    .key, .metric small, .evidence p { font-size: .88rem; line-height: 1.48; color: var(--muted); }
+    .key:last-child { border-top: 1px solid var(--line); padding-top: .8rem; margin: 1rem 0 0; }
+    .paper {
+      display: inline-grid; place-items: center; width: 1.9em; height: 2.25em;
+      font: 700 .9rem/1 var(--sans); color: var(--teal); background: #e0f0ea;
+      border: 1.5px solid currentColor; border-radius: 2px 7px 2px 2px;
+    }
+    .paper.common { color: #80341d; background: #f9dfb1; }
+    .ink { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .journey { display: flex; gap: 2em; text-align: center; }
+    .journey div { flex: 1; position: relative; }
+    .journey .ink { width: 4.5rem; display: block; margin: auto auto .55em; }
+    .journey strong, .routes strong { display: block; margin-bottom: .35em; }
+    .journey div + div::before {
+      content: "→"; position: absolute; right: 100%; width: 2rem; top: 1rem;
+      font: 1.45rem/1 var(--sans); color: var(--clay);
+    }
+
+    .phrases { list-style: none; padding: 0; margin: .6rem 0 0; font: 1.01rem/1.45 var(--serif); }
+    .phrases li { display: flex; align-items: center; gap: .8rem; margin: .5rem 0; }
+    .phrases b { flex-shrink: 0; }
+    .phrases small { color: var(--muted); }
+    mark { padding: .08em; background: #f6dfac; color: var(--ink); }
+    mark.second { background: #cde5df; }
+    .inversion { text-align: center; margin: .2rem 0; font-size: 1.5rem; color: var(--clay); }
+    .postings { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .postings div {
+      display: flex; align-items: center; gap: .4rem; flex: 1;
+      border: 1px solid var(--line); padding: .6rem;
+    }
+    .postings span { margin-inline: auto; color: var(--clay); }
+    .postings mark { font: .92rem/1.4 var(--mono); padding-inline: .2rem; }
+
+    fieldset { min-width: 0; padding: 0; border: none; margin: 0; }
+    legend { padding: 0; }
+    figure label {
+      display: flex; align-items: center; cursor: pointer; gap: .5em; padding: .65em;
+      border: 1px solid var(--line); font-size: .87rem;
+    }
+    figure input { margin: 0; width: 1.1em; height: 1.1em; accent-color: var(--teal); flex: none; }
+    figure label:hover, figure label:has(:checked) { background: var(--wash); border-color: var(--teal); }
+    figure label:focus-within { outline: 2px solid var(--clay); outline-offset: 1px; }
+    .logic { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem; align-items: center; }
+    .logic svg { width: 100%; max-width: 20rem; margin: auto; }
+    .logic .region { fill: #edf0e9; }
+    .logic label { margin-top: .25rem; }
+    .logic label strong { color: var(--teal); margin-left: auto; white-space: nowrap; }
+    .logic .mini { margin: 0; }
+    @media screen {
+      .logic:has([value="both"]:checked) path.b,
+      .logic:has([value="either"]:checked) .region,
+      .logic:has([value="only"]:checked) path.a { fill: var(--teal); }
+      .logic:has([value="both"]:checked) text.b,
+      .logic:has([value="either"]:checked) text:is(.a,.b,.c),
+      .logic:has([value="only"]:checked) text.a { fill: white; }
+    }
+    .figure-link { margin-top: .65rem; font-size: .88rem; font-weight: 600; }
+    .companion { font: 600 .9rem/1.5 var(--sans); color: var(--muted); margin-bottom: 0; }
+    .branches { display: grid; grid-template-columns: repeat(3,1fr); gap: .65em; }
+    .branches div { background: var(--wash); padding: .75em; }
+    .branches strong, .extract strong { display: block; color: var(--teal); }
+    .branches strong::before { content: "↓ "; color: var(--clay); }
+    .added { text-align: center; font: 1em/1.6 var(--mono); }
+    .added mark { background: #f9e1ab; padding: .12em .25em; }
+    .extract { display: grid; grid-template-columns: 3fr 2fr; gap: .3em 1em; align-items: center; }
+    .extract > div { padding: .55em .8em; border: 1px solid var(--line); }
+    .extract .sent { background: var(--wash); border-color: var(--teal); }
+    .extract .omitted { border-style: dashed; border-color: var(--clay); }
+    .extract .omitted strong { color: var(--clay); }
+    @media screen and (max-width: 690px) {
+      .branches, .extract { grid-template-columns: 1fr; }
+      .extract > span { padding: .2em .6em .6em; }
+    }
+    .print { display: none; }
+
+    .evidence > div + div { margin-top: 1em; }
+    .evidence div div {
+      display: grid; grid-template-columns: 8em 1fr; align-items: center; gap: .5rem;
+      font-size: .88rem; margin-top: .35em;
+    }
+    .evidence span { background: #e8ede7; height: .8em; }
+    .evidence span::before { content: ""; display: block; height: 100%; width: var(--bar); background: var(--teal); }
+    .evidence p { margin: .4em 0 0; }
+    .map { display: block; width: 100%; max-width: 29rem; margin-inline: auto; }
+    .routes { display: grid; grid-template-columns: 1fr 1fr; column-gap: .75rem; text-align: center; }
+    .routes div { background: var(--wash); padding: .75em; }
+    .routes strong { margin-bottom: .6rem; }
+    .routes svg { grid-column: 1/-1; width: 100%; height: 2.75rem; color: var(--teal); }
+    .routes .pool { grid-column: 1/-1; border: 1px solid var(--teal); background: none; }
+    .routes .paper + .paper { margin-left: .25em; }
+
+    .pipeline, .diagnosis { list-style: none; padding: 0; margin: 0; }
+    .pipeline li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; position: relative; }
+    .pipeline li + li { margin-top: 1.4rem; }
+    .pipeline li + li::before { content: "↓"; position: absolute; bottom: 100%; left: 0; width: 3rem; color: var(--clay); text-align: center; }
+    .pipeline strong { display: block; color: var(--teal); }
+    .pipeline li:last-child strong { color: var(--clay); }
+    .pipeline svg { width: 100%; align-self: center; }
+
+    .depth { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .rank-head, .slope ol li { display: flex; justify-content: space-between; align-items: center; }
+    .ranks { margin: 1rem auto; max-width: 29rem; }
+    .rank-head { margin-bottom: .3rem; }
+    .slope { position: relative; display: grid; grid-template-columns: 3.8rem 1fr 3.8rem; gap: .2rem; }
+    .slope ol { list-style: none; padding: 0; margin: 0; }
+    .slope ol li { height: 3rem; margin: 0; color: var(--muted); font-weight: 700; }
+    .slope ol:last-child li { flex-direction: row-reverse; }
+    .slope svg { height: 9rem; width: 100%; }
+    .slope::after { content: ""; position: absolute; top: 6rem; left: 0; right: 0; border-top: 2px dashed var(--clay); }
+    .outcome { background: var(--wash); color: var(--teal); padding: .8em; font-weight: 600; }
+    .outcome :is(.one,.all) { display: none; }
+    @media screen {
+      #fig-9:has([value="one"]:checked) .slope::after { top: 3rem; }
+      #fig-9:has([value="all"]:checked) .slope::after,
+      #fig-9:has(:is([value="all"],[value="one"]):checked) .two { display: none; }
+      #fig-9:has([value="one"]:checked) .one,
+      #fig-9:has([value="all"]:checked) .all { display: inline; }
+    }
+
+    .metric { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .35rem; }
+    .metric + .metric { margin-top: 1.35rem; }
+    .metric strong { font: bold 1.2rem var(--serif); }
+    .metric span { color: var(--teal); font-weight: 750; }
+    .metric p, .metric small, .papers { grid-column: 1/-1; margin: 0; }
+    .papers { display: grid; grid-template-columns: repeat(10,1fr); gap: 1.2%; margin: .25em 0; max-width: 28rem; }
+    .papers i {
+      aspect-ratio: .78; border-radius: 2px 8px 2px 2px; font: 700 1.1rem/1 var(--sans);
+      color: white; background: var(--teal); display: grid; place-items: center;
+    }
+    .papers i::before { content: "✓"; }
+    .papers .other { color: #535d57; background: #e1e4dd; }
+    .papers .other::before { content: "×"; }
+    .papers .missed { border: 2px dashed var(--clay); background: transparent; }
+    .papers .missed::before { content: none; }
+    .diagnosis li { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 1rem; }
+    .diagnosis li + li { margin-top: 1.45rem; }
+    .diagnosis strong { position: relative; background: var(--wash); color: var(--teal); padding: .6em; }
+    .diagnosis li + li strong::before {
+      content: "↓"; position: absolute; bottom: 100%; left: 1rem; color: var(--clay); line-height: 1.4rem;
+    }
+    .diagnosis span { font-size: .9rem; }
+    .trace { display: flex; align-items: center; justify-content: space-between; gap: .55rem; font: .9rem/1.55 var(--sans); }
+    .trace div { flex: 1; }
+    .trace strong { display: block; }
+    .trace strong { color: var(--teal); font-size: 1.25rem; }
+    .trace span { color: var(--clay); }
+    footer { border-top: 1px solid var(--ink); margin-top: 4rem; padding: 1rem 0 2rem; }
+    footer p { max-width: 50rem; }
+    @media screen and (max-width: 860px), screen and (max-height: 480px) {
+      .reading { display: block; max-width: 42rem; margin-top: 1.5rem; }
+      nav { position: static; margin-bottom: 2rem; }
+      nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin: .5rem 0; }
+      nav li:last-child { border-bottom: 0; }
+      nav a { gap: .4em; padding: .6em 0; }
+      nav a[aria-current] { box-shadow: none; }
+    }
+    @media screen and (max-width: 690px) {
+      body { font-size: 1.1rem; }
+      .mast { font-size: .8rem; }
+      .brand { max-width: 11rem; line-height: 1.25; }
+      .actions button, .cover svg { display: none; }
+      .cover { display: block; padding-block: 1.65rem; }
+      h1 { font-size: clamp(2.05rem, 9.8vw, 3.55rem); }
+      .intro { font-size: 1.08rem; }
+      .question { font-size: 1.32rem; }
+      nav a { font-size: .82rem; }
+      figcaption { font-size: 1.15rem; }
+      .journey { display: block; text-align: left; }
+      .journey div { padding-left: 4rem; min-height: 2.7rem; }
+      .journey div + div { margin-top: 1.5rem; }
+      .journey div + div::before { content: "↓"; top: -1.45rem; left: .5rem; font-size: 1rem; }
+      .journey .ink { width: 3rem; position: absolute; left: 0; }
+      .journey strong { margin: 0; }
+      .logic { grid-template-columns: 1fr; }
+      .routes { column-gap: .45rem; }
+      .postings { display: grid; }
+      .depth label { flex: 1; font-size: .78rem; gap: .3em; padding-inline: .3em; }
+      .metric span, .rank-head { font-size: .84rem; }
+      .papers i { font-size: .9rem; border-top-right-radius: 5px; }
+      .pipeline li { grid-template-columns: 2.3rem 1fr; gap: .7rem; }
+      .pipeline li + li::before { width: 2.3rem; }
+      .diagnosis li { display: block; }
+      .diagnosis strong { display: block; margin-bottom: .4rem; }
+      .diagnosis li + li { margin-top: 1.7rem; }
+      .routes div { font-size: .85rem; padding: .7em .25em; }
+      .trace { flex-direction: column; align-items: start; gap: .25rem; }
+      .trace span { transform: rotate(90deg); }
+    }
+    @media print {
+      @page {
+        margin: 16mm;
+        @bottom-left { content: 'How Search Decides What You See   /   The Essentials'; font: 8pt sans-serif; color: #51615c; }
+        @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt sans-serif; color: #51615c; }
+      }
+      body { color: black; background: white; font-size: 11pt; line-height: 1.4; }
+      .wrap { width: 100%; }
+      .mast, nav, .cover svg, .skip, footer p:first-child { display: none; }
+      .cover, .reading { display: block; margin: 0; max-width: none; }
+      .cover { padding: 0 0 1rem; margin-bottom: 1rem; }
+      h1 { font-size: 26pt; margin: .5rem 0; }
+      h1 em { display: inline; }
+      .intro, .question { font-size: 13pt; }
+      h2 { font-size: 20pt; margin-bottom: 1rem; }
+      h3 { font-size: 14pt; margin-top: 1rem; }
+      main > section + section { padding-top: 1.25rem; margin-top: 1.25rem; }
+      .deeper { font-size: 9pt; margin: 1rem 0; break-inside: avoid; }
+      .deeper, .source { break-before: avoid; }
+      .query { padding: .3em .65em; margin: .5rem 0; }
+      p, ul, ol { margin: .75em 0; orphans: 3; widows: 3; }
+      h2, h3, .label, .query { break-after: avoid; }
+      figure, .exercise, .records, .trace, footer, li, .question, .recap { break-inside: avoid; }
+      figure, .exercise { padding: 10pt; margin: 12pt 0; border: 1px solid; }
+      .exercise, figure { print-color-adjust: exact; }
+      .screen, .logic input { display: none; }
+      .print { display: inline; }
+      figure { font-size: 10pt; }
+      figcaption { font-size: 13pt; margin-bottom: .6rem; }
+      .logic label { background: none !important; border-color: var(--line) !important; }
+      .key, .metric small, .evidence p { font-size: 9pt; }
+      .map { max-width: 24rem; }
+      .map text { stroke: none; }
+      .key:last-child { margin-top: .6rem; padding-top: .55rem; }
+      .diagnosis li + li, .pipeline li + li { margin-top: 1.2rem; }
+      .ranks { margin-top: .5rem; }
+      summary { list-style: none; }
+      details::details-content { content-visibility: visible; }
+      footer { margin-top: 1rem; padding: .5em 0 0; font-size: 9pt; }
+    }
+  </style>
+<link rel="stylesheet" href="collection.css">
+</head>
+<body id="top">
+  <a class="skip" href="#question">Skip to the guide</a>
+<div class="collection-nav" role="navigation" aria-label="Book and resources">
+  <a href="essentials.html" aria-current="page">Essentials</a>
+  <a href="search-textbook.html">Full textbook</a>
+  <a href="bm25-evidence-lab.html">BM25 lab</a>
+  <a href="vector-similarity-lab.html">Vector lab</a>
+  <a href="search-terms.html">Quick reference</a>
+  <a href="teaching-notes.html">Teaching</a>
+  <a href="teaching-workshop-handout.html">Handout</a>
+</div>
+  <header class="wrap">
+    <div class="mast">
+      <div class="brand">
+        <svg width="29" height="26" viewBox="0 0 29 26" fill="currentColor" aria-hidden="true">
+          <path d="M1 3Q7 2 13.5 6V24Q7 20 1 21ZM28 3Q22 2 15.5 6V24Q22 20 28 21Z"/>
+        </svg>
+        Information Retrieval Crash Course
+      </div>
+      <div class="actions">
+        <button type="button" id="print" hidden>
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 6V1h10v5M4 13H1V6h16v7h-3M4 10h10v7H4z"/>
+          </svg>
+          Print guide
+        </button>
+        <a href="search-textbook.html">Full textbook <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="cover">
+      <div>
+        <p class="label">The essentials <span>25 min read</span></p>
+        <h1>How Search Decides <em>What You See</em></h1>
+        <p class="intro">An introduction to information retrieval for academic librarians. Follow one question from the library search box to the papers an AI assistant cites.</p>
+        <p class="companion"><a href="search-terms.html">Search terms at a glance</a> · One-page reference</p>
+      </div>
+      <svg viewBox="0 0 342 260" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0V5" stroke="#225952" stroke-width="1.5"/>
+          </pattern>
+          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.05" fill="#aa5837"/>
+          </pattern>
+        </defs>
+        <circle cx="177" cy="129" r="124" fill="#e4ede6"/>
+        <path d="M23 129H1m11-11v22M292 55h30m-15-15v30" stroke="#ae5435" stroke-width="2"/>
+        <circle cx="87" cy="201" r="50" fill="url(#dots)"/>
+        <g stroke="#193d37" stroke-width="2.2" stroke-linejoin="round">
+          <g transform="rotate(-14 144 112)">
+            <rect x="36" y="38" width="212" height="142" rx="6" fill="#226963"/>
+            <path d="M51 51h66" stroke="#fff9e9" stroke-width="4"/>
+          </g>
+          <g transform="rotate(-4 154 118)">
+            <rect x="46" y="48" width="213" height="146" rx="5" fill="#e1a06c"/>
+            <rect x="47" y="49" width="211" height="144" fill="url(#hatch)" stroke="none"/>
+          </g>
+          <g transform="rotate(6 158 138)">
+            <rect x="54" y="67" width="220" height="143" rx="5" fill="#fffdf6"/>
+            <path d="M55 101h218M80 68v141" stroke="#c57553" stroke-width="1.5"/>
+            <path d="M93 86h88" stroke-width="6"/>
+            <path d="M94 119h65m-65 17h52m-52 17h45m-45 17h73" stroke-width="3.2"/>
+            <circle cx="164" cy="196" r="5" fill="#e4ede6"/>
+          </g>
+          <g transform="rotate(-40 225 141)">
+            <rect x="218" y="190" width="14" height="27" fill="#f4e6c4"/>
+            <rect x="213" y="208" width="24" height="68" rx="9" fill="#b95232"/>
+            <path d="M214 220h22m-22 5h22"/>
+          </g>
+          <circle cx="225" cy="141" r="61" fill="#21605a"/>
+          <circle cx="225" cy="141" r="51" fill="#fff9e8"/>
+          <path d="M187 130h71v21h-71z" fill="#f3cd79" stroke="none"/>
+          <path d="M196 140h53" stroke-width="6.5"/>
+          <path d="M200 119h42m-42 43h49" stroke-width="4"/>
+          <path d="M190 113q11-15 31-17" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="wrap reading">
+    <nav aria-label="Guide contents">
+      <p class="label">In this guide</p>
+      <ol>
+        <li><a href="#question"><span>01</span> The search question</a></li>
+        <li><a href="#matching"><span>02</span> Matching words</a></li>
+        <li><a href="#ranking"><span>03</span> Ranking results</a></li>
+        <li><a href="#meaning"><span>04</span> Matching meaning</a></li>
+        <li><a href="#ai-search"><span>05</span> AI and its sources</a></li>
+        <li><a href="#evaluation"><span>06</span> Checking a search</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="question" aria-labelledby="question-title">
+        <p class="label">01 / The search question</p>
+        <h2 id="question-title">What happens when you search?</h2>
+        <p class="question">“Do open access articles receive more citations?”</p>
+        <p>Imagine a student brings this question to the reference desk. They’ve asked an AI search assistant and received a tidy answer with five references. Their supervisor recommended a paper that the assistant left out. You type the title into the library’s ordinary search box and find it straight away.</p>
+        <p>“So why didn’t it find that paper the first time?”</p>
+        <p>Keep that puzzle in mind. You can work through it here without opening a database. By the end you’ll have a short explanation to give the student and a way to decide what to try next.</p>
+
+        <h3>Start with what would help the student</h3>
+        <p><strong>Information retrieval</strong> is the work of finding material in a collection that might help someone with a particular need. Even the first part of this conversation matters. Ask the student what they want to do with the answer.</p>
+        <p>For this question, an article counts as <strong>open access</strong> if a version is freely available to read online. A <strong>citation</strong> is a reference to the article in another work. The student wants to know whether freely available articles tend to be cited more often. Researchers call that possible difference an <em>open access citation advantage</em>.</p>
+        <p>The purpose behind a search is the <strong>information need</strong>. The words someone types are their <strong>query</strong>. Look at what gets left out when the student turns their need into four words.</p>
+        <!-- Adapted from textbook Figure 1.4. -->
+        <figure id="fig-1">
+          <figcaption><span>Figure 1</span>From a question to a choice</figcaption>
+          <div class="journey">
+            <div>
+              <svg class="ink" aria-hidden="true" viewBox="0 0 80 64">
+                <path fill="#f7dfab" d="M8 6h53a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H34L18 55V42H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z"/>
+                <path d="M29 19c0-11 17-11 17-1 0 7-9 5-9 12m0 4v1" stroke-width="3.5"/>
+              </svg>
+              <strong>Student’s need</strong>“I need a study that counted citations.”
+            </div>
+            <div>
+              <svg class="ink" aria-hidden="true" viewBox="0 0 80 64">
+                <rect x="2" y="12" width="76" height="32" rx="5" fill="#fff"/>
+                <path d="M11 23h22m-22 8h29"/>
+                <circle cx="54" cy="30" r="14" fill="#cfebe3"/>
+                <path stroke-width="5" d="m64 41 11 12"/>
+              </svg>
+              <strong>Query</strong>open access citation advantage
+            </div>
+            <div>
+              <svg class="ink" aria-hidden="true" viewBox="0 0 80 64">
+                <path fill="#fff" d="M5 5h34v44H5z"/>
+                <path d="M13 14h17m-17 7h17m-17 7h10"/>
+                <path fill="#cee6de" d="M32 15h35v43H32z"/>
+                <path d="M40 24h19m-19 8h19m-19 8h10"/>
+                <circle cx="64" cy="47" r="13" fill="#185754"/>
+                <path d="m58 47 4 4 8-9" stroke="white" stroke-width="3"/>
+              </svg>
+              <strong>Two results</strong>A bibliography and a study with data
+            </div>
+          </div>
+          <p class="key">The query leaves out “counted”. Ask the student which kind of evidence would help.</p>
+        </figure>
+
+        <h3>What can the system see?</h3>
+        <p>An academic database is a searchable collection of <strong>records</strong>. Think of a record as a catalogue entry for an item. It has named parts called <strong>fields</strong>, such as title, authors, publication year, subject headings and sometimes an abstract, a short summary of the work.</p>
+        <p>Here are two real records from the <a href="search-textbook.html#fig-1-1">textbook’s opening search</a>. Both appeared among the sources on that screen. We’ll use them to try some searches of our own.</p>
+        <ul class="records">
+          <li><small><b>A</b> · A. Ben Wagner, 2010</small>
+            <a href="https://doi.org/10.29173/istl2512">Open Access Citation Advantage: An Annotated Bibliography</a>
+          </li>
+          <li><small><b>B</b> · Michael Norris, Charles Oppenheim and Fytton Rowland, 2008</small>
+            <a href="https://doi.org/10.1002/asi.20898">The citation advantage of open-access articles</a>
+          </li>
+        </ul>
+        <p>A, a bibliography, is a good place to start a reading list. B compares citation counts across four disciplines. For the student who needs an original study, try B first. This is a <strong>relevance</strong> judgement. It depends on what the person needs the paper for.</p>
+        <p>Now imagine the student wants evidence about sociology. The word <em>sociology</em> appears in the abstract of B. You won’t find it in the title. A search limited to titles can miss a paper whose abstract answers your question.</p>
+        <p>It also matters which journals and years the database covers, and whether it searches abstracts or the full text. The library may offer a link to a complete article while the database searches only its descriptive fields. A database can also find a record when the library has no subscription to the article.</p>
+        <p>So before changing the wording, check where the search is looking. A quick question for the student is “Which search box did you use, and what was selected beside it?”</p>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#what-does-relevant-actually-mean">What relevance means</a> · <a href="search-textbook.html#one-document-one-chunk-and-one-vector-are-not-the-same-thing">Which parts of a paper are searchable?</a></p>
+      </section>
+
+      <section id="matching" aria-labelledby="matching-title">
+        <p class="label">02 / Matching words</p>
+        <h2 id="matching-title">How does a paper get into your results?</h2>
+        <p>Think of the index at the back of a book. A word points you to pages. In a database, a word can point you to records. This arrangement is called an <strong>inverted index</strong>. Watch how the direction of the lookup changes as you move down the figure.</p>
+        <!-- Adapted from textbook Figure 2.3. -->
+        <figure id="fig-2">
+          <figcaption><span>Figure 2</span>Three titles become a searchable index</figcaption>
+          <p class="mini">Start with each title</p>
+          <ol class="phrases">
+            <li><b class="paper">A</b><span>Open <mark>Access</mark> Citation Advantage: An Annotated Bibliography</span></li>
+            <li><b class="paper">B</b><span>The citation advantage of open-<mark>access</mark> <mark class="second">articles</mark></span></li>
+            <li><b class="paper">C</b><span>Citation impact of freely available <mark class="second">articles</mark> <small>(invented example)</small></span></li>
+          </ol>
+          <div class="inversion" aria-hidden="true">↓</div>
+          <p class="mini">Look up a word to find its records</p>
+          <div class="postings">
+            <div><mark>access</mark><span aria-hidden="true">→</span><b class="paper">A</b> <b class="paper">B</b></div>
+            <div><mark class="second">articles</mark><span aria-hidden="true">→</span><b class="paper">B</b> <b class="paper">C</b></div>
+          </div>
+          <p class="key">Only two words are shown. B appears on both lists because its title contains both words.</p>
+        </figure>
+        <p>For these examples we ignore capitalisation, count a hyphen as a space and treat quotation marks as a request for adjacent words in the given order. An index can store word positions to check that order. Check the rules in your own database, especially for punctuation and phrases.</p>
+        <p>Try <code>"open access citation advantage"</code>. A contains the whole phrase. In B, the two halves appear in reverse order with <em>of</em> between them. The long phrase misses the very study our student wants.</p>
+        <p>We can keep each pair of words together while letting the two pairs appear anywhere in the title. The operator <code>AND</code> requires both conditions to hold in the same record.</p>
+        <div class="exercise">
+          <p class="label">Try it · 1 of 3</p>
+          <p>Which of the two published titles, A and B, would each search find? Try deciding before you open the answer.</p>
+          <code class="query">"open access" <b>AND</b> "citation advantage"</code>
+          <code class="query">"open access" <b>AND</b> "citation advantage" <b>AND</b> sociology</code>
+          <details>
+            <summary>Check the two searches</summary>
+            <p>The first finds both A and B. Each contains both phrases, and either phrase can come first. The second finds neither. Neither title contains <em>sociology</em>. Searching titles and abstracts together would let B satisfy the third condition too.</p>
+          </details>
+        </div>
+
+        <h3>Build a search one concept at a time</h3>
+        <p>For <code>AND</code>, the database can take the records that appear on both lists in Figure 2. For <code>OR</code>, it can take the records on either list, including those on both. <code>NOT</code> excludes matches. Combining conditions this way is called <strong>Boolean searching</strong>.</p>
+        <!-- Adapted from textbook Figure 4.1. -->
+        <figure id="fig-3">
+          <figcaption><span>Figure 3</span>Same titles, different rules</figcaption>
+          <div class="logic">
+            <svg viewBox="0 0 280 169" role="img" aria-label="A contains access alone, B contains access and articles, C contains articles alone.">
+              <g font-size="14" font-weight="650" text-anchor="middle" fill="currentColor">
+                <text x="83" y="16">access</text><text x="197" y="16">articles</text>
+              </g>
+              <path class="region a" d="M140 48.58A68 68 0 1 0 140 139.42A68 68 0 0 1 140 48.58Z"/>
+              <path class="region b" d="M140 48.58A68 68 0 0 1 140 139.42A68 68 0 0 1 140 48.58Z"/>
+              <path class="region c" d="M140 48.58A68 68 0 1 1 140 139.42A68 68 0 0 0 140 48.58Z"/>
+              <g fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="89.4" cy="94" r="68"/><circle cx="190.6" cy="94" r="68"/>
+              </g>
+              <g text-anchor="middle" font-size="19" font-weight="700">
+                <text class="a" x="75" y="101">A</text><text class="b" x="140" y="101">B</text><text class="c" x="205" y="101">C</text>
+              </g>
+            </svg>
+            <fieldset>
+              <legend class="mini"><span class="screen">Choose a search</span><span class="print">Search results</span></legend>
+              <label><input type="radio" name="logic" value="both" checked><span>access <b>AND</b> articles</span><strong>B</strong></label>
+              <label><input type="radio" name="logic" value="either"><span>access <b>OR</b> articles</span><strong>A, B, C</strong></label>
+              <label><input type="radio" name="logic" value="only"><span>access <b>NOT</b> articles</span><strong>A</strong></label>
+            </fieldset>
+          </div>
+          <p class="key">Excluding <em>articles</em> costs us B. Before you exclude a word, ask whether a useful paper might contain it.</p>
+        </figure>
+        <p>What if an author uses “citation benefit” where you expected “citation advantage”? This is <strong>vocabulary mismatch</strong>. Put alternatives inside parentheses and connect them with <code>OR</code>.</p>
+        <code class="query">"open access" <b>AND</b> ("citation advantage" <b>OR</b> "citation benefit")</code>
+        <p>Read the parentheses as one group. Every matching record still needs the open access phrase. Within the group, either phrase will do. C still misses out because it uses different wording for both concepts.</p>
+        <p>A system might reduce <em>citation</em> and <em>citations</em> to a common form. If the search processes your query in a compatible way, the spelling on screen can differ slightly and still match.</p>
+        <p>A database may also assign a <strong>subject heading</strong>, a standard label for a topic, to records about the same concept. When you find a useful record, check its headings. Searching one of those headings can bring in papers whose authors used other words. Recently added records may still be waiting for headings, so try a keyword search too.</p>
+
+        <h3>Check what the search actually ran</h3>
+        <p>Some search boxes <strong>rewrite</strong> your question. They might add related terms, turn a year into a date limit or translate a sentence into Boolean conditions. Look for a search history, query translation or list of active filters. A <strong>filter</strong> restricts results by a property of the record, such as language or publication date. Check each one against the student’s request.</p>
+        <p>Here’s an easy mistake to catch. The student wants papers <em>about</em> open access. Selecting an “Open access” filter asks for papers that <em>are themselves</em> freely available under the database’s definition. An excellent study of open access might sit behind a paywall.</p>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#strict-boolean-search-words-as-admission-rules">Boolean conditions and indexes</a> · <a href="search-textbook.html#common-query-understanding-techniques">How systems change a query</a></p>
+      </section>
+
+      <section id="ranking" aria-labelledby="ranking-title">
+        <p class="label">03 / Ranking results</p>
+        <h2 id="ranking-title">Why does this paper come first?</h2>
+        <p>Take the first search from the exercise. A and B both qualify. Which comes first? You can’t tell from the Boolean conditions. We could sort the records by date and put Wagner’s 2010 bibliography first. We could sort by first author’s surname and put Norris first. The set would be identical.</p>
+        <p>When the student chooses “Relevance” or “Best match”, the system needs a way to estimate which records might be most useful. <strong>Ranking</strong> means putting records in order. One way to do it is to assign each record a score based on the evidence that it matches the query.</p>
+
+        <h3>Words can contribute different amounts</h3>
+        <p>Suppose the student wants to study articles that become freely available after a delay, known as an <em>embargo</em>. They try <code>article citation embargo</code>. Which word would help you pick out the right records in a collection about scholarly publishing?</p>
+        <p><strong>BM25</strong> is a common way of scoring word matches. Longer bars below mean a word adds more to the score. Compare the bars within each group. Each group changes one thing.</p>
+        <!-- Adapted from textbook Figure 3.1. BM25 with log(1 + (N - df + .5)/(df + .5)),
+             N = 10, k1 = 1.2, b = .75, mean length 200. Unless varied, df = 2,
+             frequency = 1 and length = 200. Widths are scores / 3, rounded to 1%. -->
+        <figure id="fig-4">
+          <figcaption><span>Figure 4</span>How much does a word add to the score?</figcaption>
+          <div class="evidence">
+            <div>
+              <strong>Rarity across ten records</strong>
+              <div>article · in 8<span style="--bar:9%"></span></div>
+              <div>embargo · in 2<span style="--bar:49%"></span></div>
+              <p>One mention of the rarer word carries more weight.</p>
+            </div>
+            <div>
+              <strong>Repetitions of “embargo” in one abstract</strong>
+              <div>1 mention<span style="--bar:49%"></span></div>
+              <div>2 mentions<span style="--bar:68%"></span></div>
+              <div>4 mentions<span style="--bar:84%"></span></div>
+              <div>8 mentions<span style="--bar:94%"></span></div>
+              <p>Each extra mention adds a little less.</p>
+            </div>
+            <div>
+              <strong>Abstract length with one mention of “embargo”</strong>
+              <div>100 words<span style="--bar:62%"></span></div>
+              <div>400 words<span style="--bar:35%"></span></div>
+              <p>The same match counts for more in a shorter abstract.</p>
+            </div>
+          </div>
+          <p class="key">Illustrative BM25 scores for a collection averaging 200 words per abstract. Other settings can change the size of these effects.</p>
+          <div class="figure-link"><a href="search-textbook.html#bm25-four-questions-title">Textbook figure 3.1</a> · <a href="bm25-evidence-lab.html">Try BM25</a></div>
+        </figure>
+        <p>A long abstract gives a word more opportunities to appear. BM25 adjusts for that. But a rare word can be incidental to the student’s question, and frequent mentions won’t tell you whether the study used an appropriate method.</p>
+        <p>A library system might also give extra weight to a match in the title, or consider publication date and other signals. The label on the sort menu alone tells us very little about the recipe. We’d need more information to calculate an order for our two real papers.</p>
+
+        <h3>Do all my words have to match?</h3>
+        <p>Search based on matches between processed words is called <strong>lexical search</strong>. A system might enforce all the conditions you specified, then score the qualifying records. Another might accept a match on any one of your terms and let the scores decide which records rise to the top. Both can use BM25.</p>
+        <p>That distinction helps when a student points to a result and says “But it left out one of my words.” The word may have been optional. It may have matched a subject heading hidden from the brief display. The system may even have changed the query. Start by opening the complete record and checking the search details.</p>
+
+        <h3>Getting in and getting seen</h3>
+        <p>Suppose three records make the shortlist for further consideration. Call them the <strong>candidates</strong>. The study the student needs is third. What happens if the tool shows just two?</p>
+        <p>On a results page with two items per page, the student can turn to page two. If an assistant passes only the first two records to its writer, the writer has no page two to consult. That point where a list stops is the <strong>cut-off</strong>.</p>
+        <p>Ask which kind of limit you’ve met. A display setting changes how much you see at once. A limit on what moves to the next step changes what that step can use. The remedy may be as simple as browsing further, or it may require a fresh search.</p>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#bm25-words-as-weighted-clues">How BM25 weighs words</a> · <a href="search-textbook.html#fig-4-1">Changing the rules on the same records</a></p>
+      </section>
+
+      <section id="meaning" aria-labelledby="meaning-title">
+        <p class="label">04 / Matching meaning</p>
+        <h2 id="meaning-title">Can a search find the idea in different words?</h2>
+        <p>Imagine the student has never heard the phrase <em>open access citation advantage</em>. They ask in their own words instead.</p>
+        <p class="question">“Do other researchers refer more often to papers they can read for free?”</p>
+        <p>You can hear the connection to the titles we’ve been using. A search confined to matching the words in those titles has very little to work with. Even a rule that treats <em>papers</em> and <em>paper</em> alike won’t connect <em>read for free</em> with <em>open access</em>.</p>
+
+        <h3>Two ways to bridge the gap</h3>
+        <p>You could translate the student’s language into the vocabulary of the field. Add <em>citations</em> as a way to express “other researchers refer to”, and <em>open access</em> for “read for free”. A search tool can do something similar by looking up related terms or rewriting the question. It can then run an ordinary word search.</p>
+        <p>Another approach is to learn which questions and texts tend to go together. Imagine training a computer model with examples of questions paired with passages that help answer them. Give it contrasting examples too, such as a passage about the cost of publishing when the question asks about the number of citations. The model can learn which differences have mattered in those examples.</p>
+        <p>A model can represent a piece of text as a list of numbers called an <strong>embedding</strong>. Imagine that the numbers give a position on a map. Put the student’s question on it, then the papers. Which papers are close to the question?</p>
+        <!-- A schematic of the vocabulary bridge in textbook Figure 7.5. -->
+        <figure id="fig-5">
+          <figcaption><span>Figure 5</span>Different wording, nearby papers</figcaption>
+          <svg class="map" viewBox="0 0 340 209" role="img" aria-label="The question about references to free papers is close to B on the citation advantage and C on the citation impact of freely available articles. A paper about publishing fees is farther away.">
+            <defs>
+              <pattern id="plot-grid" patternUnits="userSpaceOnUse" width="14" height="14">
+                <circle cx="7" cy="7" r=".9" fill="#b2c7bc"/>
+              </pattern>
+            </defs>
+            <rect width="340" height="209" fill="url(#plot-grid)"/>
+            <g fill="none" stroke="#67918a" stroke-dasharray="3 4">
+              <circle cx="98" cy="101" r="83" fill="#d6e9e2" fill-opacity=".5"/>
+              <circle cx="98" cy="101" r="45"/>
+            </g>
+            <g fill="none" stroke="#365954" stroke-width="1.5">
+              <path d="M127 69 154 42h14M54 71V31H33M98 101v34l-9 9H66M300 157l-16 20h-21"/>
+            </g>
+            <g stroke="white" stroke-width="2">
+              <path d="m98 90 11 11-11 11-11-11Z" fill="#a2462e"/>
+              <circle cx="54" cy="71" r="7" fill="#185754"/>
+              <circle cx="127" cy="69" r="7" fill="#185754"/>
+              <circle cx="300" cy="157" r="7" fill="#185754"/>
+            </g>
+            <g font-size="16" fill="#163c37" font-weight="650" stroke="#fbfaf5" stroke-width="3" paint-order="stroke">
+              <text x="12" y="21">B · Citation advantage</text>
+              <text x="174" y="47">C · Citation impact</text>
+              <text x="174" y="67">of free copies</text>
+              <text x="17" y="162" fill="#92391f">Student’s question</text>
+              <text x="195" y="197">Publishing fees</text>
+            </g>
+          </svg>
+          <p class="key">A sketch of one possible arrangement. The model could link “refer more often” with “citation advantage”. These distances are illustrative.</p>
+          <div class="figure-link"><a href="search-textbook.html#dense-vocabulary-bridging-title">Textbook figure 7.5</a> · <a href="vector-similarity-lab.html">Try vector similarity</a></div>
+        </figure>
+        <p>This kind of search is often called <strong>dense retrieval</strong>. Many numbers work together to represent a text. Individual positions in the list usually have no handy label like “contains sociology”. A search system compares the lists to find nearby texts, even when their wording differs.</p>
+        <p>The phrase <strong>semantic search</strong> describes the aim of matching by meaning. Both the vocabulary approach and the embedding approach can help. If a tool finds a paper that uses a synonym, that observation alone leaves both explanations open.</p>
+
+        <h3>When a close match misses the point</h3>
+        <p>Consider two possible research questions.</p>
+        <ul>
+          <li>Do open access articles receive more citations?</li>
+          <li>Are highly cited articles more likely to be made open access later?</li>
+        </ul>
+        <p>They share vocabulary and are closely related in meaning. The order of events matters enormously to the student. A model can put them close together and miss that difference. Look at when the authors measured access and when they counted citations before treating a paper as an answer.</p>
+        <h3>What should I type?</h3>
+        <p>Start with what you have. If the supervisor sends a DOI, a persistent identifier for a publication, try an identifier lookup first. For a topic search, look at what the search box accepts.</p>
+        <ul>
+          <li><strong>Advanced database search.</strong> Use the separate fields and operators the database supports. Put alternatives for open access in one group and alternatives for citation counts in another. Check that the two groups are joined by <code>AND</code>.</li>
+          <li><strong>A tool inviting a question.</strong> Try “Which studies compare citation counts for freely available and paywalled articles across disciplines?” The comparison and the scope give the tool more to work with than “Tell me about open access”. Check whether it kept both requirements.</li>
+        </ul>
+        <p>If you’re unsure how the box works, try a short keyword search and a question separately. Look for the same known study in both lists. This can tell you which wording helped on this occasion. A single comparison won’t identify the technology behind the search.</p>
+
+        <h3>What does hybrid search add?</h3>
+        <p>A system can run more than one kind of search. In one common form of <strong>hybrid search</strong>, a word search and an embedding search each supply a list. The system combines them, accounts for duplicates and decides how to order the results.</p>
+        <!-- Simplified from textbook Figure 10.1. -->
+        <figure id="fig-6">
+          <figcaption><span>Figure 6</span>Two routes to three papers</figcaption>
+          <div class="routes">
+            <div><strong>Word matches</strong><b class="paper">A</b> <b class="paper common">B</b></div>
+            <div><strong>Embedding matches</strong><b class="paper common">B</b> <b class="paper">C</b></div>
+            <svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M74 0v8q0 5 6 5h140q6 0 6-5V0M150 13v15m-6-6 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="pool"><strong>Distinct candidates</strong><b class="paper">A</b> <b class="paper common">B</b> <b class="paper">C</b></div>
+          </div>
+          <p class="key">B arrives twice and counts once. C gets a chance through the second search even though its title lacks “open access”. The final order is still undecided.</p>
+          <div class="figure-link"><a href="search-textbook.html#hybrid-pipeline-comparison-title">Textbook figure 10.1</a></div>
+        </figure>
+        <p>If a vendor describes a search as hybrid, ask when each method runs. Some systems choose a method for each query. Others combine results from both. That difference affects which papers can compete for a place on the first page.</p>
+        <h3>Would one more word help?</h3>
+        <p>The student wants evidence about sociology. Before adding that word, predict what will happen to the Norris study. Remember that <em>sociology</em> appears in its abstract and is missing from its title.</p>
+        <figure id="fig-7">
+          <figcaption><span>Figure 7</span>One extra word, three possible effects</figcaption>
+          <p class="added">open access citation advantage <mark>sociology</mark></p>
+          <div class="branches">
+            <div><strong>Require every word</strong>With AND in the title field, the study drops out. The new word is compulsory.</div>
+            <div><strong>Score word matches</strong>With optional terms in titles, a sociology paper can gain points and overtake the study.</div>
+            <div><strong>Match by meaning</strong>An embedding search may favour papers about sociology over studies spanning several fields.</div>
+          </div>
+          <p class="key">Try adding the word, then removing it. Did the study disappear, change position or stay put? Check the search settings before explaining why.</p>
+        </figure>
+        <p>If the word is essential, try searching titles and abstracts together. If it describes just one example of what the student wants, keep a broader search alongside the focused one.</p>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#what-dense-retrieval-gains-and-compresses">What embeddings preserve and lose</a> · <a href="search-textbook.html#hybrid-and-fusion">Combining searches</a></p>
+      </section>
+
+      <section id="ai-search" aria-labelledby="ai-title">
+        <p class="label">05 / AI and its sources</p>
+        <h2 id="ai-title">How does an AI assistant choose its sources?</h2>
+        <p>Return to the five references on the student’s screen. A useful first move is to ask two questions separately. How did the assistant gather evidence? How did it use that evidence to write the answer?</p>
+        <p>The first task is <strong>retrieval</strong>. The second is <strong>generation</strong>. A language model, a system trained to produce text, can help with either task. It might turn the question into search terms early on and write a summary at the end. Between those steps a familiar database search can do much of the work.</p>
+        <p>When a system supplies retrieved material to a model to help it write an answer, you may see this called <strong>retrieval-augmented generation</strong>, or RAG.</p>
+
+        <h3>A real example from a library search service</h3>
+        <p>Ex Libris documents how <strong>Primo Research Assistant</strong> handles a question. Follow the student’s question through the service and watch where the evidence for the answer is chosen.</p>
+        <!-- The stages in textbook Figure 9.7, updated to the documentation cited below. -->
+        <figure id="fig-8">
+          <figcaption><span>Figure 8</span>How a question becomes a cited overview</figcaption>
+          <ol class="pipeline">
+            <li>
+              <svg class="ink" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M4 5h39v28H22L10 43V33H4Z" fill="#f7dfab"/>
+                <path d="M12 14h19M12 21h24"/>
+              </svg>
+              <div><strong>Translate the question</strong>A language model turns the question into a Boolean query with variations joined by <code>OR</code>.</div>
+            </li>
+            <li>
+              <svg class="ink" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M5 12v24a18 7 0 0 0 36 0V12Z" fill="#d6e9e2"/>
+                <ellipse cx="23" cy="12" rx="18" ry="7" fill="#fff"/>
+                <path d="M5 23a18 7 0 0 0 36 0"/>
+              </svg>
+              <div><strong>Retrieve records</strong>Search the Central Discovery Index, a large shared index, plus eligible local records if enabled by the library.</div>
+            </li>
+            <li>
+              <svg class="ink" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M5 5h26v32H5Z" fill="#fff"/>
+                <path d="M13 12h25v31H13Z" fill="#d6e9e2"/>
+                <path d="M19 20h13m-13 6h9"/>
+                <circle cx="36" cy="35" r="10" fill="#185754"/>
+                <path d="m31 35 4 4 6-8" stroke="white"/>
+              </svg>
+              <div><strong>Choose the sources</strong>Evaluate the records again, rank them and select material for the overview.</div>
+            </li>
+            <li>
+              <svg class="ink" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M5 5h37v37H5Z" fill="#fff"/>
+                <path d="M11 13h23M11 20h15m-15 8h23m-23 7h9"/>
+                <path d="M32 17h5v5h-5Zm-6 15h5v5h-5Z" fill="#a2462e" stroke="none"/>
+              </svg>
+              <div><strong>Write and cite</strong>A language model uses descriptive information such as abstracts or summaries from selected records. The student receives an overview and sources.</div>
+            </li>
+          </ol>
+          <p class="key">A link to an article doesn’t establish that the model read its methods section. To check how the authors counted citations, open the paper.</p>
+          <div class="figure-link"><a href="search-textbook.html#primo-ra-pipeline-title">Textbook figure 9.7</a></div>
+        </figure>
+        <p class="source">Source · Ex Libris, <a href="https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_%28English%29/015_Getting_Started_with_Primo_Research_Assistant">Getting Started with Primo Research Assistant</a>, “How It Works”, checked 19 December 2026. The textbook records an earlier description from September 2026.</p>
+
+        <h3>Why rank the same records twice?</h3>
+        <p>You probably do something similar. You scan titles quickly, then read a few abstracts carefully. A search system can use a fast first pass to find candidates across a large collection. With a shorter list, it can spend more time comparing the question with each candidate and put them in a new order. This second ordering is called <strong>reranking</strong>.</p>
+        <p>Back to our three candidates. Suppose the student adds “I need a study that compares disciplines.” A reranker might recognise that B’s abstract names four subjects. Follow B across the diagram.</p>
+        <!-- Fixed candidate pool and cut-off, adapted from textbook Figure 14.1. -->
+        <figure id="fig-9">
+          <figcaption><span>Figure 9</span>The same papers in a new order</figcaption>
+          <fieldset class="depth screen">
+            <legend class="mini">How many papers reach the writer?</legend>
+            <label><input type="radio" name="depth" value="one">First only</label>
+            <label><input type="radio" name="depth" value="two" checked>First two</label>
+            <label><input type="radio" name="depth" value="all">All three</label>
+          </fieldset>
+          <div class="ranks">
+            <div class="rank-head"><strong>Before</strong><strong>After reranking</strong></div>
+            <div class="slope">
+              <ol aria-label="Before reranking">
+                <li>1 <b class="paper">A</b></li>
+                <li>2 <b class="paper">C</b></li>
+                <li>3 <b class="paper common">B</b></li>
+              </ol>
+              <svg viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 25 200 75M0 75 200 125" stroke="#56837f" stroke-width="2.5"/>
+                <path d="M0 125 200 25" stroke="#fffef9" stroke-width="10"/>
+                <path d="M0 125 200 25" stroke="#a2462e" stroke-width="4"/>
+              </svg>
+              <ol aria-label="After reranking">
+                <li>1 <b class="paper common">B</b></li>
+                <li>2 <b class="paper">A</b></li>
+                <li>3 <b class="paper">C</b></li>
+              </ol>
+            </div>
+          </div>
+          <div class="outcome" aria-live="polite">
+            <span class="one">With one place, B replaces A.</span>
+            <span class="two">With two places, B and A reach the writer. C falls below the cut-off.</span>
+            <span class="all">With three places, all three get through. Only their order changes.</span>
+          </div>
+          <p class="key">B moves from third to first. A dashed line marks the cut-off when only part of the list goes through. The ranks in this example are illustrative.</p>
+          <div class="figure-link"><a href="search-textbook.html#reranking-recall-worked-title">Textbook figure 14.1</a></div>
+        </figure>
+        <div class="exercise">
+          <p class="label">Try it · 2 of 3</p>
+          <p>Suppose the writer gets the first two papers after reranking. C is third. A fourth paper, D, never entered either list in Figure 6. Which of C and D could reach the writer through another round of reranking alone?</p>
+          <details>
+            <summary>Check what can change</summary>
+            <p>C could move into the first two. D would need a search that brings it into consideration. Try another formulation or follow a reference from a related paper. Asking the writer to revise its prose using the same two sources won’t give it D.</p>
+          </details>
+        </div>
+
+        <h3>How much of a paper reaches the writer?</h3>
+        <p>Some tools can search the full text of a paper. They may split it into shorter passages called <strong>chunks</strong> and index each separately. This can help a short paragraph about sociology stand out in a long study. It also means the writer might see that paragraph in isolation.</p>
+        <figure id="fig-10">
+          <figcaption><span>Figure 10</span>One paper, two passages, one sent to the writer</figcaption>
+          <div class="extract">
+            <div class="sent"><strong>Results</strong>Freely available articles received more citations on average.</div>
+            <span><strong>→ Sent</strong>The writer sees the difference in counts.</span>
+            <div class="omitted"><strong>Limitations</strong>Authors may have chosen to share their strongest papers.</div>
+            <span><strong>× Left out</strong>The writer misses a possible explanation.</span>
+          </div>
+          <p class="key">Illustrative passages from an invented study. The article can appear in the citations even when only one passage reached the writer.</p>
+          <div class="figure-link"><a href="search-textbook.html#rag-fusion-title">Textbook figure G.1</a></div>
+        </figure>
+        <p>When a student asks whether making a paper free <em>causes</em> more citations, open the paper together. Check how authors chose which papers to share and how the researchers accounted for that choice.</p>
+
+        <h3>What if the assistant keeps searching?</h3>
+        <p>Some assistants run several searches. An initial search might find a review that raises a problem. Authors may choose to share their most promising papers freely. That could help explain a citation difference. A useful next search could combine <em>open access</em> with <em>selection bias</em> to find studies that tackle this explanation.</p>
+        <p>When an assistant can decide what to do next as it examines results, you may hear this called <strong>agentic search</strong>. A fixed sequence of searches can also produce a long report. To understand either one, look for evidence of which searches ran, which sources they reached and where they stopped.</p>
+        <p>Each new search can bring in additional papers. It can also follow the same narrow trail as the first. If the early results all cover one discipline, ask the student which other disciplines they expected and try one independently.</p>
+
+        <h3>Check the answer in both directions</h3>
+        <p>Start with a claim and follow its citation back to the source. The Norris study reported an association and left the cause unresolved. If a summary says that making an article open access <em>caused</em> the extra citations, the paper doesn’t justify that step.</p>
+        <p>Then start with a study you expected to see and look for it in the answer’s sources. Even a faithful summary of five papers can leave out a sixth that changes the conclusion. That second check brings us back to the supervisor’s missing paper.</p>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#rerankers-compare-more-carefully-after-retrieval">Why systems rerank</a> · <a href="search-textbook.html#agentic-search">Who chooses the next search?</a></p>
+      </section>
+
+      <section id="evaluation" aria-labelledby="evaluation-title">
+        <p class="label">06 / Checking a search</p>
+        <h2 id="evaluation-title">How do I know whether a search worked?</h2>
+        <p>Ask the student how many papers they plan to read and what it would cost them to miss one. For tomorrow’s seminar, three useful studies on the first page might be enough. For a systematic review that aims to account for all eligible studies, missing a group of papers could change the findings.</p>
+
+        <h3>What does the next paper add?</h3>
+        <p>Suppose all ten results on page one are relevant, yet all ten study physics. The student wants to compare disciplines. One study of sociology could be worth more to them than an eleventh study of physics.</p>
+        <p>Some systems deliberately vary the topics or sources near the top. This is called <strong>diversification</strong>. At the desk, ask which perspectives are missing. Try a separate search for a neglected discipline or a competing explanation.</p>
+
+        <h3>Count two different things</h3>
+        <p>Imagine a small collection. You and a colleague read every paper, looking for studies that compare citation counts for articles with and without a free version. Eight papers meet your criteria. The search returns ten papers, six of them relevant.</p>
+        <figure id="fig-11">
+          <figcaption><span>Figure 11</span>Same six papers, two different questions</figcaption>
+          <div class="metric">
+            <strong>Precision</strong><span>6 of 10 = 60%</span>
+            <p>Of the papers we found, how many were relevant?</p>
+            <div class="papers" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i>
+            </div>
+            <small>6 relevant papers found + 4 other results</small>
+          </div>
+          <div class="metric">
+            <strong>Recall</strong><span>6 of 8 = 75%</span>
+            <p>Of all the relevant papers, how many did we find?</p>
+            <div class="papers" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="missed"></i><i class="missed"></i>
+            </div>
+            <small>6 relevant papers found + 2 relevant papers missed</small>
+          </div>
+          <p class="key">The six ticks represent the very same papers in both rows. The crosses show extra reading. The dashed outlines show missing evidence.</p>
+        </figure>
+        <p>Try this at the desk with a first page of ten records. You can judge those ten and describe precision on that page. How would you know how many relevant papers are elsewhere in the database?</p>
+        <p>In practice you rarely have that second count. Gather a few papers you already know should be found, perhaps from the supervisor or from a review’s reference list. Check whether a search retrieves them and where they appear. A miss gives you something concrete to investigate. Finding every paper on your short list still leaves the possibility of other relevant work.</p>
+
+        <h3>Where does screening begin?</h3>
+        <p>Imagine a review team exports 5,000 records. Retrieval determined which records entered that set. <strong>Screening</strong> means checking them against the review’s criteria for inclusion. A tool can prioritise promising records so reviewers see them sooner.</p>
+        <p>If the Norris study never made it into the export, reordering those 5,000 records cannot bring it back. Check the original searches and the export. If the study is present but near the bottom, the team needs to consider what it might miss by stopping early.</p>
+
+        <h3>Investigate the missing paper</h3>
+        <p>In the opening conversation you learned two things. The assistant’s answer didn’t cite the supervisor’s paper. An exact-title search found it in ordinary discovery mode. Those search modes may cover different material or use different fields and filters.</p>
+        <!-- Extended to the writer's input from textbook Figure 13.1. -->
+        <figure id="fig-12">
+          <figcaption><span>Figure 12</span>Where could the missing paper have gone?</figcaption>
+          <p class="key">Follow the paper through the assistant. If the answer is yes, move down. If it’s unclear, try the suggested check.</p>
+          <ol class="diagnosis">
+            <li><strong>In the collection?</strong><span>Check journal and year coverage in this search mode.</span></li>
+            <li><strong>Allowed by the filters?</strong><span>Compare the date, language and document type with active limits.</span></li>
+            <li><strong>On the first list?</strong><span>Look for the original candidates and the query the tool ran.</span></li>
+            <li><strong>Sent to the writer?</strong><span>Check the new rank, cut-off and sources actually supplied.</span></li>
+            <li><strong>Supplied but uncited?</strong><span>Compare the supplied passage with the answer and its citations.</span></li>
+          </ol>
+          <p class="key">A confirmed “no” at any of the first four steps locates an exclusion. If the service hides a step, keep that possibility open.</p>
+        </figure>
+
+        <div class="exercise">
+          <p class="label">Try it · 3 of 3</p>
+          <p>Suppose we have a saved record of the steps the assistant took. Here’s what happened to the supervisor’s paper in this invented teaching case, separate from the Primo documentation.</p>
+          <div class="trace">
+            <div><strong>18th of 30</strong>Initial candidates</div>
+            <span aria-hidden="true">→</span>
+            <div><strong>8th of 30</strong>After reranking</div>
+            <span aria-hidden="true">→</span>
+            <div><strong>First 5 only</strong>Sent to the writer</div>
+          </div>
+          <p>Where did the paper drop out? What would you tell the student? Would your explanation change if the writer had received the paper?</p>
+          <details>
+            <summary>Compare your explanation</summary>
+            <p>“The search found the paper. It moved up from eighteenth to eighth, but only the first five papers reached the writer. Let’s read the paper we found by title and try a more focused search for similar studies.”</p>
+            <p>The saved record tells us where the paper dropped out. Why it ranked eighth is still an open question. If it had reached the writer, you’d instead check what part of the paper was supplied, what the answer said and which sources it cited.</p>
+          </details>
+        </div>
+
+        <h3>Try one change and keep a record</h3>
+        <p>You can learn something useful even when the service provides no record of its internal steps. Say the student wants comparisons across disciplines and the supervisor’s paper uses the phrase <em>citation impact</em>. Try the following pair in a database with Boolean search.</p>
+        <code class="query">"open access" <b>AND</b> "citation advantage"</code>
+        <code class="query">"open access" <b>AND</b> ("citation advantage" <b>OR</b> "citation impact")</code>
+        <p>Keep the database, search mode, fields, filters and sort order the same. Look for the known paper in each set. Then compare the first ten results of each search against the same definition of relevance. Which useful papers appeared? Did any move off the first page?</p>
+        <p>Both searches still miss title C in <a href="#fig-2">Figure 2</a> if you search titles for those exact phrases. C contains “citation impact”, yet both searches require “open access”. To catch C, replace the first phrase with <code>("open access" OR "freely available")</code>.</p>
+        <p>With ordinary Boolean rules, adding alternatives can enlarge the matching set. New records may outrank earlier ones. A paper can slip to page two even though it still matches.</p>
+        <h3 id="repeat-search">Could a colleague repeat your search?</h3>
+        <p>Imagine rerunning yesterday’s query. A newly indexed paper can join the results. A change to the ranking system can move an existing paper up the list. An assistant might also rewrite the same question differently on a second run.</p>
+        <p>To check <strong>reproducibility</strong>, save the result identifiers in order when possible. Compare which papers appeared, then compare their positions. For an AI answer, keep the answer and its cited sources too. The wording can change even when the sources stay the same.</p>
+        <p>Save the date, product and mode, exact queries, any visible rewrites, filters, identifiers of key papers and what changed. Record what you saw separately from what the provider documents and what you suspect. For a review, take the extra step of searching complementary databases and following citations from key studies. Keep those searches in the record too.</p>
+
+        <div class="recap">
+          <h3>Three questions to take back to the desk</h3>
+          <ol>
+            <li><strong>Which papers could get in?</strong> Check coverage, searchable fields, query wording and filters.</li>
+            <li><strong>What put them in this order?</strong> Look at the sort, ranking evidence and any second pass over the candidates.</li>
+            <li><strong>Which papers reached the reader or writer?</strong> Check display limits, the sources supplied and the citations that appeared.</li>
+          </ol>
+          <p>Without a saved record of the assistant’s steps, a good answer to the student might be as short as this.</p>
+          <p class="question">“We found it by title. We still don’t know whether the assistant saw it. Let’s use the words in its abstract to look for other studies we might have missed.”</p>
+        </div>
+        <p class="deeper"><strong>Go deeper</strong> <a href="search-textbook.html#precision-and-recall">Precision and recall</a> · <a href="search-textbook.html#appendix-evidence-synthesis-high-recall-retrieval">Finding evidence for a systematic review</a></p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="wrap">
+    <p><a href="#top">Back to the start</a> · <a href="search-textbook.html">Read the full textbook</a> · <a href="teaching-notes.html#one-hour-workshop">Teach the missing-paper workshop</a></p>
+    <p><strong>The Essentials · Version 1.2</strong> · 19 December 2026<br>
+      Adapted and abridged from Aaron Tay Chee Hsien’s <cite>How Search Decides What You See</cite> and its teaching notes. Reviewed against textbook version 1.2.1. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>Generative AI assisted with writing, illustration and code for this guide. A and B are published papers. C is an invented title. The search examples and diagrams illustrate possible results.</p>
+  </footer>
+  <script>
+    const sections = Array.from(document.querySelectorAll('main section'));
+    const links = document.querySelectorAll('nav a');
+    let current;
+    function highlightSection() {
+      const active = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .3).pop();
+      if (current === active) return;
+      current = active;
+      for (const link of links) {
+        if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('scroll', highlightSection, { passive: true });
+    addEventListener('resize', highlightSection);
+    highlightSection();
+
+    const printButton = document.getElementById('print');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+    // Include every answer on paper without losing the reader's place on screen.
+    let closedAnswers = [];
+    addEventListener('beforeprint', () => {
+      closedAnswers = Array.from(document.querySelectorAll('details:not([open])'));
+      for (const answer of closedAnswers) answer.open = true;
+    });
+    addEventListener('afterprint', () => {
+      for (const answer of closedAnswers) answer.open = false;
+    });
+  </script>
+</body>
+</html>
