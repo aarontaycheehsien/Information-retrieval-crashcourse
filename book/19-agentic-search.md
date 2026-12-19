@@ -9,6 +9,8 @@ legacy_anchors: ["ch7"]
 
 ## Agentic search {#agentic-search}
 
+[The Essentials · How an assistant chooses its sources](essentials.html#ai-search){.guide-link}
+
 ::: {.stage-map on="" controller="on"}
 :::
 

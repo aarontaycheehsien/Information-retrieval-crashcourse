@@ -74,7 +74,7 @@ Librarians are genuinely expert searchers, though that expertise takes different
 - **Evidence synthesis librarians**, who build high-recall strategies across databases, controlled vocabularies and platform syntax, then document them so somebody else can rerun them;
 - **Systems and discovery librarians**, who see search from the other side—configuration, indexes, integrations, and the questions vendors do or do not answer.
 
-[There are many ways to be expert in search](https://aarontay.substack.com/p/i-built-an-elaborate-librarian-recommender).
+[There are many ways to be expert in search](https://aarontay.substack.com/p/eleven-ways-of-looking-at-academic).
 This book assumes that professional knowledge and begins where those forms of expertise meet the retrieval machinery under the interface.
 The first two audiences are primary; the third will find the procurement and evaluation chapters written with them in mind.
 

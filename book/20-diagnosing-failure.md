@@ -9,6 +9,8 @@ legacy_anchors: ["ch8"]
 
 ## Diagnosing retrieval failure {#diagnosing-failure}
 
+[The Essentials · Trace a missing paper](essentials.html#fig-12){.guide-link}
+
 ::: {.stage-map on="query-transformation analysis first-stage fusion reranking presentation" controller="on" label="Pipeline map: every stage is highlighted, because a failure can originate at any of them"}
 :::
 

@@ -8,6 +8,8 @@ question: "How does a language model's internal representation become something 
 
 ## From language model to retrieval encoder {#retrieval-encoder}
 
+[The Essentials · How a model represents a question](essentials.html#meaning){.guide-link}
+
 ::: {.stage-map on="first-stage"}
 :::
 

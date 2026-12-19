@@ -1,0 +1,31 @@
+/* Shared by the standalone reading, lab and teaching pages. */
+.collection-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem clamp(.85rem, 2vw, 1.6rem);
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: .65rem 0;
+  border-bottom: 1px solid #bdc9c2;
+  font: 600 .88rem/1.4 system-ui, sans-serif;
+}
+.collection-nav a {
+  color: #185754;
+  text-decoration: none;
+  padding: .55rem 0;
+  border-bottom: 2px solid transparent;
+}
+.collection-nav a[aria-current], .collection-nav a:hover {
+  color: #873722;
+  border-color: currentColor;
+}
+.collection-nav a:focus-visible { outline: 2px solid #873722; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .collection-nav { gap: 0 1rem; font-size: .8rem; }
+}
+@media print {
+  .collection-nav, .guide-link, .figure-link { display: none !important; }
+}
+.guide-link { font: 600 .88rem/1.5 system-ui, sans-serif; color: #185754; }
+@media print { p:has(> .guide-link:only-child) { display: none; } }

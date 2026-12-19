@@ -9,6 +9,8 @@ legacy_anchors: ["ch4", "dense-retrieval"]
 
 ## Embeddings: what the learnt geometry encodes {#embeddings}
 
+[The Essentials · How different words can express the same idea](essentials.html#meaning){.guide-link}
+
 ::: {.stage-map on="first-stage"}
 :::
 

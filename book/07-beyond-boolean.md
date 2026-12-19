@@ -9,6 +9,8 @@ legacy_anchors: ["ch3"]
 
 ## Lexical search beyond strict Boolean {#beyond-boolean}
 
+[The Essentials · What happens when you add a word](essentials.html#fig-7){.guide-link}
+
 ::: {.stage-map on="query-transformation analysis first-stage"}
 :::
 

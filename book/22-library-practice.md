@@ -9,6 +9,8 @@ legacy_anchors: ["ch9"]
 
 ## Implications for library practice and tool evaluation {#library-practice}
 
+[The Essentials · Could a colleague repeat your search?](essentials.html#repeat-search){.guide-link}
+
 ::: {.stage-map on="query-transformation analysis first-stage fusion reranking presentation" controller="on"}
 :::
 

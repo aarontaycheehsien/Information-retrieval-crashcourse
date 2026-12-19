@@ -8,6 +8,8 @@ question: "What is actually stored, and what does one stored item stand for?"
 
 ## Representations and indexed units {#representations-and-units}
 
+[The Essentials · Which passage reaches the writer](essentials.html#fig-10){.guide-link}
+
 ::: {.stage-map on="analysis first-stage"}
 :::
 

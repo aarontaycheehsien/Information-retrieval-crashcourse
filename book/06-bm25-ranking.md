@@ -9,6 +9,8 @@ legacy_anchors: ["ch2"]
 
 ## BM25 and ranked lexical retrieval {#bm25-ranking}
 
+[The Essentials · Why one paper ranks higher](essentials.html#ranking){.guide-link}
+
 ::: {.stage-map on="first-stage"}
 :::
 
@@ -90,6 +92,8 @@ Repetition saturates through *k*~1~; document length moderates the contribution 
 The plot has linear axes and shows the term-frequency factor, not a probability of relevance.
 :::
 ::::
+
+[The Essentials · Compare word scores](essentials.html#fig-4){.guide-link}
 
 :::: {.figure key="idf-rewards-rare-terms"}
 Rare query terms contribute stronger lexical evidence through IDF

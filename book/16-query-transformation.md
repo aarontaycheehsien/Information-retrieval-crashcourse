@@ -9,6 +9,8 @@ legacy_anchors: ["ch6"]
 
 ## Understanding, transforming and routing queries {#query-transformation}
 
+[The Essentials · Check what the search actually ran](essentials.html#matching){.guide-link}
+
 ::: {.stage-map on="query-transformation" controller="on" label="Pipeline map: the stages this chapter covers are highlighted"}
 :::
 

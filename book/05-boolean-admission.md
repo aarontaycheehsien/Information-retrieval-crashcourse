@@ -9,6 +9,8 @@ legacy_anchors: ["ch1"]
 
 ## Boolean admission and the inverted index {#boolean-admission}
 
+[The Essentials · How Boolean searches match titles](essentials.html#matching){.guide-link}
+
 ::: {.stage-map on="analysis" label="Pipeline map highlighting analysis and execution rules"}
 :::
 

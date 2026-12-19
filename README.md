@@ -4,7 +4,9 @@ A practical introduction to information retrieval architecture, written primaril
 
 [**Read the textbook**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/) — version 1.2.1, three parts, fifteen chapters and seven appendices.
 
-New to the subject? Start with [**Read this first**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/read-this-first.html): a 45-minute guided route through the chapter summaries and key distinctions, with every excerpt linked back to the book.
+New to the subject? [**The Essentials**](essentials.html) follows one academic search through twelve figures and three exercises in 25–30 minutes. Keep the [one-page terminology sheet](search-terms.html) handy.
+
+For guided reflection, try [**Read this first**](https://aarontaycheehsien.github.io/Information-retrieval-crashcourse/read-this-first.html): a 45-minute guided route through the chapter summaries and key distinctions, with every excerpt linked back to the book.
 
 ## Companions
 

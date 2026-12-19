@@ -8,6 +8,8 @@ question: "What does it take to search a whole collection by vector, and where d
 
 ## Dense retrieval at collection scale {#dense-at-scale}
 
+[The Essentials · Nearby papers on a map](essentials.html#fig-5){.guide-link}
+
 ::: {.stage-map on="first-stage"}
 :::
 
@@ -148,6 +150,8 @@ Dense retrieval can bridge different phrasings without lexical overlap
 A suitably trained model can place a question near a passage that answers it even when the important expressions share no words.
 :::
 ::::
+
+[The Essentials · Map the student’s question](essentials.html#fig-5){.guide-link}
 
 A single-vector bi-encoder compresses each passage into one vector before the incoming query is known.
 Details important to a particular query may therefore be poorly preserved.

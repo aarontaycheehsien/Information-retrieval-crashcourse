@@ -8,6 +8,8 @@ question: "How would you know whether one retrieval system is better than anothe
 
 ## Measuring whether retrieval worked {#evaluation}
 
+[The Essentials · Precision and recall in one example](essentials.html#evaluation){.guide-link}
+
 ::: {.stage-map on="query-transformation analysis first-stage fusion reranking presentation" controller="on"}
 :::
 
@@ -136,6 +138,8 @@ It adds no candidate.
 Precision@10 and recall@10 rise together here, while recall over the full candidate pool remains unchanged.
 :::
 ::::
+
+[The Essentials · Change the cut-off](essentials.html#fig-9){.guide-link}
 
 :::: {.figure .query-flow key="recall-boundary"}
 Candidate recall and recall at the displayed depth

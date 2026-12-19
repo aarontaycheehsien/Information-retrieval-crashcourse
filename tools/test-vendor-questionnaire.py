@@ -76,7 +76,9 @@ for name,page in pages.items():
         if url.fragment and target.suffix=='.html':
             dest=pages.get(target.name) or Links(target.read_text(encoding='utf-8'))
             assert unquote(url.fragment) in dest.ids, (name,href)
-assert pages['search-textbook.html'].hrefs.count('vendor-questionnaire.html')==3
+# Three existing textbook links plus the new library practice shortcut.
+assert pages['search-textbook.html'].hrefs.count('vendor-questionnaire.html')==4
+assert re.search(r'id="practice"(?:(?!<\/nav>|<\/header>).)*?href="vendor-questionnaire.html"', (ROOT/'search-textbook.html').read_text(encoding='utf-8'), re.S)
 assert 'vendor-questionnaire.html' in pages['teaching-notes.html'].hrefs
 assert re.search(r'\((?:https://[^)]*/)?vendor-questionnaire\.html\)', (ROOT/'README.md').read_text(encoding='utf-8'))
 print('PASS: all 30 questions, six core groups, response fields, declared omissions, source drift guards and local links.')

@@ -8,6 +8,8 @@ question: "When an academic AI search tool hands you an answer with citations, w
 
 ## The retrieval problem {#intro}
 
+[The Essentials · From a question to a query](essentials.html#question){.guide-link}
+
 ::: chapter-orient
 ### An answer appears {#an-answer-appears}
 

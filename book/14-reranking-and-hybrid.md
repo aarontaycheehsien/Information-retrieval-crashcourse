@@ -9,6 +9,8 @@ legacy_anchors: ["ch5"]
 
 ## Reranking and multi-stage retrieval {#reranking-and-hybrid}
 
+[The Essentials · Try changing the cut-off](essentials.html#fig-9){.guide-link}
+
 ::: {.stage-map on="fusion reranking"}
 :::
 
@@ -294,6 +296,8 @@ They need not be embeddings, and the model learns only from the features and rel
 <p class="ir-figure-note">A teaching decomposition of Primo Research Assistant’s documented workflow, mapped to the chapters that explain it. The two budgets—30 candidates reranked, five abstracts passed to generation—are the ones discussed above.</p>
 </div>
 ```
+
+[The Essentials · Follow a question through Primo](essentials.html#fig-8){.guide-link}
 
 Two things follow from reading [Table 9.3](#tbl-9-3) as a chain.
 The **embedding stage is fourth, not first**: a paper CDI’s lexical ranking never placed in the top 30 is not reordered, it is simply absent.

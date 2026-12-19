@@ -8,6 +8,8 @@ question: "When a system runs more than one retriever, how does it combine their
 
 ## Hybrid retrieval and rank fusion {#hybrid-and-fusion}
 
+[The Essentials · Two routes to three papers](essentials.html#fig-6){.guide-link}
+
 ::: {.stage-map on="fusion reranking"}
 :::
 
@@ -54,6 +56,8 @@ A single scoring stage can also blend lexical and dense evidence, as described i
 These examples show sequential arrangements.
 :::
 ::::
+
+[The Essentials · Combine two lists of papers](essentials.html#fig-6){.guide-link}
 
 The arrangement and the combination method both matter.
 A system may merge ranked lists with **reciprocal rank fusion (RRF)**, combine normalised scores, or combine parallel retrieval with a later reranker.

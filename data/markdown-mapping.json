@@ -13,9 +13,15 @@
     {
       "id": "page-shell",
       "status": "template",
-      "classes": ["skip-reading", "progress", "hero", "hero-inner", "kicker", "subtitle", "reading-routes", "toc", "mobile-toc", "toc-pinned", "lookup-trigger", "page-footer"],
+      "classes": ["skip-reading", "progress", "hero", "hero-inner", "kicker", "subtitle", "reading-routes", "collection-nav", "practice-links", "toc", "mobile-toc", "toc-pinned", "lookup-trigger", "page-footer"],
       "markdown": "None. Lives in book/template.html with $body$ and generated-region placeholders.",
       "notes": "Includes the inline CSS, MathJax configuration and the progress/TOC script. Moving CSS to assets/ is phase 7."
+    },
+    {
+      "id": "essentials-link",
+      "status": "native",
+      "classes": ["guide-link"],
+      "markdown": "[The Essentials · Topic](essentials.html#section){.guide-link}"
     },
     {
       "id": "page-wrapper",

@@ -67,7 +67,17 @@
       max-width: 790px; margin: 1.65rem 0 0; color: var(--muted);
       font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.45;
     }
-    .reading-routes { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 2rem; font: 600 1rem/1.5 var(--sans); }
+    .reading-routes { display: grid; grid-template-columns: repeat(3,1fr); gap: .9rem; margin: 2rem 0 1rem; }
+    .reading-routes a { display: grid; align-content: start; gap: .45rem; padding: 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--teal); background: #fffdf8; color: var(--ink); font: .95rem/1.5 var(--sans); text-decoration: none; }
+    .reading-routes a:first-child { background: #dfefea; }
+    .reading-routes a:hover strong { text-decoration: underline; }
+    .reading-routes small { color: var(--accent); font-weight: 700; }
+    .reading-routes strong { font: 700 1.4rem/1.2 var(--serif); color: var(--teal); }
+    .reading-routes strong::after { content: " →"; }
+    .practice-links { display: grid; gap: .4rem; font: .93rem/1.6 var(--sans); }
+    .practice-links strong { margin-right: .6rem; }
+    @media (max-width: 780px) { .reading-routes { grid-template-columns: 1fr; } }
+    @media print { .practice-links { display: none; } }
     .skip-reading { position: absolute; top: .5rem; left: .5rem; z-index: 101; background: white; padding: .5rem 1rem; }
     .skip-reading:not(:focus) { clip-path: inset(50%); }
     .equation-scroll { overflow-x: auto; }
@@ -1084,19 +1094,31 @@
   </style>
   <link rel="stylesheet" href="assets/glossary-hub.css">
   <script defer src="assets/glossary-hub.js"></script>
+<link rel="stylesheet" href="assets/collection.css">
 </head>
 <body>
   <a class="skip-reading" href="#article">Skip to reading</a>
+<div class="collection-nav" role="navigation" aria-label="Book and resources">
+  <a href="essentials.html">Essentials</a>
+  <a href="read-this-first.html">Read this first</a>
+  <a href="search-textbook.html" aria-current="page">Full textbook</a>
+  <a href="search-terms.html">Quick reference</a>
+  <a href="search-textbook.html#practice">Labs &amp; tools</a>
+  <a href="teaching-notes.html">Teaching</a>
+</div>
   <div class="progress" aria-hidden="true"></div>
   <header class="hero"><div class="hero-inner"><p class="kicker">Textbook edition · Version 1.2.1 · Three parts, fifteen chapters</p>
       <h1>How Search Decides What You See</h1>
       <p class="subtitle">A librarian’s guide to Boolean search, BM25, embeddings, reranking, and the retrieval pipelines behind hybrid and agentic search</p>
       <nav class="reading-routes" aria-label="Reading routes">
-        <a href="#intro">Start Chapter 1</a>
-        <a href="read-this-first.html">Take the 45-minute route</a>
-        <a href="teaching-notes.html#one-hour-workshop">Teach a workshop</a>
-        <a href="evaluation-kit.html">Evaluate a search system</a>
+        <a href="essentials.html"><small>25–30 minutes</small><strong>The Essentials</strong>Start with one academic search, twelve illustrations and three exercises.</a>
+        <a href="read-this-first.html"><small>45 minutes</small><strong>Read this first</strong>Explore the chapter summaries and pause for guided reflection.</a>
+        <a href="#intro"><small>About 4 hours</small><strong>Full textbook</strong>Start Chapter 1 and work through the mechanisms, evidence and applications.</a>
       </nav>
+      <div class="practice-links" id="practice">
+        <div><strong>Interactive labs</strong> <a href="bm25-evidence-lab.html">BM25</a> · <a href="vector-similarity-lab.html">Vector similarity</a> · <a href="rank-fusion-lab.html">Rank fusion</a></div>
+        <div><strong>Library practice</strong> <a href="evaluation-kit.html">Evaluation kit</a> · <a href="vendor-questionnaire.html">Vendor questionnaire</a> · <a href="teaching-notes.html#one-hour-workshop">Teach a workshop</a> · <a href="teaching-workshop-handout.html">Handout</a></div>
+      </div>
     </div>
   </header>
 
@@ -1104,13 +1126,13 @@
     <nav class="toc" aria-label="Table of contents">
       <strong>Contents</strong>
       <ol id="toc-list"></ol>
-      <ul class="toc-pinned"><li><a href="read-this-first.html">Read this first · 45-minute route</a></li><li class="lookup-trigger" hidden><a href="#book-lookup">Find a term or section</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#figures-and-tables">Figures and tables</a></li><li><a href="#references">References</a></li></ul>
+      <ul class="toc-pinned"><li><a href="essentials.html">The Essentials · 25–30 minutes</a></li><li><a href="read-this-first.html">Read this first · 45-minute route</a></li><li class="lookup-trigger" hidden><a href="#book-lookup">Find a term or section</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#figures-and-tables">Figures and tables</a></li><li><a href="#references">References</a></li></ul>
     </nav>
     <main>
       <details class="mobile-toc">
         <summary>Contents</summary>
         <ol id="mobile-toc-list"></ol>
-        <ul class="toc-pinned"><li><a href="read-this-first.html">Read this first · 45-minute route</a></li><li class="lookup-trigger" hidden><a href="#book-lookup">Find a term or section</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#figures-and-tables">Figures and tables</a></li><li><a href="#references">References</a></li></ul>
+        <ul class="toc-pinned"><li><a href="essentials.html">The Essentials · 25–30 minutes</a></li><li><a href="read-this-first.html">Read this first · 45-minute route</a></li><li class="lookup-trigger" hidden><a href="#book-lookup">Find a term or section</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#figures-and-tables">Figures and tables</a></li><li><a href="#references">References</a></li></ul>
       </details>
       <article id="article" tabindex="-1"><!-- BOOK BODY --></article>
     </main>

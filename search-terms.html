@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search terms at a glance | How Search Decides What You See</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background: #faf8f1; color: #192925; font: 1rem/1.45 system-ui,sans-serif; margin: 0 auto; padding: 1.5rem; max-width: 54rem; }
+  a, dt { color: #185754; font-weight: 700; text-underline-offset: .15em; }
+  header, footer { font-size: .88em; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1em; border-bottom: 1px solid #b5bcb4; padding-bottom: .8em; }
+  button { background: #185754; color: white; font: inherit; border: none; padding: .5em .8em; cursor: pointer; }
+  h1 { font: bold 2.6em/1 Georgia,serif; letter-spacing: -.035em; margin: .6em 0 .25em; }
+  h2 { font-size: .86em; text-transform: uppercase; letter-spacing: .1em; color: #973e27; margin: 1.25em 0 .35em; }
+  dl { display: grid; grid-template-columns: 23% 1fr; margin: 0; }
+  dt, dd { padding: .42em 0; border-top: 1px solid #cecfc4; margin: 0; }
+  dt { padding-right: .6em; }
+  .flow { display: flex; align-items: center; gap: .5em; justify-content: space-between; padding: .85em; background: #e4eeea; color: #185754; font-weight: 650; }
+  .flow b { color: #973e27; }
+  .count { display: flex; align-items: center; gap: .8em; margin-top: .4em; font-size: .92em; }
+  .count span { color: #185754; font: bold 1.3em monospace; letter-spacing: .16em; white-space: nowrap; }
+  .count i { color: #973e27; font-style: normal; }
+  footer { border-top: 2px solid #185754; padding-top: .7em; margin-top: 1.45em; }
+  @media screen and (max-width: 640px) {
+    body { padding: 1rem; }
+    h1 { font-size: 2.1em; }
+    dl, .count { display: block; }
+    dd { border: none; padding-top: 0; }
+    .count span { display: block; }
+    .flow { flex-direction: column; gap: 0; }
+    .flow b { transform: rotate(90deg); }
+  }
+  @page { margin: 13mm; }
+  @media print {
+    body { padding: 0; background: white; font-size: 10.5pt; line-height: 1.3; print-color-adjust: exact; }
+    button { display: none; }
+    h2 { margin-top: 1em; }
+    dt, dd { padding-block: .35em; }
+  }
+</style>
+<link rel="stylesheet" href="assets/collection.css">
+</head>
+<body>
+<div class="collection-nav" role="navigation" aria-label="Book and resources">
+  <a href="essentials.html">Essentials</a>
+  <a href="read-this-first.html">Read this first</a>
+  <a href="search-textbook.html">Full textbook</a>
+  <a href="search-terms.html" aria-current="page">Quick reference</a>
+  <a href="search-textbook.html#practice">Labs &amp; tools</a>
+  <a href="teaching-notes.html">Teaching</a>
+</div>
+<header><a href="essentials.html">How Search Decides What You See · The Essentials</a><button hidden onclick="window.print()">Print sheet</button></header>
+<main>
+  <h1>Search terms at a glance</h1>
+  <p>Do open access articles receive more citations? Follow the question through an AI search.</p>
+  <div class="flow">Ask a question <b aria-hidden="true">→</b> Retrieve records <b aria-hidden="true">→</b> Rank sources <b aria-hidden="true">→</b> Write and cite</div>
+  <h2>01 / What can match?</h2>
+  <dl>
+    <dt>Query</dt><dd>What the system searches for. It may rewrite your question as a set of keywords.</dd>
+    <dt>Token</dt><dd>A unit of text a system processes. One system might split “open-access” into “open” and “access”.</dd>
+    <dt>Inverted index</dt><dd>A lookup from each term to the records containing it. Look up “citations” to find matching records.</dd>
+    <dt>Boolean search</dt><dd>AND requires both conditions, OR accepts either or both, and NOT excludes matches.</dd>
+  </dl>
+  <h2>02 / Which papers rise to the top?</h2>
+  <dl>
+    <dt>BM25</dt><dd>A scoring method that considers how rare a term is, how often it appears in a text and how long the text is.</dd>
+    <dt>Embedding</dt><dd>A list of numbers representing a text. Similar representations can connect “free to read” with “open access”.</dd>
+    <dt>Hybrid search</dt><dd>A search combining methods, such as word matching and embedding search.</dd>
+    <dt>Reranking</dt><dd>Putting an existing shortlist in a new order. A paper missing from the shortlist stays missing.</dd>
+  </dl>
+  <h2>03 / What did the assistant see?</h2>
+  <dl>
+    <dt>Chunk</dt><dd>A passage treated as a separate unit. The results and limitations of a study might be in different chunks.</dd>
+    <dt>RAG</dt><dd>Retrieval-augmented generation. A system retrieves material and supplies it to a model to help write an answer.</dd>
+  </dl>
+  <h2>04 / How well did the search work?</h2>
+  <div class="count"><span aria-hidden="true">●●●●●●<i>××××</i></span><div><strong>Precision</strong> · Of 10 papers found, 6 were relevant (60%).</div></div>
+  <div class="count"><span aria-hidden="true">●●●●●●<i>○○</i></span><div><strong>Recall</strong> · Of 8 relevant papers, 6 were found (75%).</div></div>
+  <p>The six solid dots are the same papers. Crosses show irrelevant results. Open circles show missed papers. In a real search, the total number of relevant papers is usually unknown.</p>
+</main>
+<footer>Adapted from Aaron Tay Chee Hsien’s <a href="search-textbook.html#appendix-search-terminology">Appendix D</a> and <a href="essentials.html">The Essentials v1.2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+<script>document.querySelector('button').hidden = false;</script>
+</body>
+</html>

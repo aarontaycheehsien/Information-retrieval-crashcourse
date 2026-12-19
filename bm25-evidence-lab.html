@@ -232,8 +232,8 @@ table.full tr:last-child td{border-bottom:0}
   .panel.explain{grid-column:1/-1}
 }
 @media (max-width:760px){
-  .lab{grid-template-columns:1fr}
-  .adv-grid,.sm{grid-template-columns:1fr}
+  .lab,.adv-grid,.sm{grid-template-columns:minmax(0,1fr)}
+  .panel{min-width:0;overflow-wrap:anywhere}
 }
 @media print{
   body{background:#fff}
@@ -242,14 +242,23 @@ table.full tr:last-child td{border-bottom:0}
 }
 [role="button"]:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
 </style>
+<link rel="stylesheet" href="assets/collection.css">
 </head>
 <body>
+<div class="collection-nav" role="navigation" aria-label="Book and resources">
+  <a href="essentials.html">Essentials</a>
+  <a href="read-this-first.html">Read this first</a>
+  <a href="search-textbook.html">Full textbook</a>
+  <a href="search-terms.html">Quick reference</a>
+  <a href="search-textbook.html#practice">Labs &amp; tools</a>
+  <a href="teaching-notes.html">Teaching</a>
+</div>
 
 <header class="hero"><div class="hero-inner">
   <p class="kicker">Interactive companion</p>
   <h1>The BM25 Evidence Lab</h1>
   <p class="subtitle">BM25 treats matching words as weighted clues and adds their contributions into a graded score. This laboratory lets you change the evidence and watch the ranking respond. Editing a record changes its length and the collection average, so other records’ scores can change too.</p>
-  <p class="backlink"><a href="search-textbook.html#bm25-words-as-weighted-clues">← Back to “BM25: words as weighted clues”</a> · <a href="vector-similarity-lab.html">Vector lab</a> · <a href="rank-fusion-lab.html">Rank fusion lab</a> · <a href="teaching-notes.html#labs">Teaching notes</a></p>
+  <p class="backlink"><a href="essentials.html#fig-4">Beginner’s example</a> · <a href="search-textbook.html#bm25-words-as-weighted-clues">← Back to “BM25: words as weighted clues”</a> · <a href="vector-similarity-lab.html">Vector lab</a> · <a href="rank-fusion-lab.html">Rank fusion lab</a> · <a href="teaching-notes.html#labs">Teaching notes</a></p>
 </div></header>
 
 <div class="wrap">
